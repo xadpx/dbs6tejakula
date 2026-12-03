@@ -1686,26 +1686,6 @@ input::placeholder{color:#64748B !important;opacity:1}
 .nav-label{display:block !important;font-size:12px;font-weight:500;letter-spacing:0;color:#475569}
 #bottomNav .nav-btn.nav-active .nav-label{color:var(--nav-aktif) !important;font-weight:600}
 </style>
-<style id="restyle-ref">
-:root{--color-bg-app-1:#F7F6F4;--color-bg-app-2:#F7F6F4;--color-bg-app-3:#F7F6F4;--color-bg-card:#fff;--color-primary:#FF6B2C;--color-primary-soft:#FFEADB;--color-text-primary:#1A1A1A;--color-text-secondary:#6F6F6F;--color-nav-inactive:#6F6F6F;--nav-aktif:#FF6B2C;--nav-aktif-bg:transparent;--radius-lg:22px;--font-family:'Plus Jakarta Sans','Inter',sans-serif}
-html,body{background:#F7F6F4!important}
-body,button,input,select,textarea{font-family:'Plus Jakarta Sans','Inter',sans-serif!important}
-#p-home [style*="border-radius:18px"]{border-radius:22px!important;border-color:transparent!important;box-shadow:0 2px 10px rgba(0,0,0,.03)}
-#p-home [style*="height:76px"]{background:#FFD9C2!important}
-#avatarGuruBtn{width:48px!important;height:48px!important}
-#greetingBlock p:first-child{font-size:12px!important;font-weight:500!important}
-#namaGuruAktif{font-size:16px!important;font-weight:700!important;letter-spacing:-.01em!important}
-#btnNotifUpdate{width:44px!important;height:44px!important;background:#fff!important;box-shadow:0 2px 8px rgba(0,0,0,.05)!important;border:none!important}
-#btnNotifUpdate .material-symbols-rounded{font-size:20px!important;color:#1A1A1A!important}
-#bottomNav{max-width:480px!important;padding:0!important}
-#bottomNav .neu-nav-flat{height:calc(84px + env(safe-area-inset-bottom,0px));background:#fff!important;border-radius:28px 28px 0 0!important;box-shadow:0 -4px 20px rgba(0,0,0,.05)!important;padding:0 10px calc(14px + env(safe-area-inset-bottom,0px))!important;gap:0!important;align-items:flex-end!important}
-#bottomNav .nav-btn{padding:0!important;gap:4px!important;background:transparent!important}
-#bottomNav .nav-label{font-size:11px!important;font-weight:500!important;letter-spacing:0!important}
-#bottomNav .nav-btn.nav-active .nav-label{color:#FF6B2C!important;font-weight:600!important}
-#bottomNav .nav-btn.nav-active .nav-icon-wrap,#bottomNav .nav-btn.nav-active .nav-icon-wrap .nav-svg{color:#FF6B2C!important}
-#bottomNav .nav-svg{width:24px;height:24px}
-.nav-fab{pointer-events:auto;position:relative;top:-18px;width:62px;height:62px;border-radius:50%;background:#FF6B2C;border:5px solid #F7F6F4;display:grid;place-items:center;box-shadow:0 8px 20px rgba(255,107,44,.4);flex-shrink:0}
-</style>
 </head>
 <body class="text-base">
   <script>
@@ -2436,7 +2416,8 @@ class="nav-inactive nav-btn transition-colors duration-150">
 
 </button>
 
-<button
+<div style="flex:1;min-width:0;display:flex;justify-content:center;"><button id="nav-fab" aria-label="Aksi cepat" data-no-ripple onclick="(function(){var t=document.getElementById('toast');t.textContent='Aksi cepat belum diatur';t.style.opacity=1;setTimeout(function(){t.style.opacity=0},1800)})()" class="nav-fab"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></button></div>
+        <button
 id="nav-guru"
 onclick="nav('guru')" aria-label="GTK" title="GTK"
 data-no-ripple
@@ -7675,5 +7656,78 @@ html,body{background:#F8FAFC !important}
 #cardDataRombel #tabelRombelSpin{padding:4px 0 !important}
 .pillbar-hint-tooltip{display:none !important}
 </style>
+<style id="restyle-ref">
+:root{--f-page:#F7F6F4;--f-bg:#F7F6F4;--f-fill:#FBF8F5;--color-bg-app-3:#F7F6F4;--neu-bg:#FFFFFF;--nav-aktif:#FF6B2C;--nav-aktif-bg:transparent}
+html,body,#app-scroll{background:#F7F6F4!important}
+body,button,input,select,textarea{font-family:'Plus Jakarta Sans','Inter',sans-serif!important}
+#avatarGuruBtn{width:48px!important;height:48px!important}
+#greetingBlock p:first-child{font-size:12px!important;font-weight:500!important}
+#namaGuruAktif{font-size:16px!important;font-weight:700!important;letter-spacing:-.01em!important}
+#btnNotifUpdate{width:44px!important;height:44px!important;background:#fff!important;box-shadow:0 2px 8px rgba(0,0,0,.05)!important;border:none!important}
+#btnNotifUpdate .material-symbols-rounded{font-size:20px!important;color:#1A1A1A!important}
+/* kartu */
+#p-home [style*="border-radius:18px"]{border-radius:22px!important;border-color:transparent!important;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+/* hero siswa -> peach */
+#p-home [style*="height:76px"]{display:none!important}
+#p-home div:has(> [style*="height:76px"]){background:#FFD9C2!important;box-shadow:none!important}
+#p-home div:has(> [style*="height:76px"]) > div{padding:20px!important}
+#p-home div:has(> [style*="height:76px"]) p{color:#1A1A1A!important}
+#p-home div:has(> [style*="height:76px"]) p:first-child{font-size:26px!important;font-weight:700!important}
+#p-home div:has(> [style*="height:76px"]) p:nth-child(2){color:#6F6F6F!important}
+/* strip rombel/guru/tendik -> 3 kartu */
+#p-home div:has(> [onclick="bukaDataPegawaiDariBeranda('guru')"]){background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;gap:10px!important}
+#p-home div:has(> [onclick="bukaDataPegawaiDariBeranda('guru')"]) > div{background:#fff!important;border:0!important;border-radius:22px!important;padding:14px!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:10px!important;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+#p-home div:has(> [onclick="bukaDataPegawaiDariBeranda('guru')"]) > div > .material-symbols-rounded{width:30px;height:30px;border-radius:50%;background:#FFEADB;color:#FF6B2C!important;font-size:17px!important;display:grid;place-items:center}
+#p-home div:has(> [onclick="bukaDataPegawaiDariBeranda('guru')"]) > div p:first-child{font-size:12px!important;color:#6F6F6F!important}
+#p-home div:has(> [onclick="bukaDataPegawaiDariBeranda('guru')"]) > div p:last-child{font-size:26px!important;font-weight:700!important;color:#1A1A1A!important;letter-spacing:-.02em}
+/* kalender */
+#calWeek{background:#fff;border-radius:22px;padding:16px;margin:14px 0 4px;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+#calWeek .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+#calWeek .h b{font-size:16px;font-weight:700}
+#calWeek .h button{width:32px;height:32px;border-radius:50%;border:1px solid #EFEDEA;background:#fff;color:#6F6F6F;margin-left:8px;font-size:14px}
+#calWeek .g{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;row-gap:8px}
+#calWeek small{font-size:12px;color:#6F6F6F;font-weight:500}
+#calWeek span{font-size:15px;font-weight:600;width:36px;height:36px;display:grid;place-items:center;margin:0 auto;border-radius:50%}
+#calWeek span.on{background:#FFD9C2}
+/* pintasan -> baris */
+#p-home div:has(> [onclick^="bukaKategoriKesejahteraanDariBeranda"]){grid-template-columns:1fr!important;gap:12px!important}
+#p-home div:has(> [onclick^="bukaKategoriKesejahteraanDariBeranda"]) > div{flex-direction:row!important;align-items:center!important;min-height:0!important;gap:12px!important;padding:14px 16px!important;background:#fff!important}
+#p-home div:has(> [onclick^="bukaKategoriKesejahteraanDariBeranda"]) > div > div:first-child{display:contents!important}
+#p-home div:has(> [onclick^="bukaKategoriKesejahteraanDariBeranda"]) > div > div:first-child > :first-child{order:0}
+#p-home div:has(> [onclick^="bukaKategoriKesejahteraanDariBeranda"]) > div > div:first-child > .material-symbols-rounded:last-child{order:3;color:#6F6F6F!important}
+#p-home div:has(> [onclick^="bukaKategoriKesejahteraanDariBeranda"]) > div > div:last-child{order:1;flex:1}
+#p-home div:has(> [onclick^="bukaKategoriKesejahteraanDariBeranda"]) > div p:first-child{font-size:16px!important;font-weight:700!important;color:#1A1A1A!important}
+#p-home div:has(> [onclick^="bukaKategoriKesejahteraanDariBeranda"]) > div p:last-child{font-size:12px!important;color:#6F6F6F!important}
+#p-home [onclick^="bukaKategoriKesejahteraanDariBeranda"] circle:first-child{stroke:#FFEADB!important}
+#p-home [onclick^="bukaKategoriKesejahteraanDariBeranda"] .donut-ring-fill{stroke:#FF6B2C!important}
+#pctKesejahteraanBeranda{color:#1A1A1A!important}
+/* nav */
+#bottomNav{max-width:480px!important;padding:0!important}
+#bottomNav .neu-nav-flat{display:grid!important;grid-template-columns:repeat(5,1fr)!important;gap:0!important;height:calc(84px + env(safe-area-inset-bottom,0px));background:#fff!important;border:0!important;border-radius:28px 28px 0 0!important;box-shadow:0 -4px 20px rgba(0,0,0,.05)!important;padding:0 10px calc(14px + env(safe-area-inset-bottom,0px))!important;align-items:end!important}
+#bottomNav .nav-btn{min-height:0!important;padding:0!important;gap:4px!important;background:transparent!important}
+#bottomNav .nav-label{font-size:11px!important;font-weight:500!important;letter-spacing:0!important}
+#bottomNav .nav-btn.nav-active .nav-label{color:#FF6B2C!important;font-weight:600!important}
+#bottomNav .nav-btn.nav-active .nav-icon-wrap,#bottomNav .nav-btn.nav-active .nav-icon-wrap .nav-svg{color:#FF6B2C!important}
+#bottomNav .nav-svg{width:24px;height:24px}
+.nav-fab{pointer-events:auto;position:relative;top:-18px;width:62px;height:62px;border-radius:50%;background:#FF6B2C;border:5px solid #F7F6F4;display:grid;place-items:center;box-shadow:0 8px 20px rgba(255,107,44,.4)}
+</style>
+<script>
+(function(){
+  var strip=document.querySelector("#p-home [onclick=\"bukaDataPegawaiDariBeranda('guru')\"]");
+  if(!strip||!strip.parentElement)return; strip=strip.parentElement;
+  var bln=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],hr=['S','S','R','K','J','S','M'];
+  var el=document.createElement('div'); el.id='calWeek'; strip.parentElement.insertBefore(el,strip.nextSibling);
+  var off=0;
+  function render(){
+    var t=new Date(),mon=new Date(t);mon.setDate(t.getDate()-((t.getDay()+6)%7)+off*7);
+    var h='<div class="h"><b>'+bln[mon.getMonth()]+' '+mon.getFullYear()+'</b><div><button type="button" data-d="-1">&larr;</button><button type="button" data-d="1">&rarr;</button></div></div><div class="g">';
+    hr.forEach(function(x){h+='<small>'+x+'</small>'});
+    for(var i=0;i<7;i++){var d=new Date(mon);d.setDate(mon.getDate()+i);h+='<span'+(d.toDateString()===t.toDateString()?' class="on"':'')+'>'+d.getDate()+'</span>'}
+    el.innerHTML=h+'</div>';
+  }
+  el.addEventListener('click',function(e){var b=e.target.closest('button');if(b){off+=+b.dataset.d;render()}});
+  render();
+})();
+</script>
 </body>
-</html><div style="flex:1;min-width:0;display:flex;justify-content:center;"><button id="nav-fab" aria-label="Aksi cepat" data-no-ripple onclick="(function(){var t=document.getElementById('toast');t.textContent='Aksi cepat belum diatur';t.style.opacity=1;setTimeout(function(){t.style.opacity=0},1800)})()" class="nav-fab"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></button></div>
+</html>
