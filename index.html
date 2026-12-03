@@ -1835,27 +1835,20 @@ input::placeholder{color:#64748B !important;opacity:1}
   <div style="display:flex;align-items:center;justify-content:space-between;margin:12px 2px 8px;"><p style="margin:0;font-size:15px;font-weight:600;color:#1E293B;">Pintasan</p></div>
   <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px;">
     <div onclick="bukaKategoriKesejahteraanDariBeranda()" class="cursor-pointer" role="button" tabindex="0" style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:18px;padding:12px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0;background:#FF6B2C;border-color:#FF6B2C;">
-      <div style="display:flex;align-items:center;justify-content:space-between;"><div style="position:relative;width:38px;height:38px;flex-shrink:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;"><div style="width:38px;height:38px;border-radius:12px;background:#FFEADB;color:#FF6B2C;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="material-symbols-rounded" style="font-size:21px;">volunteer_activism</span></div><div style="position:relative;width:38px;height:38px;flex-shrink:0;display:none;">
         <svg width="38" height="38" viewBox="0 0 52 52" fill="none" stroke-width="5" aria-hidden="true"><circle cx="26" cy="26" r="22" stroke="rgba(255,255,255,.3)"/><circle class="donut-ring-fill" cx="26" cy="26" r="22" stroke="#FFFFFF" stroke-linecap="round" stroke-opacity="0" stroke-dasharray="0 138.2" transform="rotate(-90 26 26)" style="transition:stroke-dasharray .6s ease;"/></svg>
         <div id="pctKesejahteraanBeranda" class="tabular-nums" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#FFFFFF;">&ndash;</div>
       </div><span class="material-symbols-rounded" style="font-size:20px;color:#FFD9C2;">chevron_right</span></div>
       <div style="min-width:0;"><p style="margin:0;font-size:15px;font-weight:600;color:#FFFFFF;line-height:1.2;">Kesejahteraan</p><p id="subKesejahteraanBeranda" style="margin:2px 0 0;font-size:12.5px;color:#FFD9C2;line-height:1.3;"></p></div>
     </div>
     <div onclick="bukaKategoriStatusAnakDariBeranda()" class="cursor-pointer" role="button" tabindex="0" style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:18px;padding:12px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0;">
-      <div style="display:flex;align-items:center;justify-content:space-between;"><div style="position:relative;width:38px;height:38px;flex-shrink:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;"><div style="width:38px;height:38px;border-radius:12px;background:#FFEADB;color:#FF6B2C;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="material-symbols-rounded" style="font-size:21px;">child_care</span></div><div style="position:relative;width:38px;height:38px;flex-shrink:0;display:none;">
         <svg width="38" height="38" viewBox="0 0 52 52" fill="none" stroke-width="5" aria-hidden="true"><circle cx="26" cy="26" r="22" stroke="#FFEADB"/><circle class="donut-ring-fill" cx="26" cy="26" r="22" stroke="#FF6B2C" stroke-linecap="round" stroke-opacity="0" stroke-dasharray="0 138.2" transform="rotate(-90 26 26)" style="transition:stroke-dasharray .6s ease;"/></svg>
         <div id="pctStatusAnakBeranda" class="tabular-nums" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#1E293B;">&ndash;</div>
       </div><span class="material-symbols-rounded" style="font-size:20px;color:#94A3B8;">chevron_right</span></div>
       <div style="min-width:0;"><p style="margin:0;font-size:15px;font-weight:600;color:#1E293B;line-height:1.2;">Status anak</p><p id="subStatusAnakBeranda" style="margin:2px 0 0;font-size:12.5px;color:#475569;line-height:1.3;"></p></div>
     </div>
-    <div onclick="bukaDataRombelDariBeranda()" class="cursor-pointer" role="button" tabindex="0" style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:18px;padding:12px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0;">
-      <div style="display:flex;align-items:center;justify-content:space-between;"><div style="width:38px;height:38px;border-radius:12px;background:#FFEADB;color:#FF6B2C;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="material-symbols-rounded" style="font-size:21px;">bar_chart</span></div><span class="material-symbols-rounded" style="font-size:20px;color:#94A3B8;">chevron_right</span></div>
-      <div style="min-width:0;"><p style="margin:0;font-size:15px;font-weight:600;color:#1E293B;line-height:1.2;">Data per rombel</p><p id="subtitleRombel" style="margin:2px 0 0;font-size:12.5px;color:#475569;line-height:1.3;">&ndash;</p></div>
-    </div>
-    <div onclick="nav('download')" class="cursor-pointer" role="button" tabindex="0" style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:18px;padding:12px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0;">
-      <div style="display:flex;align-items:center;justify-content:space-between;"><div style="width:38px;height:38px;border-radius:12px;background:#FFEADB;color:#FF6B2C;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="material-symbols-rounded" style="font-size:21px;">table_view</span></div><span class="material-symbols-rounded" style="font-size:20px;color:#94A3B8;">chevron_right</span></div>
-      <div style="min-width:0;"><p style="margin:0;font-size:15px;font-weight:600;color:#1E293B;line-height:1.2;">Rekap Excel</p><p  style="margin:2px 0 0;font-size:12.5px;color:#475569;line-height:1.3;">Unduh per kelas</p></div>
-    </div>
+    <span id="subtitleRombel" style="display:none"></span>
   </div>
 
   <div style="display:none;">
@@ -7670,9 +7663,9 @@ body,button,input,select,textarea{font-family:'Plus Jakarta Sans','Inter',sans-s
 /* hero siswa -> peach */
 #p-home [style*="height:76px"]{display:none!important}
 #p-home div:has(> [style*="height:76px"]){background:#FFD9C2!important;box-shadow:none!important}
-#p-home div:has(> [style*="height:76px"]) > div{padding:20px!important}
+#p-home div:has(> [style*="height:76px"]) > div{padding:16px!important}
 #p-home div:has(> [style*="height:76px"]) p{color:#1A1A1A!important}
-#p-home div:has(> [style*="height:76px"]) p:first-child{font-size:26px!important;font-weight:700!important}
+#p-home div:has(> [style*="height:76px"]) p:first-child{font-size:24px!important;font-weight:700!important}
 #p-home div:has(> [style*="height:76px"]) p:nth-child(2){color:#6F6F6F!important}
 /* strip rombel/guru/tendik -> 3 kartu */
 #p-home div:has(> [onclick="bukaDataPegawaiDariBeranda('guru')"]){background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;gap:10px!important}
@@ -7702,13 +7695,13 @@ body,button,input,select,textarea{font-family:'Plus Jakarta Sans','Inter',sans-s
 #bottomNav .nav-svg{width:24px;height:24px}
 .nav-fab{pointer-events:auto;position:relative;top:-18px;width:62px;height:62px;border-radius:50%;background:#FF6B2C;border:5px solid #F7F6F4;display:grid;place-items:center;box-shadow:0 8px 20px rgba(255,107,44,.4)}
 /* ring L/P di kartu siswa */
-#p-home div:has(> [style*="height:76px"]) > div{display:grid!important;grid-template-columns:1fr auto!important;align-items:center!important;row-gap:14px!important;column-gap:12px}
-#p-home div:has(> [style*="height:76px"]) > div > button{grid-column:1/-1;width:100%;padding:12px 14px!important;font-size:14px!important}
-#ringLP{position:relative;width:96px;height:96px;flex-shrink:0}
-#ringLP svg{width:96px;height:96px;transform:rotate(-90deg)}
+#p-home div:has(> [style*="height:76px"]) > div{display:grid!important;grid-template-columns:1fr auto!important;align-items:center!important;row-gap:10px!important;column-gap:12px}
+#p-home div:has(> [style*="height:76px"]) > div > button{grid-column:1/-1;width:100%;padding:10px 14px!important;font-size:13px!important}
+#ringLP{position:relative;width:76px;height:76px;flex-shrink:0}
+#ringLP svg{width:76px;height:76px;transform:rotate(-90deg)}
 #ringLP .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-#ringLP b{font-size:24px;line-height:1;font-weight:700;color:#1A1A1A}
-#ringLP span{font-size:11px;color:#6F6F6F;margin-top:2px}
+#ringLP b{font-size:19px;line-height:1;font-weight:700;color:#1A1A1A}
+#ringLP span{font-size:10px;color:#6F6F6F;margin-top:2px}
 </style>
 <script>
 (function(){
