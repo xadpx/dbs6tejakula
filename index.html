@@ -5,7 +5,7 @@
   <meta name="viewport"
       content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="color-scheme" content="light only">
-  <meta name="theme-color" content="#F8FAFC">
+  <meta name="theme-color" content="#F7F6F4">
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -35,14 +35,14 @@
       --color-bg-card:    #F8FAFC;
       --color-bg-card-solid: #F8FAFC;
 
-      --color-primary:      #1E40AF;
-      --color-primary-deep: #1E40AF;
-      --color-primary-soft: rgba(30,64,175,.14);
+      --color-primary:      #FF6B2C;
+      --color-primary-deep: #FF6B2C;
+      --color-primary-soft: rgba(255,107,44,.14);
 
       --color-accent-blue:    #8ECDF7;
       --color-accent-blue-deep: #4A90D9;
       --color-accent-purple:  #93A8E0;
-      --color-accent-purple-deep: #1E40AF;
+      --color-accent-purple-deep: #FF6B2C;
       --color-accent-green:   #7FD8A4;
       --color-accent-orange:  #F6C667;
       --color-accent-pink:    #F7A8A8;
@@ -61,7 +61,7 @@
       --glass-highlight:  rgba(255,255,255,.85);
       --glass-shadow-col: 20,20,43;
 
-      --color-nav-active-bg: #1E40AF;
+      --color-nav-active-bg: #FF6B2C;
       --color-nav-inactive:  #6B6E8F;
 
       /* Spacing */
@@ -81,7 +81,7 @@
       --shadow-card: 0 10px 30px rgba(20,20,43,.06);
       --shadow-fab:  0 6px 16px rgba(20,20,43,.1);
       --shadow-nav:  0 -2px 16px rgba(20,20,43,.06);
-      --shadow-hero: 0 16px 34px rgba(30,64,175,.28);
+      --shadow-hero: 0 16px 34px rgba(255,107,44,.28);
 
       /* Font */
       --font-family: 'Inter', 'Sora', sans-serif;
@@ -168,9 +168,9 @@
       user-select:none;
     }
     .kategori-chip:has(.kategori:checked){
-      background:#E9EFFB;
-      color:#1E40AF;
-      border-color:#DCE6F8;
+      background:#FFEADB;
+      color:#FF6B2C;
+      border-color:#FFD9C2;
     }
     .kategori-chip .chip-check{
       display:inline-flex;
@@ -189,8 +189,8 @@
       transition:.15s;
     }
     .kategori-chip:has(.kategori:checked) .chip-check{
-      background:#1E40AF;
-      border-color:#1E40AF;
+      background:#FF6B2C;
+      border-color:#FF6B2C;
       color:#fff;
     }
     .kategori-list{
@@ -509,7 +509,7 @@
       box-shadow: var(--neu-raised-sm);
     }
     .neu-search-icon .material-symbols-rounded{
-      color: #1E40AF !important;
+      color: #FF6B2C !important;
     }
     .neu-dropdown-inset{
       background: #F8FAFC;
@@ -640,7 +640,7 @@
       z-index: 1;
       width: 70%; max-width: 30px;
       border-radius: 20px;
-      background: linear-gradient(180deg,#F0B8CE 0%,#6B86D0 45%,#1E40AF 100%);
+      background: linear-gradient(180deg,#F0B8CE 0%,#6B86D0 45%,#FF6B2C 100%);
       transition: height .6s cubic-bezier(.34,1.15,.64,1), width .2s ease;
       overflow: visible;
     }
@@ -725,7 +725,7 @@
     }
     .icon-badge-purple {
       width: 30px; height: 30px; border-radius: 10px;
-      background: linear-gradient(160deg,#93A8E0,#1E40AF);
+      background: linear-gradient(160deg,#93A8E0,#FF6B2C);
       display: flex; align-items: center; justify-content: center; color: #fff;
     }
     .chart-glass-wrap {
@@ -802,7 +802,7 @@
     .center-label .cl-name { display:block; font-size: 13px; font-weight: 500; color: var(--color-text-secondary); order: 1; }
     .center-label .cl-pct { display:block; font-size: 19px; font-weight: 600; color: var(--color-text-primary); margin-top:3px; order: 2; }
     .legend-chip-neu.legend-chip-selected {
-      box-shadow: 0 0 0 2px rgba(30,64,175,.35), var(--neu-raised-sm);
+      box-shadow: 0 0 0 2px rgba(255,107,44,.35), var(--neu-raised-sm);
       transform: translateY(-1px);
     }
     .legend-chip-neu.legend-chip-pressed {
@@ -876,7 +876,7 @@
     }
 
     #modalStickyHeader.header-gradient-mode {
-      background: #1E40AF;
+      background: #FF6B2C;
     }
     #modalStickyHeader.header-gradient-mode #modalDragHandleBar {
       background: #FFFFFF;
@@ -1009,8 +1009,8 @@
       --sub: #64748B;
       --card: #F8FAFC;
       --card-border: #ECEDF0;
-      --grad1: linear-gradient(135deg, #4A6AC8 0%, #1E40AF 100%);
-      --grad2: linear-gradient(90deg, #3B5FCC 0%, #1E40AF 100%);
+      --grad1: linear-gradient(135deg, #4A6AC8 0%, #FF6B2C 100%);
+      --grad2: linear-gradient(90deg, #3B5FCC 0%, #FF6B2C 100%);
       /* Dua warna kunci neumorphism: highlight (terang, arah kiri-atas)
          dan shadow (gelap, arah kanan-bawah), keduanya diturunkan dari
          base color #F8FAFC supaya elemen kelihatan "timbul" dari
@@ -1150,7 +1150,7 @@
     .stat-mini-pink{   background:linear-gradient(160deg,#FBB6C0,#F4808F); box-shadow:none; }
     .stat-mini-blue{   background:linear-gradient(160deg,#9BD1F7,#5FA8ED); box-shadow:none; }
     .stat-mini-yellow{ background:linear-gradient(160deg,#FBDE9B,#F0BB55); box-shadow:none; }
-    .stat-mini-purple{ background:linear-gradient(160deg,#93A8E0,#1E40AF); box-shadow:none; }
+    .stat-mini-purple{ background:linear-gradient(160deg,#93A8E0,#FF6B2C); box-shadow:none; }
 
     /* ===== Komponen tambahan yang belum neumorphic — diseragamkan di sini ===== */
     .kategori-chip{
@@ -1162,12 +1162,12 @@
     }
     .kategori-chip:has(.kategori:checked){
       background: var(--neu-bg) !important;
-      color: #1E40AF !important;
+      color: #FF6B2C !important;
       box-shadow: var(--neu-pressed-sm) !important;
     }
     .kategori-chip:has(.kategori:checked) .chip-check{
-      background:#1E40AF !important;
-      border-color:#1E40AF !important;
+      background:#FF6B2C !important;
+      border-color:#FF6B2C !important;
       color:#fff !important;
     }
     .neu-mini-pill{
@@ -1265,12 +1265,12 @@
     color:#1B2347 !important;
   }
   .kategori-chip:has(.kategori:checked){
-    background:linear-gradient(145deg,rgba(30,64,175,.26),rgba(30,64,175,.20)) !important;
-    border:1px solid rgba(30,64,175,.35) !important;
+    background:linear-gradient(145deg,rgba(255,107,44,.26),rgba(255,107,44,.20)) !important;
+    border:1px solid rgba(255,107,44,.35) !important;
     color:#1E3A8A !important;
     box-shadow:none;
   }
-  .kategori-chip:has(.kategori:checked) .chip-check{background:#1E40AF !important;border-color:#1E40AF !important;color:#fff !important}
+  .kategori-chip:has(.kategori:checked) .chip-check{background:#FF6B2C !important;border-color:#FF6B2C !important;color:#fff !important}
 
   /* ===== Card Grafik Data: glass seperti card lain ===== */
   .chart-card-carousel{
@@ -1295,23 +1295,23 @@
   }
 </style>
   <style id="tema-flat">
-  /* ===== TEMA FLAT MURNI — aksen Royal Cobalt #1E40AF =====
+  /* ===== TEMA FLAT MURNI — aksen Royal Cobalt #FF6B2C =====
      Aturan: hanya warna solid; tanpa gradasi, blur/kaca, bayangan, transparansi.
-     Aksen: #1E40AF. Bobot font maksimum 600. */
+     Aksen: #FF6B2C. Bobot font maksimum 600. */
   :root{
     --font-family:'Inter','Plus Jakarta Sans',sans-serif;
     --f-page:#E5EBF7;       /* di luar kolom aplikasi (layar lebar) */
     --f-bg:#F1F4FB;         /* latar aplikasi */
     --f-card:#FFFFFF;
     --f-fill:#F5F8FE;       /* isi di dalam kartu (baris, chip legenda) */
-    --f-ctl:#E9EFFB;        /* kontrol: kolom cari, chip, tombol ikon, trek grafik */
-    --f-ctl-press:#DCE6F8;
-    --f-line:#DCE6F8;
-    --f-accent:#1E40AF; --f-accent-deep:#1E40AF;
-    --f-bar:#A3AEC0; --f-bar-sel:#1E40AF;
+    --f-ctl:#FFEADB;        /* kontrol: kolom cari, chip, tombol ikon, trek grafik */
+    --f-ctl-press:#FFD9C2;
+    --f-line:#FFD9C2;
+    --f-accent:#FF6B2C; --f-accent-deep:#FF6B2C;
+    --f-bar:#A3AEC0; --f-bar-sel:#FF6B2C;
     --f-ink:#1E293B; --f-sub:#475569;
-    --f-navy:#1E40AF; --f-navy-deep:#1E3A8A;   /* khusus menu bawah & tombol unduh */
-    --c-laki:#1E40AF; --c-laki-teks:#1E40AF; --c-laki-bg:#E9EFFB;
+    --f-navy:#FF6B2C; --f-navy-deep:#1E3A8A;   /* khusus menu bawah & tombol unduh */
+    --c-laki:#FF6B2C; --c-laki-teks:#FF6B2C; --c-laki-bg:#FFEADB;
     --c-perempuan:#D97706; --c-perempuan-bg:#FEF3E2;   /* warna jenis kelamin: ubah di sini saja */
 
     /* token lama dipetakan ke flat, jadi semua pemakaian var(--neu-*) ikut berubah */
@@ -1319,10 +1319,10 @@
     --neu-dark:transparent; --neu-dark-soft:transparent; --neu-light:transparent;
     --neu-raised-sm:none; --neu-raised-md:none; --neu-raised-lg:none;
     --neu-pressed-sm:none; --neu-pressed-md:none;
-    --grad1:#1E40AF; --grad2:#1E40AF;
+    --grad1:#FF6B2C; --grad2:#FF6B2C;
     --ink:#1E293B; --sub:#475569; --card:#FFFFFF; --card-border:transparent;
-    --color-primary:#1E40AF; --color-primary-deep:#1E40AF; --color-primary-soft:#E9EFFB;
-    --color-nav-active-bg:#1E40AF; --color-nav-inactive:#64748B;
+    --color-primary:#FF6B2C; --color-primary-deep:#FF6B2C; --color-primary-soft:#FFEADB;
+    --color-nav-active-bg:#FF6B2C; --color-nav-inactive:#64748B;
     --color-text-primary:#1E293B; --color-text-secondary:#475569;
     --color-border:transparent; --glass-border:transparent;
     --color-bg-app-1:#F1F4FB; --color-bg-app-2:#F1F4FB; --color-bg-app-3:#F1F4FB;
@@ -1330,11 +1330,11 @@
     --blur-glass:none; --blur-glass-sm:none; --blur-nav:none; --blur-hero:none; --blur-chip:none;
     --shadow-card:none; --shadow-fab:none; --shadow-nav:none; --shadow-hero:none;
   }
-  .text-blue-600,.hover\:text-blue-600:hover{color:#1E40AF !important}
+  .text-blue-600,.hover\:text-blue-600:hover{color:#FF6B2C !important}
   /* spinner harus benar-benar hilang saat diberi class hidden (tidak bergantung urutan CSS Tailwind) */
   .spinner-ring-gray.hidden,.skeleton-shimmer.hidden{display:none !important}
   /* indikator menu bawah: spesifik agar selalu menang */
-  #bottomNav .nav-btn.nav-active{background:#1E40AF !important}
+  #bottomNav .nav-btn.nav-active{background:#FF6B2C !important}
   #bottomNav .nav-btn.nav-active .nav-icon-wrap,
   #bottomNav .nav-btn.nav-active .nav-icon-wrap .nav-icon{color:#FFFFFF !important}
   /* subjudul & teks bantu: lebih ringan dari judul */
@@ -1415,8 +1415,8 @@
     box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;
     border-radius:20px !important;
   }
-  .hero-eyebrow{color:#DCE6F8}
-  .hero-sub{color:#DCE6F8}
+  .hero-eyebrow{color:#FFD9C2}
+  .hero-sub{color:#FFD9C2}
   .hero-watermark{opacity:.12}
 
   /* ---- chip kategori ---- */
@@ -1472,21 +1472,21 @@
     background:#F1F5F9 !important;border:2px solid transparent !important;
     transition:background .2s ease,border-color .2s ease;
   }
-  .pillbar-col.sel .pillbar-bar-wrap{background:#FFFFFF !important;border-color:#1E40AF !important}
+  .pillbar-col.sel .pillbar-bar-wrap{background:#FFFFFF !important;border-color:#FF6B2C !important}
   .pillbar-bar{background:#A3AEC0 !important;transition:background .2s ease}
-  .pillbar-col.sel .pillbar-bar{background:#1E40AF !important}
+  .pillbar-col.sel .pillbar-bar{background:#FF6B2C !important}
   .pillbar-val{font-weight:700;color:#FFFFFF}
   .pillbar-name{color:#64748B;font-weight:600}
-  .pillbar-col.sel .pillbar-name{color:#1E40AF;font-weight:700}
-  .pillbar-hint-tooltip,.swipe-hint-grafik{background:#1E40AF !important}
-  .pillbar-hint-tooltip::after{background:#1E40AF !important}
+  .pillbar-col.sel .pillbar-name{color:#FF6B2C;font-weight:700}
+  .pillbar-hint-tooltip,.swipe-hint-grafik{background:#FF6B2C !important}
+  .pillbar-hint-tooltip::after{background:#FF6B2C !important}
   #rombelSummary{
     border-top:none;margin:14px 0 2px;padding:12px 16px;gap:10px;
     background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;
   }
-  #rombelSummary .rs-dot{width:13px;height:13px;border-radius:3px;background:#1E40AF}
+  #rombelSummary .rs-dot{width:13px;height:13px;border-radius:3px;background:#FF6B2C}
   #rombelSummary .rs-nama{font-weight:700;color:#0F172A}
-  #rombelSummary .rs-l{font-weight:700;color:#1E40AF}
+  #rombelSummary .rs-l{font-weight:700;color:#FF6B2C}
   #rombelSummary .rs-p{font-weight:700;color:#C2410C}
   #rombelSummary .rs-sep{width:2px;background:#CBD5E1;border-radius:2px}
 
@@ -1586,7 +1586,7 @@ input::placeholder{color:#64748B !important;opacity:1}
 .akun-lbl{font-size:13px;color:#475569}
 .akun-val{font-size:15px;font-weight:500;color:#1E293B;word-break:break-all;margin-top:2px}
 .akun-aksi{display:flex;gap:8px;flex-shrink:0}
-.akun-btn{width:40px;height:40px;border-radius:50%;background:#E9EFFB;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#475569}
+.akun-btn{width:40px;height:40px;border-radius:50%;background:#FFEADB;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#475569}
 .akun-btn .material-symbols-rounded{font-size:20px}
 #previewDokumen:not(.hidden){display:flex}
 #previewDokumen.hidden{display:none}
@@ -1597,17 +1597,17 @@ input::placeholder{color:#64748B !important;opacity:1}
 .dok-nama{font-size:15px;font-weight:500;color:#1E293B;display:block}
 .dok-sub{display:block;font-size:12.5px;color:#64748B;margin-top:1px}
 .dok-semua{background:#F7F9FE;padding-top:8px;padding-bottom:8px}
-.dok-badge{display:inline-flex;align-items:center;gap:3px;background:#E9EFFB;color:#3B3F9E;font-size:12px;font-weight:600;line-height:1;padding:5px 9px 5px 7px;border-radius:999px}
+.dok-badge{display:inline-flex;align-items:center;gap:3px;background:#FFEADB;color:#3B3F9E;font-size:12px;font-weight:600;line-height:1;padding:5px 9px 5px 7px;border-radius:999px}
 .dok-badge .material-symbols-rounded{font-size:14px}
 .dok-spin{display:none;width:12px;height:12px;margin:0 1px;border:2px solid #C3C7F0;border-top-color:#3B3F9E;border-radius:50%;box-sizing:border-box;animation:dokSpin .7s linear infinite}
 .dok-badge.memuat .material-symbols-rounded{display:none}
 .dok-badge.memuat .dok-spin{display:inline-block}
 .dok-row[aria-busy="true"]{cursor:progress}
 @keyframes dokSpin{to{transform:rotate(360deg)}}
- .akun-tabs{flex:0 0 auto;display:flex;gap:4px;background:#E9EFFB;border-radius:999px;padding:4px;margin:2px 0 10px}
+ .akun-tabs{flex:0 0 auto;display:flex;gap:4px;background:#FFEADB;border-radius:999px;padding:4px;margin:2px 0 10px}
 .akun-tabs.hidden{display:none}
 .akun-tab{flex:1;height:36px;border:0;border-radius:999px;background:transparent;font:500 14px Inter,sans-serif;color:#475569;cursor:pointer}
-.akun-tab.aktif{background:#fff;color:#1E40AF;font-weight:600;box-shadow:0 1px 2px rgba(15,23,42,.08)}
+.akun-tab.aktif{background:#fff;color:#FF6B2C;font-weight:600;box-shadow:0 1px 2px rgba(15,23,42,.08)}
 .akun-cari{width:100%;box-sizing:border-box;height:44px;border:1px solid #DCE3F0;border-radius:14px;background:#fff;padding:0 14px;font:400 15px Inter,sans-serif;color:#1E293B;margin:0 0 10px;outline:none}
 .akun-grup{background:#fff;border-radius:16px;margin:0 0 8px;padding:0 16px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
 .akun-grup summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -1646,8 +1646,8 @@ input::placeholder{color:#64748B !important;opacity:1}
 .ultah-x{position:absolute;top:2px;right:2px;width:44px;height:44px;border:none;background:transparent;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#475569;cursor:pointer}
 .ultah-x:active{background:#F1F5F9}
 .ultah-x .material-symbols-rounded{font-size:22px}
-.ultah-ikon{width:44px;height:44px;border-radius:14px;background:#E9EFFB;margin:0 auto 8px;display:flex;align-items:center;justify-content:center}
-.ultah-ikon .material-symbols-rounded{font-size:26px;color:#1E40AF}
+.ultah-ikon{width:44px;height:44px;border-radius:14px;background:#FFEADB;margin:0 auto 8px;display:flex;align-items:center;justify-content:center}
+.ultah-ikon .material-symbols-rounded{font-size:26px;color:#FF6B2C}
 .ultah-judul{font-size:17px;font-weight:600;color:#0F172A;line-height:1.25;letter-spacing:-.01em}
 .ultah-tgl{font-size:12px;color:#475569;margin-top:2px}
 .ultah-car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:8px -14px 0;touch-action:pan-x}
@@ -1657,9 +1657,9 @@ input::placeholder{color:#64748B !important;opacity:1}
 .ultah-m{font-size:13px;color:#475569;margin-top:4px}
 .ultah-dots{display:flex;gap:6px;justify-content:center;margin-top:6px}
 .ultah-dots i{width:7px;height:7px;border-radius:999px;background:#CBD5E1;transition:width .2s ease,background .2s ease}
-.ultah-dots i.on{width:18px;background:#1E40AF}
+.ultah-dots i.on{width:18px;background:#FF6B2C}
 .ultah-hint{font-size:12px;color:#64748B;margin-top:4px;min-height:14px}
-.ultah-tutup{margin-top:8px;width:100%;height:42px;border:none;border-radius:12px;background:#1E40AF;color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+.ultah-tutup{margin-top:8px;width:100%;height:42px;border:none;border-radius:12px;background:#FF6B2C;color:#fff;font-size:15px;font-weight:600;cursor:pointer}
 .ultah-tutup:active{background:#1B3A9E}
 </style>
 <style id="revisi-donut-pil">
@@ -1670,11 +1670,11 @@ input::placeholder{color:#64748B !important;opacity:1}
 .pillbar-col.sel .pillbar-val{color:#0F172A !important;font-weight:700 !important}
 .pillbar-bar-wrap,.chart-card-carousel .pillbar-bar-wrap,.pillbar-col.sel .pillbar-bar-wrap{width:26px !important;height:84px !important;padding:0 !important;border:none !important;border-radius:13px !important;background:#F1F5F9 !important;box-shadow:none !important;overflow:hidden}
 .pillbar-bar{width:100% !important;max-width:none !important;border-radius:13px !important;background:#A3AEC0 !important}
-.pillbar-col.sel .pillbar-bar{background:#1E40AF !important}
+.pillbar-col.sel .pillbar-bar{background:#FF6B2C !important}
 </style>
 <style id="revisi-nav-bawah">
 /* ===== Menu bawah: bar menempel di dasar layar (sticky), ikon di atas label ===== */
-:root{--nav-aktif:#1E40AF;--nav-aktif-bg:#E9EFFB}
+:root{--nav-aktif:#FF6B2C;--nav-aktif-bg:#FFEADB}
 #bottomNav{padding:0 !important}
 #bottomNav.nav-hidden{transform:translate(-50%,0) !important;opacity:1 !important}
 #bottomNavBlur{display:none !important}
@@ -1685,6 +1685,26 @@ input::placeholder{color:#64748B !important;opacity:1}
 .nav-svg{flex-shrink:0;display:block}
 .nav-label{display:block !important;font-size:12px;font-weight:500;letter-spacing:0;color:#475569}
 #bottomNav .nav-btn.nav-active .nav-label{color:var(--nav-aktif) !important;font-weight:600}
+</style>
+<style id="restyle-ref">
+:root{--color-bg-app-1:#F7F6F4;--color-bg-app-2:#F7F6F4;--color-bg-app-3:#F7F6F4;--color-bg-card:#fff;--color-primary:#FF6B2C;--color-primary-soft:#FFEADB;--color-text-primary:#1A1A1A;--color-text-secondary:#6F6F6F;--color-nav-inactive:#6F6F6F;--nav-aktif:#FF6B2C;--nav-aktif-bg:transparent;--radius-lg:22px;--font-family:'Plus Jakarta Sans','Inter',sans-serif}
+html,body{background:#F7F6F4!important}
+body,button,input,select,textarea{font-family:'Plus Jakarta Sans','Inter',sans-serif!important}
+#p-home [style*="border-radius:18px"]{border-radius:22px!important;border-color:transparent!important;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+#p-home [style*="height:76px"]{background:#FFD9C2!important}
+#avatarGuruBtn{width:48px!important;height:48px!important}
+#greetingBlock p:first-child{font-size:12px!important;font-weight:500!important}
+#namaGuruAktif{font-size:16px!important;font-weight:700!important;letter-spacing:-.01em!important}
+#btnNotifUpdate{width:44px!important;height:44px!important;background:#fff!important;box-shadow:0 2px 8px rgba(0,0,0,.05)!important;border:none!important}
+#btnNotifUpdate .material-symbols-rounded{font-size:20px!important;color:#1A1A1A!important}
+#bottomNav{max-width:480px!important;padding:0!important}
+#bottomNav .neu-nav-flat{height:calc(84px + env(safe-area-inset-bottom,0px));background:#fff!important;border-radius:28px 28px 0 0!important;box-shadow:0 -4px 20px rgba(0,0,0,.05)!important;padding:0 10px calc(14px + env(safe-area-inset-bottom,0px))!important;gap:0!important;align-items:flex-end!important}
+#bottomNav .nav-btn{padding:0!important;gap:4px!important;background:transparent!important}
+#bottomNav .nav-label{font-size:11px!important;font-weight:500!important;letter-spacing:0!important}
+#bottomNav .nav-btn.nav-active .nav-label{color:#FF6B2C!important;font-weight:600!important}
+#bottomNav .nav-btn.nav-active .nav-icon-wrap,#bottomNav .nav-btn.nav-active .nav-icon-wrap .nav-svg{color:#FF6B2C!important}
+#bottomNav .nav-svg{width:24px;height:24px}
+.nav-fab{pointer-events:auto;position:relative;top:-18px;width:62px;height:62px;border-radius:50%;background:#FF6B2C;border:5px solid #F7F6F4;display:grid;place-items:center;box-shadow:0 8px 20px rgba(255,107,44,.4);flex-shrink:0}
 </style>
 </head>
 <body class="text-base">
@@ -1771,7 +1791,7 @@ input::placeholder{color:#64748B !important;opacity:1}
 
   <div class="flex items-center justify-between">
     <div class="flex items-center" style="min-width:0; gap:10px;">
-      <div id="avatarGuruBtn" class="flex items-center justify-center" style="width:46px;height:46px;border-radius:50%;flex-shrink:0;background:#E9EFFB;box-shadow:none;padding:3px;">
+      <div id="avatarGuruBtn" class="flex items-center justify-center" style="width:46px;height:46px;border-radius:50%;flex-shrink:0;background:#FFEADB;box-shadow:none;padding:3px;">
         <span class="avatar-badge"><span class="material-symbols-rounded">key</span></span>
         <div id="avatarGuruWrap" class="flex items-center justify-center" style="width:100%;height:100%;border-radius:50%;overflow:hidden;flex-shrink:0;">
           <img id="avatarGuruImg" src="" class="hidden" style="width:100%;height:100%;object-fit:cover;">
@@ -1808,13 +1828,13 @@ input::placeholder{color:#64748B !important;opacity:1}
   <div style="position:relative;">
 
   <div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:18px;overflow:hidden;margin-bottom:10px;">
-    <div style="height:76px;background:#E9EFFB;display:flex;align-items:center;justify-content:center;"><span class="material-symbols-rounded" style="font-size:54px;color:#1E40AF;font-variation-settings:'FILL' 1;">groups_2</span></div>
+    <div style="height:76px;background:#FFEADB;display:flex;align-items:center;justify-content:center;"><span class="material-symbols-rounded" style="font-size:54px;color:#FF6B2C;font-variation-settings:'FILL' 1;">groups_2</span></div>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;">
       <div style="min-width:0;">
-        <p style="margin:0;font-size:22px;font-weight:600;color:#0F172A;line-height:1.15;display:flex;align-items:baseline;gap:6px;"><span id="tot" class="hidden tabular-nums">0</span><span id="totSpin" class="spinner-ring-gray" style="width:18px;height:18px;align-self:center;background:conic-gradient(from 0deg, transparent 0%, #1E40AF 100%);"></span><span style="font-size:14px;font-weight:500;color:#64748B;">siswa</span></p>
+        <p style="margin:0;font-size:22px;font-weight:600;color:#0F172A;line-height:1.15;display:flex;align-items:baseline;gap:6px;"><span id="tot" class="hidden tabular-nums">0</span><span id="totSpin" class="spinner-ring-gray" style="width:18px;height:18px;align-self:center;background:conic-gradient(from 0deg, transparent 0%, #FF6B2C 100%);"></span><span style="font-size:14px;font-weight:500;color:#64748B;">siswa</span></p>
         <p style="margin:3px 0 0;font-size:12px;color:#64748B;line-height:1.3;"><span id="pctL" class="tabular-nums">&ndash;</span> laki-laki &middot; <span id="pctP" class="tabular-nums">&ndash;</span> perempuan<span class="hidden"><span id="pctLTxt"></span><span id="pctPTxt"></span></span></p>
       </div>
-      <button type="button" onclick="nav('siswa')" style="flex:0 0 auto;background:#1E40AF;color:#FFFFFF;border:0;border-radius:12px;padding:10px 14px;font:600 13px Inter,sans-serif;white-space:nowrap;cursor:pointer;">Lihat siswa &rsaquo;</button>
+      <button type="button" onclick="nav('siswa')" style="flex:0 0 auto;background:#FF6B2C;color:#FFFFFF;border:0;border-radius:12px;padding:10px 14px;font:600 13px Inter,sans-serif;white-space:nowrap;cursor:pointer;">Lihat siswa &rsaquo;</button>
     </div>
   </div>
   <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#FFFFFF;border:1px solid #E2E8F0;border-radius:18px;padding:11px 0;margin-bottom:10px;">
@@ -1824,36 +1844,36 @@ input::placeholder{color:#64748B !important;opacity:1}
     </div>
     <div onclick="bukaDataPegawaiDariBeranda('guru')" class="cursor-pointer" role="button" tabindex="0" style="display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;border-left:1px solid #E2E8F0;">
       <span class="material-symbols-rounded" style="font-size:20px;color:#64748B;">school</span>
-      <div><p style="font-size:12px;color:#64748B;margin:0;line-height:1.2;">Guru</p><p style="font-size:18px;font-weight:600;color:#0F172A;margin:2px 0 0;line-height:1.1;"><span id="totGuru" class="hidden tabular-nums">0</span><span id="totGuruSpin" class="spinner-ring-gray" style="width:14px;height:14px;background:conic-gradient(from 0deg, transparent 0%, #1E40AF 100%);"></span></p></div>
+      <div><p style="font-size:12px;color:#64748B;margin:0;line-height:1.2;">Guru</p><p style="font-size:18px;font-weight:600;color:#0F172A;margin:2px 0 0;line-height:1.1;"><span id="totGuru" class="hidden tabular-nums">0</span><span id="totGuruSpin" class="spinner-ring-gray" style="width:14px;height:14px;background:conic-gradient(from 0deg, transparent 0%, #FF6B2C 100%);"></span></p></div>
     </div>
     <div onclick="bukaDataPegawaiDariBeranda('tendik')" class="cursor-pointer" role="button" tabindex="0" style="display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;border-left:1px solid #E2E8F0;">
       <span class="material-symbols-rounded" style="font-size:20px;color:#64748B;">badge</span>
-      <div><p style="font-size:12px;color:#64748B;margin:0;line-height:1.2;">Tendik</p><p style="font-size:18px;font-weight:600;color:#0F172A;margin:2px 0 0;line-height:1.1;"><span id="totTendik" class="hidden tabular-nums">0</span><span id="totTendikSpin" class="spinner-ring-gray" style="width:14px;height:14px;background:conic-gradient(from 0deg, transparent 0%, #1E40AF 100%);"></span></p></div>
+      <div><p style="font-size:12px;color:#64748B;margin:0;line-height:1.2;">Tendik</p><p style="font-size:18px;font-weight:600;color:#0F172A;margin:2px 0 0;line-height:1.1;"><span id="totTendik" class="hidden tabular-nums">0</span><span id="totTendikSpin" class="spinner-ring-gray" style="width:14px;height:14px;background:conic-gradient(from 0deg, transparent 0%, #FF6B2C 100%);"></span></p></div>
     </div>
   </div>
 
   <div style="display:flex;align-items:center;justify-content:space-between;margin:12px 2px 8px;"><p style="margin:0;font-size:15px;font-weight:600;color:#1E293B;">Pintasan</p></div>
   <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px;">
-    <div onclick="bukaKategoriKesejahteraanDariBeranda()" class="cursor-pointer" role="button" tabindex="0" style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:18px;padding:12px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0;background:#1E40AF;border-color:#1E40AF;">
+    <div onclick="bukaKategoriKesejahteraanDariBeranda()" class="cursor-pointer" role="button" tabindex="0" style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:18px;padding:12px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0;background:#FF6B2C;border-color:#FF6B2C;">
       <div style="display:flex;align-items:center;justify-content:space-between;"><div style="position:relative;width:38px;height:38px;flex-shrink:0;">
         <svg width="38" height="38" viewBox="0 0 52 52" fill="none" stroke-width="5" aria-hidden="true"><circle cx="26" cy="26" r="22" stroke="rgba(255,255,255,.3)"/><circle class="donut-ring-fill" cx="26" cy="26" r="22" stroke="#FFFFFF" stroke-linecap="round" stroke-opacity="0" stroke-dasharray="0 138.2" transform="rotate(-90 26 26)" style="transition:stroke-dasharray .6s ease;"/></svg>
         <div id="pctKesejahteraanBeranda" class="tabular-nums" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#FFFFFF;">&ndash;</div>
-      </div><span class="material-symbols-rounded" style="font-size:20px;color:#DCE6F8;">chevron_right</span></div>
-      <div style="min-width:0;"><p style="margin:0;font-size:15px;font-weight:600;color:#FFFFFF;line-height:1.2;">Kesejahteraan</p><p id="subKesejahteraanBeranda" style="margin:2px 0 0;font-size:12.5px;color:#DCE6F8;line-height:1.3;"></p></div>
+      </div><span class="material-symbols-rounded" style="font-size:20px;color:#FFD9C2;">chevron_right</span></div>
+      <div style="min-width:0;"><p style="margin:0;font-size:15px;font-weight:600;color:#FFFFFF;line-height:1.2;">Kesejahteraan</p><p id="subKesejahteraanBeranda" style="margin:2px 0 0;font-size:12.5px;color:#FFD9C2;line-height:1.3;"></p></div>
     </div>
     <div onclick="bukaKategoriStatusAnakDariBeranda()" class="cursor-pointer" role="button" tabindex="0" style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:18px;padding:12px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0;">
       <div style="display:flex;align-items:center;justify-content:space-between;"><div style="position:relative;width:38px;height:38px;flex-shrink:0;">
-        <svg width="38" height="38" viewBox="0 0 52 52" fill="none" stroke-width="5" aria-hidden="true"><circle cx="26" cy="26" r="22" stroke="#E9EFFB"/><circle class="donut-ring-fill" cx="26" cy="26" r="22" stroke="#1E40AF" stroke-linecap="round" stroke-opacity="0" stroke-dasharray="0 138.2" transform="rotate(-90 26 26)" style="transition:stroke-dasharray .6s ease;"/></svg>
+        <svg width="38" height="38" viewBox="0 0 52 52" fill="none" stroke-width="5" aria-hidden="true"><circle cx="26" cy="26" r="22" stroke="#FFEADB"/><circle class="donut-ring-fill" cx="26" cy="26" r="22" stroke="#FF6B2C" stroke-linecap="round" stroke-opacity="0" stroke-dasharray="0 138.2" transform="rotate(-90 26 26)" style="transition:stroke-dasharray .6s ease;"/></svg>
         <div id="pctStatusAnakBeranda" class="tabular-nums" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#1E293B;">&ndash;</div>
       </div><span class="material-symbols-rounded" style="font-size:20px;color:#94A3B8;">chevron_right</span></div>
       <div style="min-width:0;"><p style="margin:0;font-size:15px;font-weight:600;color:#1E293B;line-height:1.2;">Status anak</p><p id="subStatusAnakBeranda" style="margin:2px 0 0;font-size:12.5px;color:#475569;line-height:1.3;"></p></div>
     </div>
     <div onclick="bukaDataRombelDariBeranda()" class="cursor-pointer" role="button" tabindex="0" style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:18px;padding:12px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0;">
-      <div style="display:flex;align-items:center;justify-content:space-between;"><div style="width:38px;height:38px;border-radius:12px;background:#E9EFFB;color:#1E40AF;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="material-symbols-rounded" style="font-size:21px;">bar_chart</span></div><span class="material-symbols-rounded" style="font-size:20px;color:#94A3B8;">chevron_right</span></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;"><div style="width:38px;height:38px;border-radius:12px;background:#FFEADB;color:#FF6B2C;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="material-symbols-rounded" style="font-size:21px;">bar_chart</span></div><span class="material-symbols-rounded" style="font-size:20px;color:#94A3B8;">chevron_right</span></div>
       <div style="min-width:0;"><p style="margin:0;font-size:15px;font-weight:600;color:#1E293B;line-height:1.2;">Data per rombel</p><p id="subtitleRombel" style="margin:2px 0 0;font-size:12.5px;color:#475569;line-height:1.3;">&ndash;</p></div>
     </div>
     <div onclick="nav('download')" class="cursor-pointer" role="button" tabindex="0" style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:18px;padding:12px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0;">
-      <div style="display:flex;align-items:center;justify-content:space-between;"><div style="width:38px;height:38px;border-radius:12px;background:#E9EFFB;color:#1E40AF;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="material-symbols-rounded" style="font-size:21px;">table_view</span></div><span class="material-symbols-rounded" style="font-size:20px;color:#94A3B8;">chevron_right</span></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;"><div style="width:38px;height:38px;border-radius:12px;background:#FFEADB;color:#FF6B2C;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="material-symbols-rounded" style="font-size:21px;">table_view</span></div><span class="material-symbols-rounded" style="font-size:20px;color:#94A3B8;">chevron_right</span></div>
       <div style="min-width:0;"><p style="margin:0;font-size:15px;font-weight:600;color:#1E293B;line-height:1.2;">Rekap Excel</p><p  style="margin:2px 0 0;font-size:12.5px;color:#475569;line-height:1.3;">Unduh per kelas</p></div>
     </div>
   </div>
@@ -1863,7 +1883,7 @@ input::placeholder{color:#64748B !important;opacity:1}
     <div class="chart-card-carousel" id="cardDataRombel" style="width:100%; margin-top:0; margin-bottom:12px;">
       <div class="flex items-center justify-between mb-0.5">
         <div class="flex items-center gap-1.5">
-          <div style="width:24px;height:24px;border-radius:8px;background:#1E40AF;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:none;">
+          <div style="width:24px;height:24px;border-radius:8px;background:#FF6B2C;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:none;">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
           </div>
           <p class="font-semibold text-[16px] text-gray-800 m-0">Data per Rombel</p>
@@ -2011,7 +2031,7 @@ class="hidden premium-popup-overlay fixed inset-0 bg-black/40 backdrop-blur-sm f
       <div id="dataTabTrack" data-no-ripple class="flex items-center mb-4" style="background: var(--neu-bg);border:none;border-radius:9999px;padding:3px;gap:0;box-shadow: var(--neu-pressed-sm);">
         <button id="tabDataGuru" onclick="switchDataTab('guru')"
           class="flex-1 flex items-center justify-center gap-1 text-[14px] font-medium py-1.5 px-2 rounded-full transition-all duration-200"
-          style="background:#1E40AF;color:#FFFFFF;border:none;box-shadow:none;">
+          style="background:#FF6B2C;color:#FFFFFF;border:none;box-shadow:none;">
           <span class="material-symbols-rounded text-[13px]">school</span>
           Guru
         </button>
@@ -2293,7 +2313,7 @@ Unduh Data
     <div role="dialog" aria-modal="true" aria-labelledby="sfJudul" style="position:absolute; left:50%; bottom:0; transform:translateX(-50%); width:100%; max-width:480px; box-sizing:border-box; background:#FFFFFF; border-radius:24px 24px 0 0; padding:22px 20px calc(16px + env(safe-area-inset-bottom, 0px));">
       <p id="sfJudul" style="font-size:18px; font-weight:600; color:#1E293B; margin:0;">Simpan ke Foto</p>
       <p style="font-size:14px; color:#475569; margin:8px 0 20px; line-height:1.5;">Ketuk tombol di bawah, lalu pilih <span style="font-weight:600; color:#1E293B;">Simpan Gambar</span> agar berkasnya masuk ke aplikasi Foto.</p>
-      <button type="button" onclick="simpanKeFoto()" style="width:100%; height:48px; border:0; border-radius:14px; background:#1E40AF; color:#FFFFFF; font:600 15px Inter,sans-serif; cursor:pointer;">Simpan ke Foto</button>
+      <button type="button" onclick="simpanKeFoto()" style="width:100%; height:48px; border:0; border-radius:14px; background:#FF6B2C; color:#FFFFFF; font:600 15px Inter,sans-serif; cursor:pointer;">Simpan ke Foto</button>
       <button type="button" onclick="simpanKeBerkas()" style="width:100%; height:48px; border:0; background:transparent; color:#475569; font:500 14px Inter,sans-serif; margin-top:4px; cursor:pointer;">Simpan sebagai berkas</button>
     </div>
   </div>
@@ -2306,7 +2326,7 @@ Unduh Data
     <div id="pdIsi" onclick="if(event.target===this)tutupPreviewDokumen()" style="flex:1; min-height:0; display:flex; align-items:center; justify-content:center; padding:0 16px; overflow:auto;"></div>
     <div style="flex-shrink:0; display:flex; gap:10px; padding:12px 20px calc(16px + env(safe-area-inset-bottom, 0px)); max-width:480px; width:100%; box-sizing:border-box; margin:0 auto;">
       <button type="button" onclick="simpanFotoPreview()" style="flex:1; height:48px; border:0; border-radius:14px; background:#FFFFFF; color:#1E293B; font:600 15px Inter,sans-serif; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;"><span class="material-symbols-rounded" style="font-size:20px;">download</span>Simpan Foto</button>
-      <button type="button" onclick="bagikanPreview()" style="flex:1; height:48px; border:0; border-radius:14px; background:#1E40AF; color:#FFFFFF; font:600 15px Inter,sans-serif; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;"><span class="material-symbols-rounded" style="font-size:20px;">share</span>Bagikan</button>
+      <button type="button" onclick="bagikanPreview()" style="flex:1; height:48px; border:0; border-radius:14px; background:#FF6B2C; color:#FFFFFF; font:600 15px Inter,sans-serif; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;"><span class="material-symbols-rounded" style="font-size:20px;">share</span>Bagikan</button>
     </div>
   </div>
 
@@ -2620,7 +2640,7 @@ z-[9999]">
     }
     const PALET_AVATAR = [
       ['#8ECDF7','#3AA8D8'],
-      ['#A3AEC0','#1E40AF'],
+      ['#A3AEC0','#FF6B2C'],
       ['#F0B8CE','#B9548A'],
       ['#BFE3D0','#4A9B6E'],
       ['#F6C99A','#C97A2E']
@@ -2740,7 +2760,7 @@ z-[9999]">
       opsi = opsi || {};
       const waUrl = opsi.wa ? nomorKeWaUrl(value) : '';
       const nilaiHTML = waUrl
-        ? `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="font-medium" style="display:inline-flex; align-items:center; gap:6px; font-size:15px; text-align:right; color:#1E40AF; text-decoration:none;"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0;"><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>${value}</a>`
+        ? `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="font-medium" style="display:inline-flex; align-items:center; gap:6px; font-size:15px; text-align:right; color:#FF6B2C; text-decoration:none;"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0;"><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>${value}</a>`
         : `<span class="text-gray-900 font-medium sm:text-[16px]" style="font-size:15px; text-align:right;">${value}</span>`;
       const copyBtn = opsi.copyId
         ? `<span id="${opsi.copyId}" class="material-symbols-rounded text-gray-400 cursor-pointer hover:text-blue-600 transition" style="font-size:13px;margin-left:8px;flex-shrink:0;" onclick="event.stopPropagation(); salinTeks('${String(value).replace(/'/g,"\\'")}', '${opsi.copyId}', '${(opsi.copyLabel||label).replace(/'/g,"\\'")}')">content_copy</span>`
@@ -2769,7 +2789,7 @@ let historyTabAktif = false;
         tendik: { btn: document.getElementById('tabDataTendik'),panel: document.getElementById('panelDataTendik') }
       };
 
-      const aktif       = 'background:#1E40AF;color:#FFFFFF;border:none;box-shadow:none;';
+      const aktif       = 'background:#FF6B2C;color:#FFFFFF;border:none;box-shadow:none;';
       const nonaktif    = 'background:transparent;color:#64748B;border:1px solid transparent;box-shadow:none;';
 
       const aktifStyle = { guru: aktif, tendik: aktif };
@@ -2952,8 +2972,8 @@ let historyTabAktif = false;
       document.getElementById('detail-content').innerHTML = `<div class="text-[15px] w-full max-w-4xl mx-auto">${isi}</div>`;
     }
 
-    const WARNA_DESIL = { "Desil 1":"#1E40AF", "Desil 2":"#7C93D6", "Desil 3":"#4ECDC4", "Desil 4":"#F2545B", "Desil 5":"#F7A8AC", "Desil 6-10":"#1E40AF" };
-    const WARNA_STATUS_ANAK = { "Tidak Ada":"#1E40AF", "Yatim":"#7C93D6", "Piatu":"#4ECDC4", "Yatim Piatu":"#F2545B" };
+    const WARNA_DESIL = { "Desil 1":"#FF6B2C", "Desil 2":"#7C93D6", "Desil 3":"#4ECDC4", "Desil 4":"#F2545B", "Desil 5":"#F7A8AC", "Desil 6-10":"#FF6B2C" };
+    const WARNA_STATUS_ANAK = { "Tidak Ada":"#FF6B2C", "Yatim":"#7C93D6", "Piatu":"#4ECDC4", "Yatim Piatu":"#F2545B" };
 
     function bukaKategoriKesejahteraanDariBeranda(){
       window.modalStack = [];
@@ -3019,7 +3039,7 @@ let historyTabAktif = false;
         <div class="neu-card-flat" style="padding:4px;">
           <div style="display:flex; align-items:center; justify-content:space-between; padding:14px 16px; background-image:linear-gradient(#ECF0F3, #ECF0F3); background-position:bottom; background-repeat:no-repeat; background-size:100% 1px;">
             <div style="display:flex; align-items:center; gap:8px;">
-              <span class="material-symbols-rounded text-[14.5px]" style="color:#1E40AF;">bar_chart</span>
+              <span class="material-symbols-rounded text-[14.5px]" style="color:#FF6B2C;">bar_chart</span>
               <span style="font-size:15px; font-weight:600; color:#1E293B;">Distribusi Kesejahteraan</span>
             </div>
             <span style="font-size:13px; font-weight:500; color:#4b5563; background:var(--neu-bg); padding:5px 10px; border-radius:999px; box-shadow: var(--neu-raised-sm);">Desil 1&ndash;10</span>
@@ -3215,7 +3235,7 @@ let historyTabAktif = false;
           <div class="neu-card-flat" style="padding:4px;">
             <div style="display:flex; align-items:center; justify-content:space-between; padding:14px 16px; background-image:linear-gradient(#ECF0F3, #ECF0F3); background-position:bottom; background-repeat:no-repeat; background-size:100% 1px;">
               <div style="display:flex; align-items:center; gap:8px;">
-                <span class="material-symbols-rounded text-[14.5px]" style="color:#1E40AF;">groups</span>
+                <span class="material-symbols-rounded text-[14.5px]" style="color:#FF6B2C;">groups</span>
                 <span style="font-size:15px; font-weight:600; color:#1E293B;">Daftar Siswa</span>
               </div>
               <span style="font-size:14px; font-weight:500; color:#4b5563; background:var(--neu-bg); padding:5px 10px; border-radius:999px; box-shadow: var(--neu-raised-sm);">${hasil.length} siswa</span>
@@ -3992,7 +4012,7 @@ function mulaiMuatData(){
         while(empat.length < 4) empat.push(0);
         elBarTendikBeranda.innerHTML = empat.map((v, i) => {
           const tinggiPct = v > 0 ? Math.max(15, Math.round((v / maxJabatan) * 100)) : 6;
-          const warnaBar = i < 2 ? '#1E40AF' : '#F0EEE9';
+          const warnaBar = i < 2 ? '#FF6B2C' : '#F0EEE9';
           return `<div style="flex:1; height:${tinggiPct}%; background:${warnaBar}; border-radius:2px;"></div>`;
         }).join('');
       }
@@ -4857,7 +4877,7 @@ function renderAvatarStackGuru(data){
   });
 
   if(sisa > 0){
-    html += `<div style="width:28px; height:28px; border-radius:50%; border:2px solid #fff; background:#1E40AF; display:flex; align-items:center; justify-content:center;"><span class="material-symbols-rounded" style="font-size:13.5px; color:#fff; font-weight:600;">add</span></div>`;
+    html += `<div style="width:28px; height:28px; border-radius:50%; border:2px solid #fff; background:#FF6B2C; display:flex; align-items:center; justify-content:center;"><span class="material-symbols-rounded" style="font-size:13.5px; color:#fff; font-weight:600;">add</span></div>`;
   }
 
   el.innerHTML = html;
@@ -7542,7 +7562,7 @@ function tutupPopupPremium(overlayId, boxId, callback){
 <!-- ===== TOUR PERTAMA LOGIN (spotlight, wajib diikuti) ===== -->
 <style id="perbaikan-ui-3">
 /* Kolom cari Siswa: border biru sejak awal (sebelum diketik) */
-.neu-search{border:1.5px solid #1E40AF !important}
+.neu-search{border:1.5px solid #FF6B2C !important}
 /* Kategori unduh: redup otomatis selama checkbox-nya nonaktif (saat "Semua Data" dicentang).
    Murni CSS mengikuti status disabled, jadi selalu sinkron di setiap klik. */
 .kategori-chip.kategori-off,.kategori-chip:has(.kategori:disabled){opacity:.5 !important;cursor:not-allowed;pointer-events:auto}
@@ -7557,7 +7577,7 @@ function tutupPopupPremium(overlayId, boxId, callback){
 #tourCard::after{content:"";position:absolute;top:-7px;left:50%;margin-left:-7px;width:14px;height:14px;background:#fff;transform:rotate(45deg);border-radius:3px}
 @keyframes tourUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 #tourCard .th{display:flex;gap:12px;align-items:flex-start}
-#tourCard .tc{width:42px;height:42px;border-radius:14px;background:#E9EFFB;color:#1E40AF;display:grid;place-items:center;flex-shrink:0}
+#tourCard .tc{width:42px;height:42px;border-radius:14px;background:#FFEADB;color:#FF6B2C;display:grid;place-items:center;flex-shrink:0}
 #tourCard .tc span{font-size:23px;font-variation-settings:'FILL' 1}
 #tourCard .tn{font-size:11.5px;font-weight:600;color:#64748B;margin:0 0 2px;letter-spacing:.02em}
 #tourCard .tt{font-size:16px;font-weight:700;letter-spacing:-.01em;color:#1E293B;margin:0}
@@ -7565,8 +7585,8 @@ function tutupPopupPremium(overlayId, boxId, callback){
 #tourCard .tf{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
 #tourCard .tdots{display:flex;gap:5px}
 #tourCard .tdots b{width:6px;height:6px;border-radius:9px;background:#cbd5e1;transition:.25s}
-#tourCard .tdots b.on{width:18px;background:#1E40AF}
-#tourCard button{background:#1E40AF;color:#fff;border:0;border-radius:999px;padding:10px 20px;font:600 13px 'Inter',sans-serif;cursor:pointer}
+#tourCard .tdots b.on{width:18px;background:#FF6B2C}
+#tourCard button{background:#FF6B2C;color:#fff;border:0;border-radius:999px;padding:10px 20px;font:600 13px 'Inter',sans-serif;cursor:pointer}
 </style>
 <div id="tourOverlay" class="hidden" role="dialog" aria-modal="true" aria-label="Pengenalan aplikasi">
   <div id="tourWrap"><div id="tourSpot"></div><div id="tourCard"></div></div>
@@ -7650,10 +7670,10 @@ function tutupPopupPremium(overlayId, boxId, callback){
 html,body{background:#F8FAFC !important}
 #cardDataRombel .pil-wrap{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 #cardDataRombel .pil-rombel{font-size:12.5px;font-weight:500;padding:6px 11px;border-radius:999px;background:#F1F5F9;color:#334155;border:1px solid transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#cardDataRombel .pil-rombel.sel{background:#E9EFFB;color:#1E40AF;border-color:#DCE6F8;font-weight:600}
+#cardDataRombel .pil-rombel.sel{background:#FFEADB;color:#FF6B2C;border-color:#FFD9C2;font-weight:600}
 #cardDataRombel #rombelSummary{margin:10px 2px 0 !important;padding-top:8px !important}
 #cardDataRombel #tabelRombelSpin{padding:4px 0 !important}
 .pillbar-hint-tooltip{display:none !important}
 </style>
 </body>
-</html>
+</html><div style="flex:1;min-width:0;display:flex;justify-content:center;"><button id="nav-fab" aria-label="Aksi cepat" data-no-ripple onclick="(function(){var t=document.getElementById('toast');t.textContent='Aksi cepat belum diatur';t.style.opacity=1;setTimeout(function(){t.style.opacity=0},1800)})()" class="nav-fab"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></button></div>
