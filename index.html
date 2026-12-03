@@ -7697,11 +7697,14 @@ body,button,input,select,textarea{font-family:'Plus Jakarta Sans','Inter',sans-s
 /* ring L/P di kartu siswa */
 #p-home div:has(> [style*="height:76px"]) > div{display:grid!important;grid-template-columns:1fr auto!important;align-items:center!important;row-gap:10px!important;column-gap:12px}
 #p-home div:has(> [style*="height:76px"]) > div > button{grid-column:1/-1;width:100%;padding:10px 14px!important;font-size:13px!important}
-#ringLP{position:relative;width:76px;height:76px;flex-shrink:0}
-#ringLP svg{width:76px;height:76px;transform:rotate(-90deg)}
+#ringLP{position:relative;width:96px;height:96px;flex-shrink:0}
+#ringLP svg{width:96px;height:96px;transform:rotate(-90deg)}
 #ringLP .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-#ringLP b{font-size:19px;line-height:1;font-weight:700;color:#1A1A1A}
-#ringLP span{font-size:10px;color:#6F6F6F;margin-top:2px}
+#ringLP b{font-size:20px;line-height:1;font-weight:700;color:#1A1A1A;letter-spacing:-.02em}
+#ringLP span{font-size:10px;line-height:1;color:#6F6F6F;margin-top:3px;font-weight:500}
+#p-home div:has(> [style*="height:76px"]) > div > div:first-child > p{display:none!important}
+#heroTitle small{display:block;font-size:14px;font-weight:400;color:#6F6F6F;line-height:1.2}
+#heroTitle b{display:block;font-size:22px;font-weight:600;color:#1A1A1A;letter-spacing:-.02em;line-height:1.2;margin-top:2px}
 </style>
 <script>
 (function(){
@@ -7710,11 +7713,12 @@ body,button,input,select,textarea{font-family:'Plus Jakarta Sans','Inter',sans-s
   var body=L.closest('div[style*="justify-content:space-between"]');
   var left=L.closest('div[style*="min-width:0"]'); if(!body||!left)return;
   var r=document.createElement('div'); r.id='ringLP'; left.after(r);
+  var t=document.createElement('div'); t.id='heroTitle'; t.innerHTML='<small>Dashboard</small><b>SDN 6 Tejakula</b>'; left.prepend(t);
   function n(e){return parseInt((e.textContent||'').replace(/\D/g,''),10)}
   function render(){
     var l=n(L),p=n(P); if(isNaN(l)||isNaN(p)||l+p===0){r.innerHTML='';return}
     var C=2*Math.PI*40,pl=l/(l+p),a=C*pl;
-    r.innerHTML='<svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="40" fill="none" stroke="#FFF1E7" stroke-width="12"/><circle cx="48" cy="48" r="40" fill="none" stroke="#FF6B2C" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+a+' '+C+'"/></svg><div class="c"><b>'+Math.round(pl*100)+'%</b><span>laki-laki</span></div>';
+    r.innerHTML='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,.62)" stroke-width="14"/><circle cx="50" cy="50" r="29" fill="#FDE9DD" stroke="#FFC9AB" stroke-width="8"/><circle cx="50" cy="50" r="40" fill="none" stroke="#FF7A3D" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+Math.max(a-0.01,0.01)+' '+C+'"/></svg><div class="c"><b>'+(l+p)+'</b><span>siswa</span></div>';
   }
   var mo=new MutationObserver(render); [L,P].forEach(function(e){mo.observe(e,{childList:true,characterData:true,subtree:true})});
   render();
