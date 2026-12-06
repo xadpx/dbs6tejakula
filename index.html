@@ -7873,5 +7873,45 @@ h1 .material-symbols-rounded{color:var(--acc)!important}
 #bottomNav .nav-btn.nav-active .nav-svg,#bottomNav .nav-btn.nav-active .nav-svg *{fill:#fff!important;stroke:#fff!important}
 #bottomNav .nav-btn.nav-active .nav-icon{font-variation-settings:'wght' 600,'FILL' 1!important}
 </style>
+<style id="restyle-hero">
+:root{--hero:linear-gradient(135deg,rgba(122,125,224,.38),rgba(85,88,201,.16));--track:rgba(255,255,255,.55);--disc:rgba(255,255,255,.26);--dEdge:rgba(255,255,255,.45);--hchip:rgba(255,255,255,.5);--cL1:#8F92EC;--cL2:#4A4DC0;--cP1:#D6C4F9;--cP2:#A98CEE;--glL:rgba(85,88,201,.45);--glP:rgba(169,140,238,.4)}
+@media (prefers-color-scheme: dark){:root{--hero:linear-gradient(135deg,rgba(122,125,224,.3),rgba(85,88,201,.12));--track:rgba(255,255,255,.1);--disc:rgba(255,255,255,.04);--dEdge:rgba(255,255,255,.07);--hchip:rgba(255,255,255,.08);--cL1:#B4B7FB;--cL2:#7F83F0;--cP1:#EBDDFC;--cP2:#C7A8F4;--glL:rgba(143,147,245,.5);--glP:rgba(199,168,244,.4)}}
+#statGrid>.k-hide{display:none!important}
+#statGrid>#cardTot:not(#zz):not(#zz){grid-column:1/-1;min-height:0!important;padding:16px 18px 16px 20px!important;background:var(--hero)!important;border-radius:24px!important}
+#statGrid>#cardTot>#totVis{display:none!important}
+#statGrid>#cardTot>#heroA{display:flex!important;align-items:center;justify-content:space-between;gap:12px;width:100%}
+#heroA .hchip{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);margin-bottom:10px}
+#heroA .hchip i{width:32px;height:32px;border-radius:50%;background:var(--hchip);border:1px solid var(--edge);display:grid;place-items:center;color:var(--acc)}
+#heroA .hchip svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#heroA h2{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.2;color:var(--ink);margin:0}
+#heroA .hring{position:relative;width:96px;height:96px;flex-shrink:0}
+#heroA .hring svg{width:96px;height:96px;transform:rotate(-90deg);overflow:visible}
+#heroA .gL{filter:drop-shadow(0 0 5px var(--glL))}#heroA .gP{filter:drop-shadow(0 0 5px var(--glP))}
+#heroA .hc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;transform:translateY(3px);padding-left:1px}
+#heroA .hc strong{font-size:22px;font-weight:700;line-height:1;letter-spacing:-.02em;color:var(--ink)}
+#heroA .hc span{font-size:10.5px;line-height:1.1;color:var(--mute)}
+</style>
+<script>
+(function(){
+  var grid=document.getElementById('statGrid'),card=document.getElementById('cardTot'),Le=document.getElementById('pctL'),Pe=document.getElementById('pctP');
+  if(!grid||!card||!Le||!Pe)return;
+  Array.prototype.forEach.call(grid.children,function(c){if(c!==card&&/Rombel/.test(c.textContent||''))c.classList.add('k-hide')});
+  var h=document.createElement('div');h.id='heroA';
+  h.innerHTML='<div><div class="hchip"><i><svg viewBox="0 0 24 24"><path d="m22 9-10-5L2 9l10 5zM6 11v5c3 2.5 9 2.5 12 0v-5"/></svg></i>Dashboard</div><h2>SD Negeri 6<br>Tejakula</h2></div><div class="hring"><svg id="hrg" viewBox="0 0 100 100"></svg><div class="hc"><strong id="hN">–</strong><span>siswa</span></div></div>';
+  card.appendChild(h);
+  function n(e){return parseInt((e.textContent||'').replace(/\D/g,''),10)}
+  function draw(){
+    var L=n(Le),P=n(Pe),svg=document.getElementById('hrg'); if(isNaN(L)||isNaN(P)||L+P===0)return;
+    var T=L+P,r=43,C=2*Math.PI*r,g=10.5,l=L/T*C,p=P/T*C;
+    document.getElementById('hN').textContent=T;
+    svg.innerHTML='<defs><linearGradient id="hgl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--cL1)"/><stop offset="1" style="stop-color:var(--cL2)"/></linearGradient><linearGradient id="hgp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--cP1)"/><stop offset="1" style="stop-color:var(--cP2)"/></linearGradient></defs>'
+     +'<circle cx="50" cy="50" r="'+r+'" fill="none" stroke-width="7" style="stroke:var(--track)"/>'
+     +'<g class="gL"><circle cx="50" cy="50" r="'+r+'" fill="none" stroke="url(#hgl)" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+Math.max(l-g,.1)+' '+C+'" stroke-dashoffset="'+(-g/2)+'"/></g>'
+     +'<g class="gP"><circle cx="50" cy="50" r="'+r+'" fill="none" stroke="url(#hgp)" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+Math.max(p-g,.1)+' '+C+'" stroke-dashoffset="'+(-(l+g/2))+'"/></g>'
+     +'<circle cx="50" cy="50" r="34" style="fill:var(--disc);stroke:var(--dEdge)" stroke-width="1"/>';
+  }
+  var mo=new MutationObserver(draw);[Le,Pe].forEach(function(e){mo.observe(e,{childList:true,characterData:true,subtree:true})});draw();
+})();
+</script>
 </body>
 </html>
