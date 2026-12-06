@@ -7723,9 +7723,9 @@ body,button,input,select,textarea{font-family:'Plus Jakarta Sans','Inter',sans-s
  [style*="color:#475569"],[style*="color:#64748B"],[style*="color:#94A3B8"]{color:var(--mute)!important}
  input,select,textarea{background:#1E1E20!important;color:var(--ink)!important;border-color:var(--cardb)!important}}
 /* header */
-#namaGuruAktif{font-size:26px!important;font-weight:700!important;color:var(--ink)!important;letter-spacing:-.02em!important}
-#greetingBlock p:first-child,#greetingText{font-size:15px!important;color:var(--ink)!important;font-weight:400!important}
-#sekolahLine{margin:2px 0 0;font-size:14px;color:var(--mute)}
+#namaGuruAktif{font-size:21px!important;font-weight:700!important;color:var(--ink)!important;letter-spacing:-.02em!important}
+#greetingBlock p:first-child,#greetingText{font-size:13px!important;color:var(--ink)!important;font-weight:400!important}
+#sekolahLine{display:none!important}
 #btnNotifUpdate{background:var(--chip)!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;width:46px!important;height:46px!important}
 #btnNotifUpdate .material-symbols-rounded{color:var(--acc)!important}
 /* kpi */
@@ -7780,7 +7780,7 @@ body,button,input,select,textarea{font-family:'Plus Jakarta Sans','Inter',sans-s
 (function(){
   var home=document.getElementById('p-home'),grid=document.getElementById('statGrid'); if(!home||!grid)return;
   var nm=document.getElementById('namaGuruAktif');
-  if(nm&&!document.getElementById('sekolahLine')){var p=document.createElement('p');p.id='sekolahLine';p.textContent='SD Negeri 6 Tejakula';nm.after(p);}
+  
   var h=document.createElement('div');h.className='secT';h.textContent='Statistik Siswa';
   var c=document.createElement('div');c.id='chartCard';
   c.innerHTML='<div class="hd"><div><h4>Sebaran Siswa</h4><div class="sb">Jumlah siswa per kelas</div></div><div class="bd" id="chBadge">– Rombel</div></div><svg id="chartSvg" viewBox="0 0 360 200" role="img" aria-label="Grafik jumlah siswa per kelas"></svg><div class="sm"><div><span class="ib"><span class="material-symbols-rounded">groups</span></span><span><b id="chTot">–</b><small>Total siswa</small></span></div><div><span class="ib"><span class="material-symbols-rounded">trending_up</span></span><span><b class="o" id="chTop">–</b><small id="chTopS">Terbanyak</small></span></div></div>';
@@ -7880,7 +7880,7 @@ h1 .material-symbols-rounded{color:var(--acc)!important}
 #statGrid>#cardTot:not(#zz):not(#zz){grid-column:1/-1;min-height:0!important;padding:16px 18px 16px 20px!important;background:var(--hero)!important;border-radius:24px!important}
 #statGrid>#cardTot>#totVis{display:none!important}
 #statGrid>#cardTot>#heroA{display:flex!important;align-items:center;justify-content:space-between;gap:12px;width:100%}
-#heroA .hchip{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);margin-bottom:10px}
+#heroA .hchip{display:block;text-align:left;font-size:13px;color:var(--mute);margin-bottom:6px}
 #heroA .hchip i{width:32px;height:32px;border-radius:50%;background:var(--hchip);border:1px solid var(--edge);display:grid;place-items:center;color:var(--acc)}
 #heroA .hchip svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #heroA h2{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.2;color:var(--ink);margin:0}
@@ -7897,7 +7897,7 @@ h1 .material-symbols-rounded{color:var(--acc)!important}
   if(!grid||!card||!Le||!Pe)return;
   Array.prototype.forEach.call(grid.children,function(c){if(c!==card&&/Rombel/.test(c.textContent||''))c.classList.add('k-hide')});
   var h=document.createElement('div');h.id='heroA';
-  h.innerHTML='<div><div class="hchip"><i><svg viewBox="0 0 24 24"><path d="m22 9-10-5L2 9l10 5zM6 11v5c3 2.5 9 2.5 12 0v-5"/></svg></i>Dashboard</div><h2>SD Negeri 6<br>Tejakula</h2></div><div class="hring"><svg id="hrg" viewBox="0 0 100 100"></svg><div class="hc"><strong id="hN">–</strong><span>siswa</span></div></div>';
+  h.innerHTML='<div><div class="hchip">Dashboard</div><h2>SD Negeri 6<br>Tejakula</h2></div><div class="hring"><svg id="hrg" viewBox="0 0 100 100"></svg><div class="hc"><strong id="hN">–</strong><span>siswa</span></div></div>';
   card.appendChild(h);
   function n(e){return parseInt((e.textContent||'').replace(/\D/g,''),10)}
   function draw(){
