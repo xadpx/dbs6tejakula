@@ -7823,5 +7823,15 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 #chartCard .bd,#chartCard .ib,#p-home div:has(> [onclick^="bukaKategoriKesejahteraanDariBeranda"]) > div > div:first-child > :first-child{border:1px solid var(--edge)}
 #bottomNav{background:var(--glass)!important;backdrop-filter:blur(20px) saturate(160%)!important;-webkit-backdrop-filter:blur(20px) saturate(160%)!important;border-top:1px solid var(--edge)!important}
 </style>
+<style id="restyle-nav">
+:root{--navbg:rgba(255,255,255,.55);--navedge:rgba(255,255,255,.85);--navact:rgba(168,69,95,.14);--navsh:0 10px 30px rgba(110,40,60,.22)}
+@media (prefers-color-scheme: dark){:root{--navbg:rgba(38,34,36,.58);--navedge:rgba(255,255,255,.16);--navact:rgba(255,255,255,.14);--navsh:0 10px 30px rgba(0,0,0,.45)}}
+#bottomNav{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;width:100%!important;max-width:480px!important;padding:0 6.5% calc(14px + env(safe-area-inset-bottom,0px))!important;pointer-events:none!important}
+#bottomNav .neu-nav-flat{pointer-events:auto!important;width:100%!important;height:66px!important;margin:0!important;padding:5px!important;border-radius:999px!important;display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:0!important;align-items:stretch!important;background:var(--navbg)!important;backdrop-filter:blur(28px) saturate(180%)!important;-webkit-backdrop-filter:blur(28px) saturate(180%)!important;border:1px solid var(--navedge)!important;box-shadow:var(--navsh),inset 0 1px 0 var(--navedge)!important}
+#bottomNav .nav-btn{border-radius:999px!important;height:100%!important;gap:2px!important;background:transparent!important;transition:background .2s}
+#bottomNav .nav-btn.nav-active{background:var(--navact)!important}
+#bottomNav .nav-btn.nav-active::after{display:none!important}
+#bottomNav .nav-label{font-size:11px!important;line-height:1.2!important}
+</style>
 </body>
 </html>
