@@ -7813,5 +7813,81 @@ body,button,input,select,textarea{font-family:'Plus Jakarta Sans','Inter',sans-s
   draw();
 })();
 </script>
+
+<style id="glass-theme">
+/* ===== GLASSMORPHISM — terang & gelap (ikut pengaturan HP). Hapus blok ini untuk kembali ke tampilan flat. ===== */
+:root{
+  --g-page:#FFF4EA;
+  --g-card:linear-gradient(160deg,rgba(255,255,255,.75),rgba(255,255,255,.28) 50%,rgba(255,255,255,.45));
+  --g-e1:rgba(255,255,255,1);--g-e2:rgba(255,255,255,.35);
+  --g-sh:0 10px 30px rgba(160,90,40,.14),inset 0 1px 0 rgba(255,255,255,.9);
+  --g-blur:blur(24px) saturate(170%);
+  --g-nav:rgba(255,247,240,.55);--g-line:rgba(120,80,40,.14);
+  --g-fill:rgba(255,255,255,.4);--g-modal:rgba(255,255,255,.72);--g-ov:rgba(255,244,234,.55);
+  --g-bg:radial-gradient(circle at 80% 21%,rgba(245,125,50,.9) 0,transparent 12%),radial-gradient(circle at 6% 41%,rgba(250,170,110,.75) 0,transparent 12%),radial-gradient(circle at 88% 64%,rgba(240,110,50,.75) 0,transparent 13%),radial-gradient(circle at 30% 86%,rgba(245,140,70,.85) 0,transparent 13%),radial-gradient(70% 30% at 92% 2%,rgba(247,160,100,.7),transparent 75%),radial-gradient(64% 20% at 18% 100%,rgba(240,138,75,.55),transparent 75%);
+}
+@media (prefers-color-scheme: dark){:root{
+  --g-page:#100E0D;
+  --g-card:linear-gradient(160deg,rgba(255,255,255,.15),rgba(255,255,255,.035) 45%,rgba(255,255,255,.06));
+  --g-e1:rgba(255,255,255,.5);--g-e2:rgba(255,255,255,.1);
+  --g-sh:0 14px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.1),inset 0 0 24px rgba(255,255,255,.025);
+  --g-nav:rgba(46,30,22,.5);--g-line:rgba(255,255,255,.1);
+  --g-fill:rgba(255,255,255,.07);--g-modal:rgba(40,30,26,.74);--g-ov:rgba(16,14,13,.55);
+  --g-bg:radial-gradient(circle at 80% 21%,rgba(225,100,30,.95) 0,transparent 12%),radial-gradient(circle at 6% 41%,rgba(170,90,45,.8) 0,transparent 12%),radial-gradient(circle at 88% 64%,rgba(200,80,25,.8) 0,transparent 13%),radial-gradient(circle at 30% 86%,rgba(225,120,55,.9) 0,transparent 13%),radial-gradient(75% 30% at 92% 2%,rgba(125,70,35,.8),transparent 76%),radial-gradient(64% 19% at 18% 100%,rgba(150,85,45,.65),transparent 76%);
+}}
+@media (pointer:coarse),(max-width:767px){:root{--g-blur:blur(16px) saturate(150%)}}
+
+/* latar: elemen tetap di belakang app, supaya blur punya sesuatu untuk dilembutkan */
+#glassBg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--g-bg)}
+html{background:var(--g-page)!important}
+body{background:transparent!important}
+#app-scroll{background:transparent!important}
+
+/* kartu */
+#statGrid>div,#statGrid>#cardTot,#chartCard,#p-home div:has(> [onclick^="bukaKategoriKesejahteraanDariBeranda"]) > div,.neu-card,.neu-card-flat,.chart-card-carousel,.revenue-wrap-card,.dok-card,#p-home div[style*="--neu-raised"],#p-siswa div[style*="--neu-raised"],#p-download div[style*="--neu-raised"]{
+  position:relative;
+  background-color:transparent!important;background-image:var(--g-card)!important;
+  border:1px solid transparent!important;box-shadow:var(--g-sh)!important;
+  -webkit-backdrop-filter:var(--g-blur)!important;backdrop-filter:var(--g-blur)!important;
+}
+/* tepi bergradasi: terang di kiri atas, memudar, menguat lagi di kanan bawah */
+#statGrid>div::before,#statGrid>#cardTot::before,#chartCard::before,#p-home div:has(> [onclick^="bukaKategoriKesejahteraanDariBeranda"]) > div::before,.neu-card::before,.neu-card-flat::before,.chart-card-carousel::before,.revenue-wrap-card::before,.dok-card::before,#p-home div[style*="--neu-raised"]::before,#p-siswa div[style*="--neu-raised"]::before,#p-download div[style*="--neu-raised"]::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(140deg,var(--g-e1),var(--g-e2) 38%,transparent 62%,var(--g-e2));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+}
+/* kartu bersarang & pembungkus transparan: jangan digandakan */
+.neu-card .neu-card::before,.neu-card .neu-card-flat::before,.chart-card-carousel .neu-card::before,
+[style*="--neu-raised"] [style*="--neu-raised"]::before,
+#panelDataGuru .neu-card-flat::before,#panelDataTendik .neu-card-flat::before{display:none!important}
+.neu-card .neu-card,.neu-card .neu-card-flat,#panelDataGuru .neu-card-flat,#panelDataTendik .neu-card-flat{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* tombol lonceng */
+#btnNotifUpdate{background:rgba(240,138,75,.18)!important;border:1px solid rgba(240,138,75,.45)!important;
+  -webkit-backdrop-filter:var(--g-blur)!important;backdrop-filter:var(--g-blur)!important}
+/* menu bawah */
+#bottomNav{background:var(--g-nav)!important;border-top:1px solid var(--g-line)!important;
+  -webkit-backdrop-filter:var(--g-blur)!important;backdrop-filter:var(--g-blur)!important}
+/* baris di dalam kartu */
+.rombel-row,.legend-chip-neu,.chart-card-carousel .legend-chip-neu{background:var(--g-fill)!important}
+/* popup & halaman detail */
+.neu-modal,#notifDropdown{background:var(--g-modal)!important;border:1px solid var(--g-line)!important;box-shadow:var(--g-sh)!important;
+  -webkit-backdrop-filter:var(--g-blur)!important;backdrop-filter:var(--g-blur)!important}
+.detail-fullpage-overlay{background:var(--g-ov)!important;-webkit-backdrop-filter:blur(24px)!important;backdrop-filter:blur(24px)!important}
+
+/* performa: matikan blur kartu selama animasi pindah tab */
+body.nav-transisi-berlangsung #p-home *,body.nav-transisi-berlangsung #p-siswa *,
+body.nav-transisi-berlangsung #p-guru *,body.nav-transisi-berlangsung #p-download *{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+</style>
+<script>
+(function(){
+  if(document.getElementById('glassBg'))return;
+  var d=document.createElement('div');d.id='glassBg';d.setAttribute('aria-hidden','true');
+  document.body.insertBefore(d,document.body.firstChild);
+})();
+</script>
 </body>
 </html>
