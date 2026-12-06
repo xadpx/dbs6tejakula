@@ -7852,5 +7852,26 @@ h1 .material-symbols-rounded{color:var(--acc)!important}
 .neu-modal,#sheetAkun,#ultahOverlay>div,#sheetSimpanFoto [role="dialog"]{background:var(--sheet)!important;backdrop-filter:blur(26px) saturate(180%)!important;-webkit-backdrop-filter:blur(26px) saturate(180%)!important;border:1px solid var(--edge)!important;box-shadow:var(--shadow),inset 0 1px 0 var(--hi)!important;color:var(--ink)!important}
 #modalBox{background:radial-gradient(260px 260px at 100% 4%,var(--glow),transparent 70%),radial-gradient(280px 280px at 0% 45%,var(--glow),transparent 70%),var(--page)!important}
 </style>
+<style id="restyle-fix">
+:root{--sheet2:rgba(255,255,255,.86)}
+@media (prefers-color-scheme: dark){:root{--sheet2:rgba(30,28,40,.88)}}
+.neu-card:not(#zz):not(#zz),.neu-card-flat:not(#zz):not(#zz),.chart-card-carousel:not(#zz):not(#zz),.revenue-wrap-card:not(#zz):not(#zz),#panelDataGuru .neu-card-flat:not(#zz):not(#zz),#panelDataTendik .neu-card-flat:not(#zz):not(#zz),#panelDataGuru > div:first-child:not(#zz):not(#zz),#panelDataTendik > .neu-card:first-child:not(#zz):not(#zz),#list-siswa > div:not(#zz):not(#zz),#modalBox .neu-card:not(#zz):not(#zz),#modalBox .neu-card-flat:not(#zz):not(#zz),.neu-modal .neu-card:not(#zz):not(#zz),.neu-modal .neu-card-flat:not(#zz):not(#zz),#p-home div[style*="--neu-raised"]:not(#zz):not(#zz),#p-siswa div[style*="--neu-raised"]:not(#zz):not(#zz),#p-guru div[style*="--neu-raised"]:not(#zz):not(#zz),#p-download div[style*="--neu-raised"]:not(#zz):not(#zz),#modalBox div[style*="--neu-raised"]:not(#zz):not(#zz){background:var(--glass)!important;background-image:none!important;backdrop-filter:blur(22px) saturate(180%)!important;-webkit-backdrop-filter:blur(22px) saturate(180%)!important;border:1px solid var(--edge)!important;box-shadow:var(--shadow),var(--ring),inset 0 1px 0 var(--hi)!important}
+[style*="background:#FFFFFF"]:not([class*="knob"]):not(#zz):not(#zz),[style*="background: #FFFFFF"]:not([class*="knob"]):not(#zz):not(#zz),[style*="background:#fff"]:not([class*="knob"]):not(#zz):not(#zz),[style*="background: #fff"]:not([class*="knob"]):not(#zz):not(#zz),[style*="background:white"]:not([class*="knob"]):not(#zz):not(#zz),[style*="background-color:#fff"]:not([class*="knob"]):not(#zz):not(#zz),[style*="background-color:#FFFFFF"]:not([class*="knob"]):not(#zz):not(#zz){background:var(--glass)!important;background-image:none!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important}
+.neu-modal:not(#zz):not(#zz),#notifDropdown:not(#zz):not(#zz),#sheetAkun:not(#zz):not(#zz),#ultahOverlay > div:not(#zz):not(#zz),#sheetSimpanFoto [role="dialog"]:not(#zz):not(#zz),#rombelPopupBox:not(#zz):not(#zz),#modalKategoriBox:not(#zz):not(#zz){background:var(--sheet2)!important;background-image:none!important;backdrop-filter:blur(30px) saturate(180%)!important;-webkit-backdrop-filter:blur(30px) saturate(180%)!important;border:1px solid var(--edge)!important;box-shadow:var(--shadow),inset 0 1px 0 var(--hi)!important;color:var(--ink)!important}
+#panelDataGuru .neu-card-flat>div,#panelDataTendik .neu-card-flat>div{border-color:var(--line)!important}
+/* nav lebih pipih */
+#bottomNav{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))!important}
+#bottomNav .neu-nav-flat{height:54px!important;padding:4px!important}
+#bottomNav .nav-btn{gap:1px!important}
+#bottomNav .nav-svg,#bottomNav .nav-icon{width:20px!important;height:20px!important;font-size:20px!important}
+#bottomNav .nav-label{font-size:10px!important;line-height:1.1!important}
+#bottomNav .nav-svg,#bottomNav .nav-svg *{stroke-width:2.2!important}
+#bottomNav .nav-icon{font-variation-settings:'wght' 600,'FILL' 0!important}
+/* aktif: isi penuh putih */
+#bottomNav .nav-btn.nav-active{background:linear-gradient(145deg,#7A7DE0,#5558C9)!important;box-shadow:0 4px 12px rgba(85,88,201,.4)!important}
+#bottomNav .nav-btn.nav-active,#bottomNav .nav-btn.nav-active .nav-label,#bottomNav .nav-btn.nav-active .nav-icon-wrap,#bottomNav .nav-btn.nav-active .nav-svg,#bottomNav .nav-btn.nav-active .nav-icon-wrap .nav-icon{color:#fff!important}
+#bottomNav .nav-btn.nav-active .nav-svg,#bottomNav .nav-btn.nav-active .nav-svg *{fill:#fff!important;stroke:#fff!important}
+#bottomNav .nav-btn.nav-active .nav-icon{font-variation-settings:'wght' 600,'FILL' 1!important}
+</style>
 </body>
 </html>
