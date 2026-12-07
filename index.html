@@ -7913,5 +7913,16 @@ h1 .material-symbols-rounded{color:var(--acc)!important}
   var mo=new MutationObserver(draw);[Le,Pe].forEach(function(e){mo.observe(e,{childList:true,characterData:true,subtree:true})});draw();
 })();
 </script>
+<style id="restyle-fix2">
+:root{--navOn:#A9ABB9;--navOnSh:0 4px 10px rgba(80,82,100,.25)}
+@media (prefers-color-scheme: dark){:root{--navOn:rgba(255,255,255,.2);--navOnSh:none}}
+#statGrid{margin-top:18px!important}
+#btnNotifUpdate{width:36px!important;height:36px!important;border-radius:12px!important}
+#btnNotifUpdate .material-symbols-rounded{font-size:18px!important}
+#bottomNav .nav-btn.nav-active{background:var(--navOn)!important;box-shadow:var(--navOnSh)!important}
+#bottomNav .nav-svg,#bottomNav .nav-svg *{stroke-width:2.7!important}
+#bottomNav .nav-icon{font-variation-settings:'wght' 700,'FILL' 0!important}
+#bottomNav .nav-btn.nav-active .nav-icon{font-variation-settings:'wght' 700,'FILL' 1!important}
+</style>
 </body>
 </html>
