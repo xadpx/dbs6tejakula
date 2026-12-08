@@ -7924,5 +7924,39 @@ h1 .material-symbols-rounded{color:var(--acc)!important}
 #bottomNav .nav-icon{font-variation-settings:'wght' 700,'FILL' 0!important}
 #bottomNav .nav-btn.nav-active .nav-icon{font-variation-settings:'wght' 700,'FILL' 1!important}
 </style>
+<style id="restyle-hybrid">
+:root{--solid:#FFFFFF;--sline:rgba(60,60,130,.08);--ssh:0 2px 12px rgba(60,60,130,.07);--hero:#E6E7FA;--track:rgba(255,255,255,.7);--disc:rgba(255,255,255,.3);--dEdge:rgba(255,255,255,.5);--nv-bg:rgba(255,255,255,.28);--nv-br:1.05;--nv-ink:#4A4A57;--nv-on:rgba(60,60,67,.16);--nv-sh:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 1.5px 1px rgba(255,255,255,.95),inset 0 -1px 2px rgba(0,0,0,.05),inset 0 0 22px rgba(255,255,255,.25),0 10px 28px rgba(60,60,90,.2)}
+@media (prefers-color-scheme: dark){:root{--solid:#1D1D21;--sline:rgba(255,255,255,.07);--ssh:none;--hero:#24253F;--track:rgba(255,255,255,.1);--disc:rgba(255,255,255,.04);--dEdge:rgba(255,255,255,.07);--nv-bg:rgba(28,28,32,.26);--nv-br:1.15;--nv-ink:#F5F5F7;--nv-on:rgba(255,255,255,.2);--nv-sh:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1.5px 1px rgba(255,255,255,.38),inset 0 -1.5px 2px rgba(255,255,255,.12),inset 0 0 22px rgba(255,255,255,.06),0 12px 32px rgba(0,0,0,.45)}}
+body::before{display:none!important}
+.neu-card:not(#zz):not(#zz),.neu-card-flat:not(#zz):not(#zz),.chart-card-carousel:not(#zz):not(#zz),.revenue-wrap-card:not(#zz):not(#zz),#panelDataGuru .neu-card-flat:not(#zz):not(#zz),#panelDataTendik .neu-card-flat:not(#zz):not(#zz),#panelDataGuru > div:first-child:not(#zz):not(#zz),#panelDataTendik > .neu-card:first-child:not(#zz):not(#zz),#list-siswa > div:not(#zz):not(#zz),#modalBox .neu-card:not(#zz):not(#zz),#modalBox .neu-card-flat:not(#zz):not(#zz),.neu-modal .neu-card:not(#zz):not(#zz),.neu-modal .neu-card-flat:not(#zz):not(#zz),#p-home div[style*="--neu-raised"]:not(#zz):not(#zz),#p-siswa div[style*="--neu-raised"]:not(#zz):not(#zz),#p-guru div[style*="--neu-raised"]:not(#zz):not(#zz),#p-download div[style*="--neu-raised"]:not(#zz):not(#zz),#modalBox div[style*="--neu-raised"]:not(#zz):not(#zz),[style*="var(--neu-bg)"]:not([style*="9999px"]):not(#modalBox):not(#app-scroll):not(#zz):not(#zz),[style*="background:#FFFFFF"]:not([class*="knob"]):not(#zz):not(#zz),[style*="background: #FFFFFF"]:not([class*="knob"]):not(#zz):not(#zz),[style*="background:#fff"]:not([class*="knob"]):not(#zz):not(#zz),[style*="background: #fff"]:not([class*="knob"]):not(#zz):not(#zz),[style*="background:white"]:not([class*="knob"]):not(#zz):not(#zz),[style*="background-color:#fff"]:not([class*="knob"]):not(#zz):not(#zz),[style*="background-color:#FFFFFF"]:not([class*="knob"]):not(#zz):not(#zz),#statGrid>div,#chartCard,#p-home div:has(> [onclick^="bukaKategoriKesejahteraanDariBeranda"]) > div{background:var(--solid)!important;background-image:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:1px solid var(--sline)!important;box-shadow:var(--ssh)!important}
+#statGrid>#cardTot:not(#zz):not(#zz){background:var(--hero)!important}
+/* ikon kartu */
+.icB{width:38px;height:38px;border-radius:12px;background:var(--chip);display:grid;place-items:center;margin-bottom:6px}
+.icB svg{width:21px;height:21px;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* nav liquid glass */
+#bottomNav .neu-nav-flat{height:58px!important;padding:5px!important;background:var(--nv-bg)!important;backdrop-filter:blur(16px) saturate(190%) brightness(var(--nv-br))!important;-webkit-backdrop-filter:blur(16px) saturate(190%) brightness(var(--nv-br))!important;border:0!important;box-shadow:var(--nv-sh)!important}
+#bottomNav .nav-btn,#bottomNav .nav-btn .nav-label,#bottomNav .nav-btn .nav-icon-wrap,#bottomNav .nav-btn .nav-svg,#bottomNav .nav-btn .nav-icon-wrap .nav-icon{color:var(--nv-ink)!important}
+#bottomNav .nav-btn{gap:1px!important}
+#bottomNav .nav-label{font-size:10px!important;font-weight:600!important}
+#bottomNav .nav-svg,#bottomNav .nav-icon{width:21px!important;height:21px!important;font-size:21px!important}
+#bottomNav .nav-svg,#bottomNav .nav-svg *{stroke-width:2.6!important;stroke:currentColor!important;fill:none!important}
+#bottomNav .nav-btn.nav-active{background:var(--nv-on)!important;box-shadow:none!important}
+#bottomNav .nav-btn.nav-active,#bottomNav .nav-btn.nav-active .nav-label,#bottomNav .nav-btn.nav-active .nav-icon-wrap,#bottomNav .nav-btn.nav-active .nav-svg,#bottomNav .nav-btn.nav-active .nav-icon-wrap .nav-icon{color:var(--nv-ink)!important}
+#bottomNav .nav-btn.nav-active .nav-svg,#bottomNav .nav-btn.nav-active .nav-svg *{fill:currentColor!important;stroke:currentColor!important}
+</style>
+<script>
+(function(){
+  var G='<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><circle cx="8.5" cy="8.5" r="1.4"/><path d="M6.2 13c.3-1.4 1.3-2 2.3-2s2 .6 2.3 2M14 8h4M14 11h3"/>';
+  var T='<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="m9 14 2 2 4-4"/>';
+  var grid=document.getElementById('statGrid');
+  if(grid)Array.prototype.forEach.call(grid.children,function(c){
+    if(c.id==='cardTot'||c.classList.contains('k-hide'))return;
+    var t=(c.textContent||''),ic=c.querySelector(':scope > .material-symbols-rounded'),svg;
+    if(!ic)return; svg=/Tendik/.test(t)?T:/Guru/.test(t)?G:null; if(!svg)return;
+    var d=document.createElement('div');d.className='icB';d.innerHTML='<svg viewBox="0 0 24 24">'+svg+'</svg>';ic.replaceWith(d);});
+  [['tabDataGuru',G],['tabDataTendik',T]].forEach(function(p){var b=document.getElementById(p[0]);if(!b)return;var s=b.querySelector('.material-symbols-rounded');if(!s)return;
+    var w=document.createElement('span');w.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:block">'+p[1]+'</svg>';s.replaceWith(w.firstChild);});
+})();
+</script>
 </body>
 </html>
