@@ -5,7 +5,7 @@
   <meta name="viewport"
       content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="color-scheme" content="light only">
-  <meta name="theme-color" content="#F3F3FB" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121213" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#e4e7e4">
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -7958,5 +7958,65 @@ body::before{display:none!important}
     var w=document.createElement('span');w.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:block">'+p[1]+'</svg>';s.replaceWith(w.firstChild);});
 })();
 </script>
+<style id="soft-liquid">
+/* ===== SOFT UI "LIQUID" — mengikuti referensi (neumorphism abu-hijau + aksen oranye) =====
+   Ditaruh paling akhir supaya menang atas semua restyle sebelumnya. Hanya tampilan; logika tidak disentuh. */
+:root,:root:root{
+  --page:linear-gradient(160deg,#cfd4d1,#e4e7e4 55%,#d4d9d6);
+  --acc:#f26d3a; --chip:rgba(242,109,58,.14); --glow:rgba(242,109,58,.18);
+  --ink:#3c4240; --mute:#5f6663; --line:rgba(139,148,143,.25);
+  --glass:#e4e7e4; --edge:transparent; --hi:transparent; --ring:0 0 0 0 transparent;
+  --shadow:9px 9px 20px rgba(139,148,143,.5),-7px -7px 16px rgba(255,255,255,.85);
+  --solid:#e4e7e4; --sline:transparent; --ssh:9px 9px 20px rgba(139,148,143,.5),-7px -7px 16px rgba(255,255,255,.85);
+  --hero:#e4e7e4; --neu-bg:#e4e7e4; --sheet:#e4e7e4; --sheet2:#e4e7e4;
+  --nv-bg:#e4e7e4; --nv-ink:#5f6663; --nv-on:#e1e4e1; --nv-br:1;
+  --nv-sh:9px 9px 20px rgba(139,148,143,.5),-7px -7px 16px rgba(255,255,255,.85);
+  --color-primary:#f26d3a; --color-primary-deep:#f26d3a; --color-nav-active-bg:#f26d3a;
+  --color-bg-app-3:#e4e7e4; --color-text-primary:#3c4240; --color-text-secondary:#5f6663;
+}
+html,body{background:radial-gradient(circle at 30% 8%,#eef0ee,transparent 55%),linear-gradient(160deg,#cfd4d1,#e4e7e4 55%,#d4d9d6) fixed!important;background-attachment:fixed!important}
+body,#app-scroll{background:transparent!important}
+#app-scroll{border-left:0!important;border-right:0!important}
+body,button,input,select,textarea{font-family:Inter,'Plus Jakarta Sans',sans-serif!important}
+
+/* kartu: raised neumorphic, radius besar seperti referensi */
+#p-home [style*="border-radius:18px"]{border-radius:30px!important}
+.neu-card:not(#zz):not(#zz),.neu-card-flat:not(#zz):not(#zz),.chart-card-carousel:not(#zz):not(#zz),.revenue-wrap-card:not(#zz):not(#zz){border-radius:30px!important}
+.neu-modal:not(#zz):not(#zz),#notifDropdown:not(#zz):not(#zz),#sheetAkun:not(#zz):not(#zz),#rombelPopupBox:not(#zz):not(#zz){background:#e4e7e4!important;border:0!important;box-shadow:12px 12px 28px rgba(139,148,143,.55),-8px -8px 20px rgba(255,255,255,.85)!important;backdrop-filter:none!important}
+
+/* baris Rombel / Guru / Tendik -> panel "inset" seperti bar S.07 */
+#p-home [style*="grid-template-columns:repeat(3"]{background:#e1e4e1!important;border:0!important;border-radius:34px!important;padding:14px 0!important;box-shadow:inset 5px 5px 11px rgba(139,148,143,.5),inset -5px -5px 10px rgba(255,255,255,.85)!important}
+#p-home [style*="border-left:1px solid #E2E8F0"]{border-left:0!important}
+
+/* tombol utama (ungu -> oranye gradient) */
+[style*="background:#5558C9"],[style*="background: #5558C9"],[style*="background:var(--color-primary)"]{background:linear-gradient(180deg,#ff8656,#f9703a)!important;color:#fff!important;box-shadow:5px 5px 12px rgba(139,148,143,.45),-4px -4px 10px rgba(255,255,255,.8)!important;border-radius:999px!important}
+[style*="color:#5558C9"],[style*="color: #5558C9"]{color:#f26d3a!important}
+.donut-ring-fill,[stroke="#5558C9"],[stroke="#5558c9"]{stroke:#f26d3a!important}
+[style*="background:#E6E7FA"],[style*="background:#E6E7F7"]{background:rgba(242,109,58,.14)!important}
+
+/* kartu pintasan pertama = pil oranye (teks putih sudah dari markup) */
+#p-home div:has(> [onclick^="bukaKategoriKesejahteraanDariBeranda"]) > div:first-child:not(#zz):not(#zz){background:linear-gradient(180deg,#ff8656,#f9703a)!important;box-shadow:9px 9px 20px rgba(139,148,143,.5),-7px -7px 16px rgba(255,255,255,.85)!important;border-radius:43px!important}
+
+/* ikon bulat (avatar, notifikasi, chip) -> tombol bulat raised */
+#btnNotifUpdate,#avatarGuruBtn{background:#e4e7e4!important;border:0!important;box-shadow:6px 6px 14px rgba(139,148,143,.5),-5px -5px 12px rgba(255,255,255,.85)!important;backdrop-filter:none!important;border-radius:50%!important}
+.glass-icon-btn,.fab-copy{background:#e4e7e4!important;border:0!important;box-shadow:5px 5px 11px rgba(139,148,143,.5),-4px -4px 9px rgba(255,255,255,.85)!important}
+
+/* kolom cari / dropdown -> inset */
+.neu-search,.neu-dropdown,.neu-dropdown-inset,input[type="text"],input[type="search"],select{background:#e1e4e1!important;border:0!important;box-shadow:inset 5px 5px 11px rgba(139,148,143,.5),inset -5px -5px 10px rgba(255,255,255,.85)!important;backdrop-filter:none!important}
+.toggle-track{background:#e1e4e1!important;border:0!important;box-shadow:inset 4px 4px 9px rgba(139,148,143,.5),inset -4px -4px 8px rgba(255,255,255,.85)!important}
+.toggle-track.on{background:linear-gradient(90deg,#ff8656,#e4e7e4)!important}
+.kategori-chip{background:#e4e7e4!important;border:0!important;color:#5f6663!important;box-shadow:5px 5px 11px rgba(139,148,143,.45),-4px -4px 9px rgba(255,255,255,.8)!important}
+.kategori-chip:has(.kategori:checked){background:#e1e4e1!important;color:#c4501f!important;box-shadow:inset 4px 4px 9px rgba(139,148,143,.5),inset -4px -4px 8px rgba(255,255,255,.85)!important}
+#cardDataRombel .pil-rombel{background:#e4e7e4!important;box-shadow:4px 4px 9px rgba(139,148,143,.45),-3px -3px 8px rgba(255,255,255,.8)!important}
+#cardDataRombel .pil-rombel.sel{background:#e1e4e1!important;color:#c4501f!important;box-shadow:inset 3px 3px 7px rgba(139,148,143,.5),inset -3px -3px 6px rgba(255,255,255,.85)!important}
+
+/* navigasi bawah: pil raised, tombol aktif = inset + ikon oranye */
+#bottomNav .neu-nav-flat{background:#e4e7e4!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:9px 9px 20px rgba(139,148,143,.5),-7px -7px 16px rgba(255,255,255,.85)!important;border-radius:999px!important}
+#bottomNav .nav-btn.nav-active{background:#e1e4e1!important;box-shadow:inset 4px 4px 9px rgba(139,148,143,.5),inset -4px -4px 8px rgba(255,255,255,.85)!important}
+#bottomNav .nav-btn.nav-active,#bottomNav .nav-btn.nav-active .nav-label,#bottomNav .nav-btn.nav-active .nav-icon-wrap,#bottomNav .nav-btn.nav-active .nav-svg,#bottomNav .nav-btn.nav-active .nav-icon{color:#c4501f!important}
+#bottomNav .nav-btn.nav-active .nav-svg,#bottomNav .nav-btn.nav-active .nav-svg *{stroke:#c4501f!important;fill:none!important}
+#bottomNavBlur{background:transparent!important}
+</style>
+
 </body>
 </html>
