@@ -8223,15 +8223,31 @@ svg:has(.donut-ring-fill) .dd-fill{filter:url(#dd-in)}
 .dok-badge{background:#EEF0F4!important;color:#3B3F9E!important}
 </style>
 <style id="donut-buka-rombel">
-#heroA .hring{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s ease}
-#heroA .hring:active{transform:scale(.95)}
+#heroA .hring{cursor:pointer;-webkit-tap-highlight-color:transparent}
 #heroA .hring:focus-visible{outline:2px solid #f26d3a;outline-offset:3px}
 </style>
 <script id="donut-buka-rombel-js">
 (function(){
   var r=document.querySelector('#heroA .hring'); if(!r) return;
   r.setAttribute('role','button'); r.setAttribute('tabindex','0'); r.setAttribute('aria-label','Buka detail rombel');
-  function buka(e){ e.stopPropagation(); if(typeof bukaDataRombelDariBeranda==='function') bukaDataRombelDariBeranda(); }
+  var sibuk=false;
+  function buka(e){
+    e.stopPropagation(); if(sibuk) return; sibuk=true;
+    var kurang=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var svg=document.getElementById('hrg'), num=document.getElementById('hN');
+    if(!kurang&&svg&&svg.animate){
+      try{
+        svg.animate([{rotate:'0deg'},{rotate:'360deg'}],{duration:900,easing:'cubic-bezier(.22,1,.36,1)'});
+        svg.querySelectorAll('g circle[stroke-dasharray]').forEach(function(c,i){
+          var fin=c.getAttribute('stroke-dasharray')||'0 270';
+          var sisa=(fin.split(/[ ,]+/)[1])||'270';
+          c.animate([{strokeDasharray:'0 '+sisa},{strokeDasharray:fin}],{duration:900,easing:'ease-out',delay:i*150,fill:'backwards'});
+        });
+        if(num) num.animate([{transform:'scale(1)'},{transform:'scale(.85)',offset:.4},{transform:'scale(1)'}],{duration:600,delay:300,easing:'ease-out'});
+      }catch(x){}
+    }
+    setTimeout(function(){ sibuk=false; if(typeof bukaDataRombelDariBeranda==='function') bukaDataRombelDariBeranda(); }, kurang?0:700);
+  }
   r.addEventListener('click',buka);
   r.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); buka(e); } });
 })();
