@@ -8440,5 +8440,21 @@ svg:has(.donut-ring-fill) .dd-fill{filter:url(#dd-in)}
 #chartSvg:not(#zz):not(#zz):not(#zz){box-sizing:border-box;background:#dfe2df;border-radius:16px;padding:6px 4px 2px;margin-top:10px;
   box-shadow:inset 3px 3px 7px rgba(139,148,143,.55),inset -3px -3px 6px rgba(255,255,255,.9)}
 </style>
+<style id="kartu-guru-tendik-b">
+/* Kartu Guru & Tendik (opsi B): label + ikon di atas, angka di bawah, chevron timbul kecil di kanan bawah.
+   Kartu Total siswa (#cardTot) tidak disentuh. */
+#statGrid>div:not(#cardTot):not(.k-hide):not(#zz):not(#zz):not(#zz){display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"lbl ico" "num chev";
+  align-items:center;column-gap:8px;row-gap:4px;padding:12px 14px!important;min-height:0!important;border-radius:20px!important;
+  background:#e4e7e4!important;border:0!important;
+  box-shadow:6px 6px 14px rgba(139,148,143,.5),-5px -5px 11px rgba(255,255,255,.85)!important}
+#statGrid>div:not(#cardTot):not(.k-hide):not(#zz):not(#zz):not(#zz)>div{display:contents!important}
+#statGrid>div:not(#cardTot):not(.k-hide):not(#zz):not(#zz):not(#zz) p:first-child{grid-area:lbl;margin:0!important;font-size:12px!important;line-height:1.2!important;color:#5f6663!important;font-weight:400!important}
+#statGrid>div:not(#cardTot):not(.k-hide):not(#zz):not(#zz):not(#zz) p:last-child{grid-area:num;margin:0!important;font-size:26px!important;font-weight:500!important;line-height:1.1!important;color:#3c4240!important;letter-spacing:0}
+#statGrid>div:not(#cardTot):not(.k-hide):not(#zz):not(#zz):not(#zz)>.icB,#statGrid>div:not(#cardTot):not(.k-hide):not(#zz):not(#zz):not(#zz)>.material-symbols-rounded{grid-area:ico;justify-self:end;width:auto!important;height:auto!important;margin:0!important;border-radius:0!important;background:none!important;font-size:17px!important}
+#statGrid>div:not(#cardTot):not(.k-hide):not(#zz):not(#zz):not(#zz)>.icB svg{width:17px;height:17px}
+#statGrid>div:not(#cardTot):not(.k-hide):not(#zz):not(#zz):not(#zz)::after{content:"";grid-area:chev;justify-self:end;width:22px;height:22px;border-radius:50%;
+  background:#e4e7e4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f6663' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center/14px no-repeat;
+  box-shadow:2px 2px 4px rgba(139,148,143,.5),-2px -2px 4px rgba(255,255,255,.95)}
+</style>
 </body>
 </html>
