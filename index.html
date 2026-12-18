@@ -2001,17 +2001,13 @@ class="hidden premium-popup-overlay fixed inset-0 bg-black/40 backdrop-blur-sm f
         Guru & Tendik
       </h1>
 
-      <div id="dataTabTrack" data-no-ripple class="flex items-center mb-4" style="background: var(--neu-bg);border:none;border-radius:9999px;padding:3px;gap:0;box-shadow: var(--neu-pressed-sm);">
-        <button id="tabDataGuru" onclick="switchDataTab('guru')"
-          class="flex-1 flex items-center justify-center gap-1 text-[14px] font-medium py-1.5 px-2 rounded-full transition-all duration-200"
-          style="background:#5558C9;color:#FFFFFF;border:none;box-shadow:none;">
+      <div id="dataTabTrack" data-no-ripple data-tab="guru" role="tablist" aria-label="Pilih kelompok">
+        <span class="dt-ind" aria-hidden="true"></span>
+        <button id="tabDataGuru" role="tab" aria-selected="true" onclick="switchDataTab('guru')" class="dt-tab">
           <span class="material-symbols-rounded text-[13px]">school</span>
           Guru
         </button>
-        <div id="divGuruTendik" style="width:1px;height:14px;background:#C3CAD4;flex-shrink:0;opacity:0;"></div>
-        <button id="tabDataTendik" onclick="switchDataTab('tendik')"
-          class="flex-1 flex items-center justify-center gap-1 text-[14px] font-medium py-1.5 px-2 rounded-full transition-all duration-200"
-          style="background:transparent;color:#64748B;border:1px solid transparent;box-shadow:none;">
+        <button id="tabDataTendik" role="tab" aria-selected="false" onclick="switchDataTab('tendik')" class="dt-tab">
           <span class="material-symbols-rounded text-[13px]">badge</span>
           Tendik
         </button>
@@ -2019,14 +2015,14 @@ class="hidden premium-popup-overlay fixed inset-0 bg-black/40 backdrop-blur-sm f
 
     </div>
 
-    <div id="panelDataGuru" class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-5 pb-32 pt-3 max-w-full">
+    <div id="panelDataGuru" class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-5 pb-32 pt-0 max-w-full">
       <div class="flex flex-col items-center justify-center text-center pt-14 px-6">
         <span class="spinner-ring-gray" style="width:26px;height:26px;margin-bottom:10px;"></span>
         <p class="teks-berdenyut text-[14px] text-gray-600 font-normal m-0">Memuat data...</p>
       </div>
     </div>
 
-    <div id="panelDataTendik" class="hidden flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-5 pb-32 pt-3 max-w-full">
+    <div id="panelDataTendik" class="hidden flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-5 pb-32 pt-0 max-w-full">
       <div class="flex flex-col items-center justify-center text-center pt-14 px-6">
         <span class="spinner-ring-gray" style="width:26px;height:26px;margin-bottom:10px;"></span>
         <p class="teks-berdenyut text-[14px] text-gray-600 font-normal m-0">Memuat data...</p>
@@ -2757,28 +2753,20 @@ let modeCariHistoryAktif = false;
 let historyTabAktif = false;
 
     function switchDataTab(tab){
-      const tabs = {
-        guru:   { btn: document.getElementById('tabDataGuru'),  panel: document.getElementById('panelDataGuru') },
-        tendik: { btn: document.getElementById('tabDataTendik'),panel: document.getElementById('panelDataTendik') }
+      const peta = {
+        guru:   { btn: document.getElementById('tabDataGuru'),   panel: document.getElementById('panelDataGuru') },
+        tendik: { btn: document.getElementById('tabDataTendik'), panel: document.getElementById('panelDataTendik') }
       };
+      // Penanda tab aktif: CSS yang menggeser indikator (transform) dan mengganti warna teks.
+      document.getElementById('dataTabTrack').setAttribute('data-tab', tab);
 
-      const aktif       = 'background:#5558C9;color:#FFFFFF;border:none;box-shadow:none;';
-      const nonaktif    = 'background:transparent;color:#64748B;border:1px solid transparent;box-shadow:none;';
-
-      const aktifStyle = { guru: aktif, tendik: aktif };
-
-      Object.keys(tabs).forEach(key => {
-        const {btn, panel} = tabs[key];
-        if(key === tab){
-          btn.style.cssText = aktifStyle[key];
-          panel.classList.remove('hidden');
-        }else{
-          btn.style.cssText = nonaktif;
-          panel.classList.add('hidden');
-        }
+      Object.keys(peta).forEach(key => {
+        const {btn, panel} = peta[key];
+        const aktif = key === tab;
+        btn.setAttribute('aria-selected', aktif ? 'true' : 'false');
+        panel.classList.toggle('hidden', !aktif);
       });
 
-      document.getElementById('divGuruTendik').style.opacity = '1';
       if(tab === 'guru') muatDataGuru();
       if(tab === 'tendik') muatDataTendik();
     }
@@ -4963,39 +4951,25 @@ function renderListPegawai(tipe){
     return;
   }
 
- let kartuRingkasanGuru = '';
- if(tipe === 'guru'){
-   const guruKelasCount = sumber.filter(r => String(r[2]).trim() === 'Guru Kelas').length;
-   const guruMapelCount = sumber.length - guruKelasCount;
-   kartuRingkasanGuru = `
-<div style="background: var(--neu-bg);   border:none; border-radius:22px; padding:14px 12px; margin-bottom:16px; display:flex; align-items:center; justify-content:space-between; gap:4px; box-shadow: var(--neu-raised-md);">
-  <div style="display:flex; align-items:center; gap:8px; flex:1; min-width:0;">
-    <div style="width:38px;height:38px;border-radius:12px;background:rgba(108,92,231,.16);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="material-symbols-rounded text-[16px]" style="color:#6C5CE7;">groups</span></div>
-    <div style="min-width:0;"><p style="font-size:19px; font-weight:600; color:#1E1E2C; margin:0; line-height:1;">${sumber.length}</p><p style="font-size:12px; color:#6B7280; margin:3px 0 0; line-height:1.15;">Total Guru</p></div>
-  </div>
-  <div style="width:1px;height:32px;background:rgba(180,180,200,.4);flex-shrink:0;"></div>
-  <div style="display:flex; align-items:center; gap:8px; flex:1; min-width:0;">
-    <div style="width:38px;height:38px;border-radius:12px;background:rgba(15,169,104,.16);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="material-symbols-rounded text-[16px]" style="color:#0FA968;">school</span></div>
-    <div style="min-width:0;"><p style="font-size:19px; font-weight:600; color:#1E1E2C; margin:0; line-height:1;">${guruKelasCount}</p><p style="font-size:12px; color:#6B7280; margin:3px 0 0; line-height:1.15;">Guru Kelas</p></div>
-  </div>
-  <div style="width:1px;height:32px;background:rgba(180,180,200,.4);flex-shrink:0;"></div>
-  <div style="display:flex; align-items:center; gap:8px; flex:1; min-width:0;">
-    <div style="width:38px;height:38px;border-radius:12px;background:rgba(217,138,43,.16);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="material-symbols-rounded text-[16px]" style="color:#D98A2B;">menu_book</span></div>
-    <div style="min-width:0;"><p style="font-size:19px; font-weight:600; color:#1E1E2C; margin:0; line-height:1;">${guruMapelCount}</p><p style="font-size:12px; color:#6B7280; margin:3px 0 0; line-height:1.15;">Guru Mapel</p></div>
-  </div>
-</div>`;
- } else if(tipe === 'tendik'){
-   const jenisJabatanUnik = new Set(sumber.map(r => String(r[2] || '').trim()).filter(j => j !== '')).size;
-   kartuRingkasanGuru = `
-<div class="neu-card" style="padding:16px; margin-bottom:16px; display:flex; align-items:center; gap:12px;">
-  <div style="width:42px;height:42px;border-radius:12px;background:#F2A65A22;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="material-symbols-rounded text-[20px]" style="color:#c07729;">badge</span></div>
-  <div><p style="font-size:13px; font-weight:500; color:#475569; margin:0; text-transform:uppercase; letter-spacing:.02em;">Total Tendik</p><p style="font-size:20px; font-weight:600; color:#1E293B; margin:2px 0 0; line-height:1;">${sumber.length}</p><p style="font-size:12px; color:#6b7280; margin:3px 0 0;">${jenisJabatanUnik} jenis jabatan berbeda</p></div>
-</div>`;
- }
+  const dtStat = arr => '<div class="dt-stats" style="grid-template-columns:repeat(' + arr.length + ',minmax(0,1fr))">'
+    + arr.map(a => '<div class="dt-stat"><b>' + a[0] + '</b><span>' + a[1] + '</span></div>').join('') + '</div>';
+  let kartuRingkasanGuru = '';
+  if(tipe === 'guru'){
+    const guruKelasCount = sumber.filter(r => String(r[2]).trim() === 'Guru Kelas').length;
+    const guruMapelCount = sumber.length - guruKelasCount;
+    kartuRingkasanGuru = dtStat([[sumber.length, 'Total Guru'], [guruKelasCount, 'Guru Kelas'], [guruMapelCount, 'Guru Mapel']]);
+  } else {
+    const hitung = {};
+    sumber.forEach(r => { const j = singkatJabatanTendik(r[2]); hitung[j] = (hitung[j] || 0) + 1; });
+    const teratas = Object.keys(hitung).sort((p, q) => hitung[q] - hitung[p]).slice(0, 2).map(j => [hitung[j], j]);
+    kartuRingkasanGuru = dtStat([[sumber.length, 'Total Tendik']].concat(teratas));
+  }
 
- el.innerHTML = `
+  el.innerHTML = `
+<section class="dt-card">
 ${kartuRingkasanGuru}
-<div class="neu-card-flat" style="padding:4px;">
+<div class="dt-lbl">${tipe === 'guru' ? 'Daftar Guru' : 'Daftar Tendik'}</div>
+<div class="dt-list">
 ${sumber.map((r,i)=>{
   const jabatanR = String(r[2] || '').trim();
   const isGuruKelas = jabatanR === 'Guru Kelas';
@@ -5005,8 +4979,8 @@ ${sumber.map((r,i)=>{
 <div
 onpointerdown="buatRipple(event)"
 onclick="showDetailPegawai('${tipe}', ${i})"
-class="flex items-center justify-between px-4 py-2.5 cursor-pointer active:bg-gray-50 transition ripple-effect"
-style="${i === sumber.length - 1 ? '' : 'background-image:linear-gradient(#ECF0F3, #ECF0F3); background-position:bottom; background-repeat:no-repeat; background-size:100% 1px;'}">
+class="dt-row flex items-center justify-between cursor-pointer active:bg-gray-50 transition ripple-effect"
+style="animation-delay:${Math.min(i, 9) * 80 + 120}ms;">
   <div class="flex items-center min-w-0 flex-1">
     <div
       data-link="${String(r[10] || '').trim().replace(/"/g, '&quot;')}"
@@ -5027,6 +5001,7 @@ style="${i === sumber.length - 1 ? '' : 'background-image:linear-gradient(#ECF0F
 </div>
 `;}).join('')}
 </div>
+</section>
 `;
   pasangMarqueeList(el);
 }
@@ -8099,6 +8074,29 @@ svg:has(.donut-ring-fill) .dd-fill{filter:url(#dd-in)}
 #p-home div:has(> [onclick^="bukaKategoriKesejahteraanDariBeranda"]) > div:not(:first-child) > div:first-child > :first-child:not(#zz):not(#zz){background:#e1e4e1!important;box-shadow:inset 3px 3px 7px rgba(139,148,143,.55),inset -3px -3px 6px rgba(255,255,255,.9)!important}
 #p-home div:has(> [onclick^="bukaKategoriKesejahteraanDariBeranda"]) > div:not(:first-child) > div:first-child > :first-child .material-symbols-rounded:not(#zz):not(#zz){color:#f26d3a!important}
 #p-home div:has(> [onclick^="bukaKategoriKesejahteraanDariBeranda"]) > div:not(:first-child) > div:first-child > .material-symbols-rounded:last-child:not(#zz):not(#zz){color:#5f6663!important;background:#e4e7e4!important;box-shadow:3px 3px 7px rgba(139,148,143,.5),-3px -3px 6px rgba(255,255,255,.85)!important}
+</style>
+<style id="tab-folder">
+/* ===== Tab Guru & Tendik: gaya map/folder (tab aktif menyatu dengan panel di bawahnya) ===== */
+#p-guru #dataTabTrack:not(#zz){position:relative;display:flex;align-items:stretch;height:46px;margin:0!important;padding:0!important;background:transparent!important;border:0!important;border-bottom:1px solid #cfd3cf!important;border-radius:0!important;box-shadow:none!important}
+#p-guru .dt-ind{position:absolute;top:0;left:0;bottom:-1px;width:50%;box-sizing:border-box;border-radius:14px 14px 0 0;background:#eceeec;border:1px solid #cfd3cf;border-bottom-color:#eceeec;transition:transform .6s cubic-bezier(.22,1,.36,1);will-change:transform;pointer-events:none}
+#p-guru #dataTabTrack[data-tab="tendik"] .dt-ind{transform:translate3d(100%,0,0)}
+#p-guru #dataTabTrack .dt-tab:not(#zz){position:relative;flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;font-size:15px;font-weight:700;color:#5f6663!important;transition:color .45s ease;-webkit-tap-highlight-color:transparent}
+#p-guru #dataTabTrack[data-tab="guru"] #tabDataGuru,#p-guru #dataTabTrack[data-tab="tendik"] #tabDataTendik{color:#2f3633!important}
+#p-guru #dataTabTrack .dt-tab:focus-visible{outline:2px solid #f26d3a;outline-offset:-2px}
+#panelDataGuru:not(#zz),#panelDataTendik:not(#zz){padding-top:0!important}
+.dt-card{display:block;background:#eceeec;border:1px solid #cfd3cf;border-top:0;border-radius:0 0 18px 18px;padding:14px 14px 8px}
+.dt-stats{display:grid;padding:4px 0 10px}
+.dt-stat{display:flex;align-items:baseline;justify-content:center;gap:5px;padding:2px 4px;min-width:0}
+.dt-stat+.dt-stat{border-left:1px solid #d3d7d3}
+.dt-stat b{font-size:17px;font-weight:800;line-height:1;color:#2f3633}
+.dt-stat span{font-size:12px;color:#5f6663;white-space:nowrap}
+.dt-lbl{font-size:13px;font-weight:700;color:#5f6663;padding:2px 6px;animation:dtFade .5s ease-out backwards}
+.dt-list{display:flex;flex-direction:column}
+.dt-list .dt-row{padding:10px 4px!important;border-bottom:1px solid #dfe2df;animation:dtRise .7s cubic-bezier(.22,1,.36,1) backwards}
+.dt-list .dt-row:last-child{border-bottom:0}
+@keyframes dtRise{from{opacity:0;transform:translate3d(0,16px,0)}to{opacity:1;transform:none}}
+@keyframes dtFade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.dt-list .dt-row,.dt-lbl{animation:none}#p-guru .dt-ind,#p-guru #dataTabTrack .dt-tab:not(#zz){transition:none}}
 </style>
 </body>
 </html>
