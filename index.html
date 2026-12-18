@@ -1834,12 +1834,12 @@ input::placeholder{color:#64748B !important;opacity:1}
 
   <div style="display:flex;align-items:center;justify-content:space-between;margin:12px 2px 8px;"><p style="margin:0;font-size:15px;font-weight:600;color:#1E293B;">Pintasan</p></div>
   <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px;">
-    <div onclick="bukaKategoriKesejahteraanDariBeranda()" class="cursor-pointer" role="button" tabindex="0" style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:18px;padding:12px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0;background:#5558C9;border-color:#5558C9;">
+    <div onclick="bukaKategoriKesejahteraanDariBeranda()" class="cursor-pointer" role="button" tabindex="0" style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:18px;padding:12px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0;">
       <div style="display:flex;align-items:center;justify-content:space-between;"><div style="width:38px;height:38px;border-radius:12px;background:var(--chip);color:#5558C9;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="material-symbols-rounded" style="font-size:21px;">volunteer_activism</span></div><div style="position:relative;width:38px;height:38px;flex-shrink:0;display:none;">
         <svg width="38" height="38" viewBox="0 0 52 52" fill="none" stroke-width="5" aria-hidden="true"><circle cx="26" cy="26" r="22" stroke="rgba(255,255,255,.3)"/><circle class="donut-ring-fill" cx="26" cy="26" r="22" stroke="#FFFFFF" stroke-linecap="round" stroke-opacity="0" stroke-dasharray="0 138.2" transform="rotate(-90 26 26)" style="transition:stroke-dasharray .6s ease;"/></svg>
         <div id="pctKesejahteraanBeranda" class="tabular-nums" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#FFFFFF;">&ndash;</div>
-      </div><span class="material-symbols-rounded" style="font-size:20px;color:var(--chip);">chevron_right</span></div>
-      <div style="min-width:0;"><p style="margin:0;font-size:15px;font-weight:600;color:#FFFFFF;line-height:1.2;">Kesejahteraan</p><p id="subKesejahteraanBeranda" style="margin:2px 0 0;font-size:12.5px;color:var(--chip);line-height:1.3;"></p></div>
+      </div><span class="material-symbols-rounded" style="font-size:20px;color:#94A3B8;">chevron_right</span></div>
+      <div style="min-width:0;"><p style="margin:0;font-size:15px;font-weight:600;color:#1E293B;line-height:1.2;">Kesejahteraan</p><p id="subKesejahteraanBeranda" style="margin:2px 0 0;font-size:12.5px;color:#475569;line-height:1.3;"></p></div>
     </div>
     <div onclick="bukaKategoriStatusAnakDariBeranda()" class="cursor-pointer" role="button" tabindex="0" style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:18px;padding:12px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0;">
       <div style="display:flex;align-items:center;justify-content:space-between;"><div style="width:38px;height:38px;border-radius:12px;background:var(--chip);color:#5558C9;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="material-symbols-rounded" style="font-size:21px;">child_care</span></div><div style="position:relative;width:38px;height:38px;flex-shrink:0;display:none;">
@@ -8198,6 +8198,29 @@ svg:has(.donut-ring-fill) .dd-fill{filter:url(#dd-in)}
 #btnUnduh[data-state="done"] .unduh-ok path{stroke-dashoffset:0;transition-delay:.2s}
 @keyframes unduhSpin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#btnUnduh[data-state="busy"] .unduh-spin{animation:none}}
+</style>
+
+<style id="revisi-kartu-popup">
+/* ===== Kartu Kesejahteraan = gaya kartu Status anak ===== */
+#p-home div:has(> [onclick^="bukaKategoriKesejahteraanDariBeranda"]) > div:first-child:not(#zz):not(#zz):not(#zz):not(#zz){background:#e4e7e4!important;box-shadow:9px 9px 20px rgba(139,148,143,.5),-7px -7px 16px rgba(255,255,255,.85)!important}
+#p-home div:has(> [onclick^="bukaKategoriKesejahteraanDariBeranda"]) > div:first-child:not(#zz):not(#zz):not(#zz):not(#zz) p:first-child{color:#3c4240!important}
+#p-home div:has(> [onclick^="bukaKategoriKesejahteraanDariBeranda"]) > div:first-child:not(#zz):not(#zz):not(#zz):not(#zz) p:last-child{color:#5f6663!important}
+#p-home div:has(> [onclick^="bukaKategoriKesejahteraanDariBeranda"]) > div:first-child:not(#zz):not(#zz):not(#zz):not(#zz) > div:first-child > :first-child{background:#e1e4e1!important;box-shadow:inset 3px 3px 7px rgba(139,148,143,.55),inset -3px -3px 6px rgba(255,255,255,.9)!important}
+#p-home div:has(> [onclick^="bukaKategoriKesejahteraanDariBeranda"]) > div:first-child:not(#zz):not(#zz):not(#zz):not(#zz) > div:first-child > :first-child .material-symbols-rounded{color:#f26d3a!important}
+#p-home div:has(> [onclick^="bukaKategoriKesejahteraanDariBeranda"]) > div:first-child:not(#zz):not(#zz):not(#zz):not(#zz) > div:first-child > .material-symbols-rounded:last-child{color:#5f6663!important;background:#e4e7e4!important;box-shadow:3px 3px 7px rgba(139,148,143,.5),-3px -3px 6px rgba(255,255,255,.85)!important}
+
+/* ===== Popup: latar putih, tanpa efek neumorph ===== */
+.neu-modal:not(#zz):not(#zz):not(#zz):not(#zz),#notifDropdown:not(#zz):not(#zz):not(#zz):not(#zz),#sheetAkun:not(#zz):not(#zz):not(#zz):not(#zz),#rombelPopupBox:not(#zz):not(#zz):not(#zz):not(#zz),#modalKategoriBox:not(#zz):not(#zz):not(#zz):not(#zz),#sheetSimpanFoto [role="dialog"]:not(#zz):not(#zz):not(#zz):not(#zz),#ultahOverlay > div:not(#zz):not(#zz):not(#zz):not(#zz){background:#FFFFFF!important;background-image:none!important;border:1px solid #E5E7EB!important;box-shadow:0 8px 28px rgba(15,23,42,.14)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#modalBox:not(#zz):not(#zz):not(#zz):not(#zz){background:#FFFFFF!important;background-image:none!important}
+.detail-fullpage-overlay:not(#zz):not(#zz):not(#zz):not(#zz){background:#FFFFFF!important}
+#modalBox [style*="var(--neu-bg)"]:not(#zz):not(#zz):not(#zz):not(#zz),#modalKategoriBox [style*="var(--neu-bg)"]:not(#zz):not(#zz):not(#zz):not(#zz),#notifDropdown [style*="var(--neu-bg)"]:not(#zz):not(#zz):not(#zz):not(#zz),#detailDotsMenu:not(#zz):not(#zz):not(#zz):not(#zz){background:#F1F3F5!important;box-shadow:none!important;backdrop-filter:none!important}
+#modalBox .glass-icon-btn:not(#zz):not(#zz):not(#zz):not(#zz),.neu-modal-close:not(#zz):not(#zz):not(#zz):not(#zz){background:#F1F3F5!important;box-shadow:none!important}
+#modalBox .neu-card:not(#zz):not(#zz):not(#zz):not(#zz),#modalBox .neu-card-flat:not(#zz):not(#zz):not(#zz):not(#zz),#modalKategoriBox .neu-card-flat:not(#zz):not(#zz):not(#zz):not(#zz),#sheetAkun .neu-card:not(#zz):not(#zz):not(#zz):not(#zz),#sheetAkun .akun-grup:not(#zz):not(#zz):not(#zz):not(#zz),.neu-modal .neu-card:not(#zz):not(#zz):not(#zz):not(#zz){background:#FFFFFF!important;background-image:none!important;border:1px solid #E5E7EB!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+</style>
+<style id="revisi-popup-netral">
+#modal,#modalKategori,#rombelPopupOverlay,#sheetAkunOverlay,#notifDropdown,#sheetSimpanFoto,#ultahOverlay{--chip:#EEF0F4;--glow:transparent;--g4:transparent}
+#modalBox,#modalBox *{--glow:transparent}
+.dok-badge{background:#EEF0F4!important;color:#3B3F9E!important}
 </style>
 </body>
 </html>
