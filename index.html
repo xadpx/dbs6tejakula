@@ -8222,5 +8222,19 @@ svg:has(.donut-ring-fill) .dd-fill{filter:url(#dd-in)}
 #modalBox,#modalBox *{--glow:transparent}
 .dok-badge{background:#EEF0F4!important;color:#3B3F9E!important}
 </style>
+<style id="donut-buka-rombel">
+#heroA .hring{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s ease}
+#heroA .hring:active{transform:scale(.95)}
+#heroA .hring:focus-visible{outline:2px solid #f26d3a;outline-offset:3px}
+</style>
+<script id="donut-buka-rombel-js">
+(function(){
+  var r=document.querySelector('#heroA .hring'); if(!r) return;
+  r.setAttribute('role','button'); r.setAttribute('tabindex','0'); r.setAttribute('aria-label','Buka detail rombel');
+  function buka(e){ e.stopPropagation(); if(typeof bukaDataRombelDariBeranda==='function') bukaDataRombelDariBeranda(); }
+  r.addEventListener('click',buka);
+  r.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); buka(e); } });
+})();
+</script>
 </body>
 </html>
