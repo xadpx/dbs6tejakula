@@ -8098,5 +8098,92 @@ svg:has(.donut-ring-fill) .dd-fill{filter:url(#dd-in)}
 @keyframes dtFade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.dt-list .dt-row,.dt-lbl{animation:none}#p-guru .dt-ind,#p-guru #dataTabTrack .dt-tab:not(#zz){transition:none}}
 </style>
+<style id="anim-semua-daftar">
+/* ===== Animasi muncul yang sama (naik + fade, bergantian) untuk semua daftar ===== */
+.neu-card-flat:not(#zz) > div,
+#list-siswa > div,
+#notifList > *,
+#akunSemuaList > *,
+#list-kategori > *,
+.akun-baris,
+.rombel-row{animation:dtRise .7s cubic-bezier(.22,1,.36,1) backwards}
+.neu-card-flat:not(#zz) > div:nth-child(1),
+#list-siswa > div:nth-child(1),
+#notifList > *:nth-child(1),
+#akunSemuaList > *:nth-child(1),
+#list-kategori > *:nth-child(1),
+.akun-baris:nth-child(1),
+.rombel-row:nth-child(1){animation-delay:120ms}
+.neu-card-flat:not(#zz) > div:nth-child(2),
+#list-siswa > div:nth-child(2),
+#notifList > *:nth-child(2),
+#akunSemuaList > *:nth-child(2),
+#list-kategori > *:nth-child(2),
+.akun-baris:nth-child(2),
+.rombel-row:nth-child(2){animation-delay:200ms}
+.neu-card-flat:not(#zz) > div:nth-child(3),
+#list-siswa > div:nth-child(3),
+#notifList > *:nth-child(3),
+#akunSemuaList > *:nth-child(3),
+#list-kategori > *:nth-child(3),
+.akun-baris:nth-child(3),
+.rombel-row:nth-child(3){animation-delay:280ms}
+.neu-card-flat:not(#zz) > div:nth-child(4),
+#list-siswa > div:nth-child(4),
+#notifList > *:nth-child(4),
+#akunSemuaList > *:nth-child(4),
+#list-kategori > *:nth-child(4),
+.akun-baris:nth-child(4),
+.rombel-row:nth-child(4){animation-delay:360ms}
+.neu-card-flat:not(#zz) > div:nth-child(5),
+#list-siswa > div:nth-child(5),
+#notifList > *:nth-child(5),
+#akunSemuaList > *:nth-child(5),
+#list-kategori > *:nth-child(5),
+.akun-baris:nth-child(5),
+.rombel-row:nth-child(5){animation-delay:440ms}
+.neu-card-flat:not(#zz) > div:nth-child(6),
+#list-siswa > div:nth-child(6),
+#notifList > *:nth-child(6),
+#akunSemuaList > *:nth-child(6),
+#list-kategori > *:nth-child(6),
+.akun-baris:nth-child(6),
+.rombel-row:nth-child(6){animation-delay:520ms}
+.neu-card-flat:not(#zz) > div:nth-child(7),
+#list-siswa > div:nth-child(7),
+#notifList > *:nth-child(7),
+#akunSemuaList > *:nth-child(7),
+#list-kategori > *:nth-child(7),
+.akun-baris:nth-child(7),
+.rombel-row:nth-child(7){animation-delay:600ms}
+.neu-card-flat:not(#zz) > div:nth-child(8),
+#list-siswa > div:nth-child(8),
+#notifList > *:nth-child(8),
+#akunSemuaList > *:nth-child(8),
+#list-kategori > *:nth-child(8),
+.akun-baris:nth-child(8),
+.rombel-row:nth-child(8){animation-delay:680ms}
+.neu-card-flat:not(#zz) > div:nth-child(9),
+#list-siswa > div:nth-child(9),
+#notifList > *:nth-child(9),
+#akunSemuaList > *:nth-child(9),
+#list-kategori > *:nth-child(9),
+.akun-baris:nth-child(9),
+.rombel-row:nth-child(9){animation-delay:760ms}
+.neu-card-flat:not(#zz) > div:nth-child(n+10),
+#list-siswa > div:nth-child(n+10),
+#notifList > *:nth-child(n+10),
+#akunSemuaList > *:nth-child(n+10),
+#list-kategori > *:nth-child(n+10),
+.akun-baris:nth-child(n+10),
+.rombel-row:nth-child(n+10){animation-delay:760ms}
+@media (prefers-reduced-motion:reduce){.neu-card-flat:not(#zz) > div,
+#list-siswa > div,
+#notifList > *,
+#akunSemuaList > *,
+#list-kategori > *,
+.akun-baris,
+.rombel-row{animation:none}}
+</style>
 </body>
 </html>
