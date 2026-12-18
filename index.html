@@ -8252,5 +8252,50 @@ svg:has(.donut-ring-fill) .dd-fill{filter:url(#dd-in)}
   r.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); buka(e); } });
 })();
 </script>
+<style id="beranda-anim-skeleton">
+@keyframes berandaMasuk{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.b-anim{animation:berandaMasuk .55s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0s)}
+@keyframes skShim{to{background-position:-200% 0}}
+@keyframes skReveal{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.sk-num,#totSpin,#totGuruSpin,#totTendikSpin{background:linear-gradient(90deg,#E8EAF0 25%,#F5F6FA 50%,#E8EAF0 75%)!important;background-size:200% 100%!important;animation:skShim 1.3s linear infinite!important;border-radius:6px!important;-webkit-mask:none!important;mask:none!important}
+.sk-num{color:transparent!important;-webkit-text-fill-color:transparent!important;display:inline-block;min-width:26px;min-height:1em;vertical-align:middle}
+.sk-num:empty{display:block;min-width:0;width:72%;height:12px;margin-top:5px!important}
+#pctKesejahteraanBeranda.sk-num,#pctStatusAnakBeranda.sk-num{position:absolute;inset:auto;min-width:18px;width:18px;height:9px;left:50%;top:50%;transform:translate(-50%,-50%)}
+#totSpin{width:56px!important;height:22px!important}
+#totGuruSpin,#totTendikSpin{width:24px!important;height:18px!important}
+.sk-reveal{animation:skReveal .4s ease-out}
+@media (prefers-reduced-motion:reduce){.b-anim,.sk-reveal{animation:none!important}}
+</style>
+<script id="beranda-anim-skeleton-js">
+(function(){
+  var P=document.getElementById('p-home'); if(!P) return;
+  function ph(t){t=(t||'').trim();return t===''||t==='-'||t==='\u2013';}
+  ['pctL','pctP','totRombelBerandaKtx','pctKesejahteraanBeranda','pctStatusAnakBeranda','subKesejahteraanBeranda','subStatusAnakBeranda'].forEach(function(id){
+    var el=document.getElementById(id); if(!el||!ph(el.textContent)) return;
+    el.classList.add('sk-num');
+    var mo=new MutationObserver(function(){ if(!ph(el.textContent)) selesai(); });
+    function selesai(){ mo.disconnect(); el.classList.remove('sk-num'); el.classList.add('sk-reveal'); }
+    mo.observe(el,{childList:true,characterData:true,subtree:true});
+    setTimeout(selesai,20000);
+  });
+  function putar(){
+    var list=[].filter.call(document.querySelectorAll('#homeNormalContent > div > *'),function(e){return getComputedStyle(e).display!=='none';});
+    list.forEach(function(e){e.classList.remove('b-anim');});
+    void P.offsetWidth;
+    list.forEach(function(e,i){
+      e.style.setProperty('--d',(i*0.08)+'s');
+      e.classList.add('b-anim');
+      e.addEventListener('animationend',function f(ev){ if(ev.target!==e) return; e.classList.remove('b-anim'); e.removeEventListener('animationend',f); });
+    });
+  }
+  var tersembunyi=P.classList.contains('hidden');
+  new MutationObserver(function(){
+    var h=P.classList.contains('hidden');
+    if(tersembunyi && !h) putar();
+    tersembunyi=h;
+  }).observe(P,{attributes:true,attributeFilter:['class']});
+  if(!tersembunyi) putar();
+})();
+</script>
 </body>
 </html>
