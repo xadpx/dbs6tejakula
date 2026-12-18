@@ -8441,6 +8441,8 @@ svg:has(.donut-ring-fill) .dd-fill{filter:url(#dd-in)}
   box-shadow:inset 3px 3px 7px rgba(139,148,143,.55),inset -3px -3px 6px rgba(255,255,255,.9)}
 </style>
 <style id="kartu-guru-tendik-b">
+/* Jarak vertikal antara kartu Total siswa dan kartu Guru/Tendik */
+#statGrid:not(#zz):not(#zz):not(#zz){row-gap:22px!important}
 /* Kartu Guru & Tendik (opsi B): label + ikon di atas, angka di bawah, chevron timbul kecil di kanan bawah.
    Kartu Total siswa (#cardTot) tidak disentuh. */
 #statGrid>div:not(#cardTot):not(.k-hide):not(#zz):not(#zz):not(#zz){display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"lbl ico" "num chev";
