@@ -8043,6 +8043,14 @@ svg:has(.donut-ring-fill) .dd-fill{filter:url(#dd-in)}
 <filter id="dd-groove" filterUnits="userSpaceOnUse" x="0" y="0" width="52" height="52" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer><feGaussianBlur in="inv" stdDeviation="1" result="b"/><feOffset in="b" dx="1.1" dy="1.1" result="o"/><feFlood flood-color="#7e8883" flood-opacity=".85"/><feComposite in2="o" operator="in" result="sh"/><feComposite in="sh" in2="SourceAlpha" operator="in" result="sh2"/><feOffset in="b" dx="-1" dy="-1" result="o2"/><feFlood flood-color="#fff" flood-opacity=".9"/><feComposite in2="o2" operator="in" result="hl"/><feComposite in="hl" in2="SourceAlpha" operator="in" result="hl2"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sh2"/><feMergeNode in="hl2"/></feMerge></filter>
 <filter id="dd-groove-o" filterUnits="userSpaceOnUse" x="0" y="0" width="52" height="52" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer><feGaussianBlur in="inv" stdDeviation="1" result="b"/><feOffset in="b" dx="1.1" dy="1.1" result="o"/><feFlood flood-color="#9a3511" flood-opacity=".7"/><feComposite in2="o" operator="in" result="sh"/><feComposite in="sh" in2="SourceAlpha" operator="in" result="sh2"/><feOffset in="b" dx="-1" dy="-1" result="o2"/><feFlood flood-color="#ffc4a3" flood-opacity=".7"/><feComposite in2="o2" operator="in" result="hl"/><feComposite in="hl" in2="SourceAlpha" operator="in" result="hl2"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sh2"/><feMergeNode in="hl2"/></feMerge></filter>
 </defs></svg>
+<style id="soft-donut-conic">:root,:root:root{--c-laki:#6f7a75;--c-perempuan:#f26d3a}
+
+/* donat konik (halaman Siswa/GTK): alur cekung + pulau tengah timbul, warna data tetap tapi "tenggelam" */
+[style*="conic-gradient"][style*="border-radius:50%"]{position:relative;box-shadow:inset 4px 4px 8px rgba(40,34,28,.32),inset -3px -3px 7px rgba(255,255,255,.55)!important}
+[style*="conic-gradient"][style*="border-radius:50%"]::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+ background:linear-gradient(rgba(60,66,64,.5),rgba(60,66,64,.5)) top center/1.5px 10px no-repeat,linear-gradient(rgba(60,66,64,.5),rgba(60,66,64,.5)) bottom center/1.5px 10px no-repeat,linear-gradient(rgba(60,66,64,.5),rgba(60,66,64,.5)) left center/10px 1.5px no-repeat,linear-gradient(rgba(60,66,64,.5),rgba(60,66,64,.5)) right center/10px 1.5px no-repeat}
+:has(> [style*="conic-gradient"]) > [style*="inset:10px"]{background:#e6e9e6!important;box-shadow:3px 3px 7px rgba(40,34,28,.35),-3px -3px 7px rgba(255,255,255,.8)!important;z-index:1}
+</style>
 <script id="soft-donut">
 (function(){
   var NS='http://www.w3.org/2000/svg',C=2*Math.PI*22;
@@ -8064,5 +8072,20 @@ svg:has(.donut-ring-fill) .dd-fill{filter:url(#dd-in)}
 })();
 </script>
 
+<style id="soft-hero-donut">
+:root,:root:root{--cL1:#9aa49f;--cL2:#6f7a75;--cP1:#ff9a6a;--cP2:#f26d3a;--glL:transparent;--glP:transparent;--track:#dcdfdc;--disc:#e6e9e6;--dEdge:transparent}
+#heroA .hring{border-radius:50%;background:#e6e9e6;box-shadow:inset 5px 5px 11px rgba(139,148,143,.5),inset -5px -5px 10px rgba(255,255,255,.85)}
+#heroA .hring svg{transform:none!important}
+#heroA .hring svg g circle[stroke-dasharray]{transform:rotate(-90deg);transform-box:view-box;transform-origin:50% 50%;stroke-width:5.5!important}
+#heroA .gL,#heroA .gP{filter:url(#hr-sink)!important}
+#hrg>circle[style*="--track"]{stroke:#dcdfdc!important;stroke-width:8.5!important;filter:url(#hr-groove)}
+#hrg>circle[style*="--disc"]{fill:#e6e9e6!important;stroke:none!important;filter:url(#hr-raise)}
+#heroA .hring::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:linear-gradient(rgba(60,66,64,.5),rgba(60,66,64,.5)) top 1px center/1.5px 12px no-repeat,linear-gradient(rgba(60,66,64,.5),rgba(60,66,64,.5)) bottom 1px center/1.5px 12px no-repeat,linear-gradient(rgba(60,66,64,.5),rgba(60,66,64,.5)) left 1px center/12px 1.5px no-repeat,linear-gradient(rgba(60,66,64,.5),rgba(60,66,64,.5)) right 1px center/12px 1.5px no-repeat}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<filter id="hr-groove" filterUnits="userSpaceOnUse" x="0" y="0" width="100" height="100" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer><feGaussianBlur in="inv" stdDeviation="2" result="b"/><feOffset in="b" dx="2.2" dy="2.2" result="o"/><feFlood flood-color="#7e8883" flood-opacity=".9"/><feComposite in2="o" operator="in" result="sh"/><feComposite in="sh" in2="SourceAlpha" operator="in" result="sh2"/><feOffset in="b" dx="-2" dy="-2" result="o2"/><feFlood flood-color="#fff" flood-opacity=".95"/><feComposite in2="o2" operator="in" result="hl"/><feComposite in="hl" in2="SourceAlpha" operator="in" result="hl2"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sh2"/><feMergeNode in="hl2"/></feMerge></filter>
+<filter id="hr-sink" filterUnits="userSpaceOnUse" x="0" y="0" width="100" height="100" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer><feGaussianBlur in="inv" stdDeviation="1.6" result="b"/><feOffset in="b" dx="1.8" dy="1.8" result="o"/><feFlood flood-color="#2f3432" flood-opacity=".6"/><feComposite in2="o" operator="in" result="sh"/><feComposite in="sh" in2="SourceAlpha" operator="in" result="sh2"/><feOffset in="b" dx="-1.4" dy="-1.4" result="o2"/><feFlood flood-color="#fff" flood-opacity=".4"/><feComposite in2="o2" operator="in" result="hl"/><feComposite in="hl" in2="SourceAlpha" operator="in" result="hl2"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sh2"/><feMergeNode in="hl2"/></feMerge></filter>
+<filter id="hr-raise" filterUnits="userSpaceOnUse" x="0" y="0" width="100" height="100" color-interpolation-filters="sRGB"><feDropShadow in="SourceGraphic" dx="3" dy="3" stdDeviation="3" flood-color="#6f7a75" flood-opacity=".6" result="a"/><feDropShadow in="a" dx="-3" dy="-3" stdDeviation="3" flood-color="#fff" flood-opacity=".95"/></filter>
+</defs></svg>
 </body>
 </html>
