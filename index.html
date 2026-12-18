@@ -7991,7 +7991,7 @@ body,button,input,select,textarea{font-family:Inter,'Plus Jakarta Sans',sans-ser
 /* tombol utama (ungu -> oranye gradient) */
 [style*="background:#5558C9"],[style*="background: #5558C9"],[style*="background:var(--color-primary)"]{background:linear-gradient(180deg,#ff8656,#f9703a)!important;color:#fff!important;box-shadow:5px 5px 12px rgba(139,148,143,.45),-4px -4px 10px rgba(255,255,255,.8)!important;border-radius:999px!important}
 [style*="color:#5558C9"],[style*="color: #5558C9"]{color:#f26d3a!important}
-.donut-ring-fill,[stroke="#5558C9"],[stroke="#5558c9"]{stroke:#f26d3a!important}
+[stroke="#5558C9"],[stroke="#5558c9"]{stroke:#f26d3a!important}
 [style*="background:#E6E7FA"],[style*="background:#E6E7F7"]{background:rgba(242,109,58,.14)!important}
 
 /* kartu pintasan pertama = pil oranye (teks putih sudah dari markup) */
@@ -8016,7 +8016,53 @@ body,button,input,select,textarea{font-family:Inter,'Plus Jakarta Sans',sans-ser
 #bottomNav .nav-btn.nav-active,#bottomNav .nav-btn.nav-active .nav-label,#bottomNav .nav-btn.nav-active .nav-icon-wrap,#bottomNav .nav-btn.nav-active .nav-svg,#bottomNav .nav-btn.nav-active .nav-icon{color:#c4501f!important}
 #bottomNav .nav-btn.nav-active .nav-svg,#bottomNav .nav-btn.nav-active .nav-svg *{stroke:#c4501f!important;fill:none!important}
 #bottomNavBlur{background:transparent!important}
+
+/* ===== DONAT gaya dial referensi: cakram inset, trek tipis, busur oranye ujung bulat, titik ujung, tanda 4 arah ===== */
+svg:has(.donut-ring-fill){border-radius:50%;overflow:visible;background:#e6e9e6;box-shadow:inset 3px 3px 6px rgba(139,148,143,.5),inset -3px -3px 6px rgba(255,255,255,.85)}
+svg:has(.donut-ring-fill) circle:not(.donut-ring-fill):not(.dd-dot){stroke:#d6dad7!important;stroke-width:1.6}
+.donut-ring-fill{stroke:#f26d3a!important;stroke-width:4;stroke-linecap:round}
+.dd-dot{fill:#f26d3a}
+.dd-tick{stroke:#5f6663;stroke-width:1.3;opacity:.7}
+#p-home div:has(> [onclick^="bukaKategoriKesejahteraanDariBeranda"]) > div:first-child svg:has(.donut-ring-fill){background:transparent;box-shadow:inset 3px 3px 6px rgba(150,55,15,.35),inset -3px -3px 6px rgba(255,170,120,.5)}
+#p-home div:has(> [onclick^="bukaKategoriKesejahteraanDariBeranda"]) > div:first-child svg:has(.donut-ring-fill) circle:not(.donut-ring-fill):not(.dd-dot){stroke:rgba(255,255,255,.45)!important}
+#p-home div:has(> [onclick^="bukaKategoriKesejahteraanDariBeranda"]) > div:first-child .donut-ring-fill{stroke:#fff!important}
+#p-home div:has(> [onclick^="bukaKategoriKesejahteraanDariBeranda"]) > div:first-child .dd-dot{fill:#fff}
+#p-home div:has(> [onclick^="bukaKategoriKesejahteraanDariBeranda"]) > div:first-child .dd-tick{stroke:#fff;opacity:.8}
 </style>
+<style id="soft-donut-cekung">
+/* donat cekung: trek = alur, busur = cairan oranye yang tenggelam di dalamnya */
+svg:has(.donut-ring-fill) > circle:not(.donut-ring-fill):not(.dd-dot){stroke:#dcdfdc!important;stroke-width:6.6!important;filter:url(#dd-groove)}
+svg:has(.donut-ring-fill) .dd-fill{filter:url(#dd-in)}
+.donut-ring-fill{stroke-width:4!important}
+#p-home div:has(> [onclick^="bukaKategoriKesejahteraanDariBeranda"]) > div:first-child svg:has(.donut-ring-fill) > circle:not(.donut-ring-fill):not(.dd-dot){stroke:rgba(190,70,25,.38)!important;filter:url(#dd-groove-o)}
+#p-home div:has(> [onclick^="bukaKategoriKesejahteraanDariBeranda"]) > div:first-child svg:has(.donut-ring-fill) .dd-fill{filter:url(#dd-in-o)}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<filter id="dd-in" filterUnits="userSpaceOnUse" x="0" y="0" width="52" height="52" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer><feGaussianBlur in="inv" stdDeviation="0.9" result="b"/><feOffset in="b" dx="1" dy="1" result="o"/><feFlood flood-color="#8f3210" flood-opacity=".8"/><feComposite in2="o" operator="in" result="sh"/><feComposite in="sh" in2="SourceAlpha" operator="in" result="sh2"/><feOffset in="b" dx="-.8" dy="-.8" result="o2"/><feFlood flood-color="#ffd2b8" flood-opacity=".55"/><feComposite in2="o2" operator="in" result="hl"/><feComposite in="hl" in2="SourceAlpha" operator="in" result="hl2"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sh2"/><feMergeNode in="hl2"/></feMerge></filter>
+<filter id="dd-in-o" filterUnits="userSpaceOnUse" x="0" y="0" width="52" height="52" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer><feGaussianBlur in="inv" stdDeviation="0.9" result="b"/><feOffset in="b" dx="1" dy="1" result="o"/><feFlood flood-color="#c4501f" flood-opacity=".6"/><feComposite in2="o" operator="in" result="sh"/><feComposite in="sh" in2="SourceAlpha" operator="in"/></filter>
+<filter id="dd-groove" filterUnits="userSpaceOnUse" x="0" y="0" width="52" height="52" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer><feGaussianBlur in="inv" stdDeviation="1" result="b"/><feOffset in="b" dx="1.1" dy="1.1" result="o"/><feFlood flood-color="#7e8883" flood-opacity=".85"/><feComposite in2="o" operator="in" result="sh"/><feComposite in="sh" in2="SourceAlpha" operator="in" result="sh2"/><feOffset in="b" dx="-1" dy="-1" result="o2"/><feFlood flood-color="#fff" flood-opacity=".9"/><feComposite in2="o2" operator="in" result="hl"/><feComposite in="hl" in2="SourceAlpha" operator="in" result="hl2"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sh2"/><feMergeNode in="hl2"/></feMerge></filter>
+<filter id="dd-groove-o" filterUnits="userSpaceOnUse" x="0" y="0" width="52" height="52" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer><feGaussianBlur in="inv" stdDeviation="1" result="b"/><feOffset in="b" dx="1.1" dy="1.1" result="o"/><feFlood flood-color="#9a3511" flood-opacity=".7"/><feComposite in2="o" operator="in" result="sh"/><feComposite in="sh" in2="SourceAlpha" operator="in" result="sh2"/><feOffset in="b" dx="-1" dy="-1" result="o2"/><feFlood flood-color="#ffc4a3" flood-opacity=".7"/><feComposite in2="o2" operator="in" result="hl"/><feComposite in="hl" in2="SourceAlpha" operator="in" result="hl2"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sh2"/><feMergeNode in="hl2"/></feMerge></filter>
+</defs></svg>
+<script id="soft-donut">
+(function(){
+  var NS='http://www.w3.org/2000/svg',C=2*Math.PI*22;
+  function mk(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e}
+  document.querySelectorAll('.donut-ring-fill').forEach(function(r){
+    var s=r.ownerSVGElement;if(!s)return;
+    var g=mk('g',{'aria-hidden':'true'});
+    ['M26 1.5V8.5','M26 43.5V50.5','M1.5 26H8.5','M43.5 26H50.5'].forEach(function(d){g.appendChild(mk('path',{d:d,'class':'dd-tick'}))});
+    var dot=mk('circle',{r:3.2,cx:26,cy:4,'class':'dd-dot'});
+    var fw=mk('g',{'class':'dd-fill'});s.insertBefore(fw,r);fw.appendChild(r);s.appendChild(g);var dw=mk('g',{'class':'dd-fill'});dw.appendChild(dot);s.appendChild(dw);
+    function upd(){
+      var p=parseFloat((r.style.strokeDasharray||'0').split(/[ ,]+/)[0])/C||0;
+      if(r.style.strokeOpacity==='0'||p<=0){dot.style.display='none';return}
+      dot.style.display='';var a=Math.min(p,1)*2*Math.PI-Math.PI/2;
+      dot.setAttribute('cx',26+22*Math.cos(a));dot.setAttribute('cy',26+22*Math.sin(a));
+    }
+    new MutationObserver(upd).observe(r,{attributes:true,attributeFilter:['style']});upd();
+  });
+})();
+</script>
 
 </body>
 </html>
