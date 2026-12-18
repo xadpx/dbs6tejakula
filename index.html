@@ -2206,19 +2206,23 @@ class="neu-dropdown-inset w-24 min-w-[96px] h-9 rounded-xl px-2 text-sm">
 
 </div>
 
+<div class="unduh-wrap">
 <button
 id="btnUnduh"
+type="button"
+data-no-ripple
+data-state="idle"
+aria-label="Unduh Data"
 onclick="mulaiUnduh()"
-class="btn-unduh-neu mt-4 w-full h-[46px] flex items-center justify-center gap-2 text-white text-sm font-medium"
-style="border-radius:9999px;">
-
-<span class="material-symbols-rounded text-white text-[19px]">
-download
-</span>
-
+class="btn-unduh-neu">
+<span class="unduh-lbl">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
 Unduh Data
-
+</span>
+<svg class="unduh-spin" width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><circle cx="13" cy="13" r="10" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="46 20"/></svg>
+<svg class="unduh-ok" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M7 14.5l5 5 9-10" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
+</div>
 
 <div class="mt-4 rounded-2xl px-4 py-3" style="background:#E8F1F8; border:1px solid #D5E5F0;">
 
@@ -5719,6 +5723,24 @@ function showToast(text, durasi = 1800){
   }, durasi);
 
 }
+// ===== Status tombol Unduh Data: idle -> busy (menciut jadi bulat) -> done (centang) -> idle =====
+let _unduhTimer = null, _unduhJaga = null;
+function setTombolUnduh(state){
+  const btn = document.getElementById("btnUnduh");
+  if(!btn) return;
+  btn.dataset.state = state;
+  btn.setAttribute("aria-busy", state === 'busy' ? "true" : "false");
+  btn.setAttribute("aria-label", state === 'idle' ? "Unduh Data" : (state === 'busy' ? "Mengunduh" : "Selesai"));
+  clearTimeout(_unduhJaga);
+  // Jaga-jaga: kalau proses macet, tombol kembali normal setelah 30 detik
+  if(state === 'busy') _unduhJaga = setTimeout(function(){ setTombolUnduh('idle'); }, 30000);
+}
+function selesaiTombolUnduh(){
+  setTombolUnduh('done');
+  clearTimeout(_unduhTimer);
+  _unduhTimer = setTimeout(function(){ setTombolUnduh('idle'); }, 2200);
+}
+
 function mulaiUnduh(){
 
   // Cek dulu apakah kategori sudah dipilih sebelum mengunduh
@@ -5736,23 +5758,11 @@ document.querySelectorAll(".kategori").forEach(c=>{
   }
 
   const btn = document.getElementById("btnUnduh");
-  const isiAsli = btn.innerHTML;
+  if(btn.dataset.state && btn.dataset.state !== 'idle') return;
 
-  btn.disabled = true;
-  btn.classList.add("btn-unduh-pressed");
-  btn.innerHTML = `
-    <span class="material-symbols-rounded animate-spin text-white">
-      autorenew
-    </span>
-    Mengunduh...
-  `;
+  setTombolUnduh('busy');
 
   setTimeout(function(){
-
-    btn.disabled = false;
-    btn.classList.remove("btn-unduh-pressed");
-    btn.innerHTML = isiAsli;
-
     // Langsung unduh, tanpa minta kode unduh lagi
     downloadCSV();
   }, 1000);
@@ -6486,7 +6496,7 @@ function downloadCSV(){
   if(window.XLSX){ return downloadCSVSetelahXLSX(); }
   showToast('Menyiapkan unduhan...', 1500);
   muatXLSX().then(downloadCSVSetelahXLSX)
-    .catch(() => showToast('Gagal memuat pustaka Excel. Periksa koneksi lalu coba lagi.', 3500));
+    .catch(() => { setTombolUnduh('idle'); showToast('Gagal memuat pustaka Excel. Periksa koneksi lalu coba lagi.', 3500); });
 }
 function downloadCSVSetelahXLSX(){
 
@@ -6509,14 +6519,7 @@ function downloadCSVSetelahXLSX(){
     return;
   }
 
-  btn.disabled = true;
-
-  btn.innerHTML = `
-    <span class="material-symbols-rounded animate-spin text-white">
-      autorenew
-    </span>
-    Mengunduh...
-  `;
+  setTombolUnduh('busy');
 
 setTimeout(() => {
 
@@ -6783,14 +6786,7 @@ XLSX.utils.book_append_sheet(wb, ws, "Data Siswa");
 
 XLSX.writeFile(wb, namaFile);
 
-btn.disabled = false;
-
-btn.innerHTML = `
-<span class="material-symbols-rounded text-white text-[19px]">
-download
-</span>
-Unduh Data
-`;
+selesaiTombolUnduh();
 }, 150);
 }
 function toggleRentang(){
@@ -8184,6 +8180,24 @@ svg:has(.donut-ring-fill) .dd-fill{filter:url(#dd-in)}
 #list-kategori > *,
 .akun-baris,
 .rombel-row{animation:none}}
+</style>
+<style id="tombol-unduh">
+/* ===== Tombol Unduh Data: menciut jadi bulat -> spinner -> centang ===== */
+.unduh-wrap{display:flex;justify-content:center;margin-top:16px}
+#btnUnduh:not(#zz){position:relative;display:block;width:100%;height:52px!important;padding:0;border:0!important;border-radius:26px!important;overflow:hidden;color:#fff!important;background:linear-gradient(180deg,#ec6a30,#d4481a)!important;box-shadow:0 4px 10px rgba(200,75,25,.3)!important;transition:width .55s cubic-bezier(.22,1,.36,1),background .4s ease,transform .1s ease;-webkit-tap-highlight-color:transparent}
+#btnUnduh:not(#zz):active{transform:scale(.98)}
+#btnUnduh[data-state="busy"]:not(#zz),#btnUnduh[data-state="done"]:not(#zz){width:52px}
+#btnUnduh[data-state="done"]:not(#zz){background:linear-gradient(180deg,#38a877,#2a8a5f)!important}
+#btnUnduh:focus-visible{outline:2px solid #5558C9;outline-offset:3px}
+#btnUnduh .unduh-lbl{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:700;white-space:nowrap;opacity:1;transition:opacity .2s ease}
+#btnUnduh:not([data-state="idle"]) .unduh-lbl{opacity:0}
+#btnUnduh .unduh-spin{position:absolute;left:50%;top:50%;margin:-13px 0 0 -13px;opacity:0;transition:opacity .2s ease}
+#btnUnduh[data-state="busy"] .unduh-spin{opacity:1;animation:unduhSpin .9s linear infinite}
+#btnUnduh .unduh-ok{position:absolute;left:50%;top:50%;margin:-14px 0 0 -14px}
+#btnUnduh .unduh-ok path{stroke-dasharray:26;stroke-dashoffset:26;transition:stroke-dashoffset .4s ease 0s}
+#btnUnduh[data-state="done"] .unduh-ok path{stroke-dashoffset:0;transition-delay:.2s}
+@keyframes unduhSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#btnUnduh[data-state="busy"] .unduh-spin{animation:none}}
 </style>
 </body>
 </html>
