@@ -5161,6 +5161,15 @@ function simpanKeBerkas(){
   unduhBerkasBiasa(f);
   tutupSheetSimpanFoto();
 }
+// Pesan gagal yang menjelaskan penyebab (bukan sekadar "Coba lagi")
+function pesanGagalDokumen(err){
+  const m = String((err && err.message) || err || '');
+  if(/belum login/i.test(m)) return 'Sesi login habis. Keluar lalu masuk lagi';
+  if(/failed to fetch|networkerror|load failed/i.test(m)) return 'Tidak bisa terhubung ke server dokumen (koneksi atau CORS)';
+  if(/firebase gagal dimuat/i.test(m)) return 'Layanan login belum siap. Muat ulang halaman';
+  if(/status 401|status 403|unauthor|forbidden|izin|token/i.test(m)) return 'Ditolak server: ' + m.slice(0, 70);
+  return 'Gagal: ' + (m.slice(0, 80) || 'penyebab tidak diketahui');
+}
 async function unduhDokumenPegawai(jenis, idx, tombol){
   const r = dataGuru[idx];
   if(!r) return;
@@ -5189,7 +5198,7 @@ async function unduhDokumenPegawai(jenis, idx, tombol){
     tampilkanPreviewDokumen(file, _namaDokumen[jenis] + ' \u2014 ' + namaBersih);
   }catch(err){
     console.error('Gagal unduh dokumen:', err);
-    showToast('Gagal mengunduh. Coba lagi.', 2500);
+    showToast(pesanGagalDokumen(err), 4500);
   }finally{
     if(badge) badge.classList.remove('memuat');
     if(tombol){ tombol.dataset.sibuk = '0'; tombol.removeAttribute('aria-busy'); }
@@ -5338,7 +5347,7 @@ async function unduhDokumenGabungan(idx, tombol){
     showToast(hilang.length ? ('Diunduh. Belum ada: ' + hilang.join(', ')) : 'Mengunduh dokumen gabungan', hilang.length ? 3200 : 1800);
   }catch(err){
     console.error('Gagal membuat dokumen gabungan:', err);
-    showToast('Gagal membuat dokumen. Coba lagi.', 2500);
+    showToast(pesanGagalDokumen(err), 4500);
   }finally{
     if(badge) badge.classList.remove('memuat');
     if(tombol){ tombol.dataset.sibuk = '0'; tombol.removeAttribute('aria-busy'); }
