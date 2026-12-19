@@ -8004,11 +8004,11 @@ h1 .material-symbols-rounded{color:var(--acc)!important}
   function n(e){return parseInt((e.textContent||'').replace(/\D/g,''),10)}
   function draw(){
     var L=n(Le),P=n(Pe),svg=document.getElementById('hrg'); if(isNaN(L)||isNaN(P)||L+P===0)return;
-    var T=L+P,r=43,C=2*Math.PI*r,g=11,l=L/T*C,p=P/T*C;
+    var T=L+P,r=41,C=2*Math.PI*r,g=11,l=L/T*C,p=P/T*C;
     document.getElementById('hN').textContent=T;
     svg.innerHTML='<defs><linearGradient id="hgl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--cL1)"/><stop offset="1" style="stop-color:var(--cL2)"/></linearGradient><linearGradient id="hgp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--cP1)"/><stop offset="1" style="stop-color:var(--cP2)"/></linearGradient></defs>'
      +'<circle cx="50" cy="50" r="'+r+'" fill="none" stroke-width="7" style="stroke:var(--track)"/>'
-     +'<circle cx="50" cy="50" r="34" style="fill:var(--disc);stroke:var(--dEdge)" stroke-width="1"/>'
+     +'<circle cx="50" cy="50" r="32" style="fill:var(--disc);stroke:var(--dEdge)" stroke-width="1"/>'
      +'<g class="gL"><circle cx="50" cy="50" r="'+r+'" fill="none" stroke="url(#hgl)" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+Math.max(l-g,.1)+' '+C+'" stroke-dashoffset="'+(-g/2)+'"/></g>'
      +'<g class="gP"><circle cx="50" cy="50" r="'+r+'" fill="none" stroke="url(#hgp)" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+Math.max(p-g,.1)+' '+C+'" stroke-dashoffset="'+(-(l+g/2))+'"/></g>'
      +'';
