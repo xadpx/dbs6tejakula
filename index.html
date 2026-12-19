@@ -2920,7 +2920,7 @@ let historyTabAktif = false;
                 onpointerdown="buatRipple(event)"
                 onclick="showDetailByNIK('${r[8]}')"
                 class="flex items-center px-4 py-2.5 cursor-pointer active:bg-gray-50 transition ripple-effect"
-                style="${i === hasil.length - 1 ? '' : 'background-image:linear-gradient(#ECF0F3, #ECF0F3); background-position:bottom; background-repeat:no-repeat; background-size:100% 1px;'}">
+                style="${i === hasil.length - 1 ? '' : '--garis:1;'}">
                 <div class="w-9 h-9 rounded-full overflow-hidden flex items-center justify-center flex-shrink-0">
                   ${avatarInisialHTML(r[1], 36)}
                 </div>
@@ -3019,7 +3019,7 @@ let historyTabAktif = false;
               onpointerdown="buatRipple(event)"
               onclick="tampilkanSiswaDesil('${label}')"
               class="px-5 py-3.5 cursor-pointer active:bg-gray-50 transition ripple-effect"
-              style="${i === arr.length - 1 ? '' : 'background-image:linear-gradient(#ECF0F3, #ECF0F3); background-position:bottom; background-repeat:no-repeat; background-size:100% 1px;'}">
+              style="${i === arr.length - 1 ? '' : ''}">
               <div style="display:flex; align-items:center; gap:12px;">
                 <span style="width:10px; height:10px; border-radius:3px; background:${warnaBarDesil}; flex-shrink:0;"></span>
                 <span class="text-[15px] font-medium text-gray-900" style="flex:0 0 82px; white-space:nowrap;">${label}</span>
@@ -3059,7 +3059,7 @@ let historyTabAktif = false;
                 onpointerdown="buatRipple(event)"
                 onclick="showDetailByNIK('${r[8]}')"
                 class="flex items-center px-4 py-2.5 cursor-pointer active:bg-gray-50 transition ripple-effect"
-                style="${i === hasil.length - 1 ? '' : 'background-image:linear-gradient(#ECF0F3, #ECF0F3); background-position:bottom; background-repeat:no-repeat; background-size:100% 1px;'}">
+                style="${i === hasil.length - 1 ? '' : '--garis:1;'}">
                 <div class="w-9 h-9 rounded-full overflow-hidden flex items-center justify-center flex-shrink-0">
                   ${avatarInisialHTML(r[1], 36)}
                 </div>
@@ -3212,7 +3212,7 @@ let historyTabAktif = false;
                 onpointerdown="buatRipple(event)"
                 onclick="showDetailByNIK('${r[8]}')"
                 class="flex items-center justify-between px-4 py-2.5 cursor-pointer active:bg-gray-50 transition ripple-effect"
-                style="${i === hasil.length - 1 ? '' : 'background-image:linear-gradient(#ECF0F3, #ECF0F3); background-position:bottom; background-repeat:no-repeat; background-size:100% 1px;'}">
+                style="${i === hasil.length - 1 ? '' : '--garis:1;'}">
                 <div class="flex items-center min-w-0">
                   <div class="w-9 h-9 rounded-full overflow-hidden flex items-center justify-center flex-shrink-0">
                     ${avatarInisialHTML(r[1], 36)}
@@ -4445,7 +4445,7 @@ ${hasil.map((r,i)=>`
 onpointerdown="buatRipple(event)"
 onclick="showDetailByNIK('${r[8]}')"
 class="flex items-center px-4 py-2.5 cursor-pointer active:bg-gray-50 transition ripple-effect"
-style="${i === hasil.length - 1 ? '' : 'background-image:linear-gradient(#ECF0F3, #ECF0F3); background-position:bottom; background-repeat:no-repeat; background-size:100% 1px;'}">
+style="${i === hasil.length - 1 ? '' : '--garis:1;'}">
   <div class="w-9 h-9 rounded-full overflow-hidden flex items-center justify-center flex-shrink-0">
     ${avatarInisialHTML(r[1], 36)}
   </div>
@@ -4582,7 +4582,7 @@ hasil.sort((a, b) => {
 ${hasil.map((r,i)=>{
 
 const belumLengkap = r.some(v => !String(v).trim());
-const garis = i === hasil.length - 1 ? '' : 'background-image:linear-gradient(#ECF0F3, #ECF0F3); background-position:bottom; background-repeat:no-repeat; background-size:100% 1px;';
+const garis = i === hasil.length - 1 ? '' : '--garis:1;';
 
 return `
 
@@ -5637,7 +5637,7 @@ Status Anak: ${r[14]}`;
         <div class="neu-card-flat" style="padding:4px;">
           ${hasil.map((r,i) => `
             <div onpointerdown="buatRipple(event)" onclick="showDetailByNIK('${r[8]}')" class="flex items-center px-4 py-2.5 cursor-pointer active:bg-gray-50 transition ripple-effect"
-              style="${i === hasil.length - 1 ? '' : 'background-image:linear-gradient(#ECF0F3,#ECF0F3);background-position:bottom;background-repeat:no-repeat;background-size:100% 1px;'}">
+              style="${i === hasil.length - 1 ? '' : '--garis:1;'}">
               <div class="w-9 h-9 rounded-full overflow-hidden flex items-center justify-center flex-shrink-0">${avatarInisialHTML(r[1], 36)}</div>
               <div class="ml-3 flex-1 min-w-0"><div class="nama-marquee-wrap"><span class="nama-marquee-text text-[15px] font-medium text-gray-900">${r[1]}</span></div></div>
             </div>`).join('')}
@@ -5661,7 +5661,7 @@ Status Anak: ${r[14]}`;
         </div>`;
       const baris = Object.keys(desil).map((label,i,arr) => {
         const pb = tot ? Math.round(desil[label]/tot*100) : 0;
-        return `<div onpointerdown="buatRipple(event)" onclick="dorongModalStep({type:'siswaDesil',label:'${label}',kelas:'${kelas}'})" class="flex flex-col px-5 py-3 cursor-pointer ripple-effect" style="${i === arr.length-1 ? '' : 'background-image:linear-gradient(#ECF0F3,#ECF0F3);background-position:bottom;background-repeat:no-repeat;background-size:100% 1px;'}">
+        return `<div onpointerdown="buatRipple(event)" onclick="dorongModalStep({type:'siswaDesil',label:'${label}',kelas:'${kelas}'})" class="flex flex-col px-5 py-3 cursor-pointer ripple-effect" style="${i === arr.length-1 ? '' : ''}">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-3"><div style="width:32px;height:32px;border-radius:12px;background:${WARNA_DESIL[label]}1A;display:flex;align-items:center;justify-content:center;"><span style="font-size:${label==='Desil 6-10'?'12px':'15px'};font-weight:600;color:${WARNA_DESIL[label]};">${label.replace('Desil ','')}</span></div><span class="text-[14px] font-medium text-gray-900">${label}</span></div>
             <div class="flex items-center gap-2"><span class="text-[14px] font-semibold text-gray-700">${desil[label]}</span><span class="material-symbols-rounded text-[14.5px]" style="color:#6b7280;">chevron_right</span></div>
@@ -6594,7 +6594,7 @@ function tampilkanSiswaKategori(kolom, label){
     document.getElementById("list-kategori").innerHTML = `
       <div class="neu-card-flat" style="padding:4px;">
         ${hasil.map((r,i) => `
-          <div class="flex items-center px-4 py-2.5" style="${i === hasil.length - 1 ? '' : 'background-image:linear-gradient(#ECF0F3, #ECF0F3); background-position:bottom; background-repeat:no-repeat; background-size:100% 1px;'}">
+          <div class="flex items-center px-4 py-2.5" style="${i === hasil.length - 1 ? '' : '--garis:1;'}">
             <div class="flex-1 min-w-0">
               <div class="nama-marquee-wrap"><span class="nama-marquee-text text-[15px] font-medium text-gray-900">${r[1]}</span></div>
               <div class="text-[13px] text-gray-600 mt-0.5">${r[2]}</div>
@@ -8252,7 +8252,7 @@ svg:has(.donut-ring-fill) .dd-fill{filter:url(#dd-in)}
 .dt-stat span{font-size:11.5px;color:#5f6663;white-space:nowrap}
 .dt-lbl{font-size:12px;font-weight:700;color:#5f6663;padding:2px 6px;animation:dtFade .5s ease-out backwards}
 .dt-list{display:flex;flex-direction:column}
-.dt-list .dt-row{padding:10px 4px!important;border-bottom:1px solid #dfe2df;animation:dtRise .7s cubic-bezier(.22,1,.36,1) backwards}
+.dt-list .dt-row{padding:10px 4px!important;animation:dtRise .7s cubic-bezier(.22,1,.36,1) backwards}
 .dt-list .dt-row:last-child{border-bottom:0}
 @keyframes dtRise{from{opacity:0;transform:translate3d(0,16px,0)}to{opacity:1;transform:none}}
 @keyframes dtFade{from{opacity:0}to{opacity:1}}
@@ -8854,6 +8854,12 @@ html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz
 </style>
 <style id="ikon-pintasan-bulat">
 #p-home div:has(> [onclick^="bukaKategoriKesejahteraanDariBeranda"]) > div > div:first-child > :first-child:not(#zz):not(#zz){border-radius:50%!important}
+</style>
+<style id="pembatas-nama">
+/* Pembatas antar baris pada daftar yang berisi nama: garis 1px, kedua ujung memudar */
+[style*="--garis:1"],.dt-list .dt-row:not(:last-child){position:relative}
+[style*="--garis:1"]::after,.dt-list .dt-row:not(:last-child)::after{content:"";position:absolute;left:16px;right:16px;bottom:0;height:1px;pointer-events:none;background:linear-gradient(90deg,rgba(168,176,171,0) 0%,#b3bab5 30%,#b3bab5 70%,rgba(168,176,171,0) 100%)}
+.dt-list .dt-row:not(:last-child)::after{left:4px;right:4px}
 </style>
 </body>
 </html>
