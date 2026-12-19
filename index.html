@@ -8858,7 +8858,7 @@ html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz
 <style id="pembatas-nama">
 /* Pembatas antar baris pada daftar yang berisi nama: garis 1px, kedua ujung memudar */
 [style*="--garis:1"],.dt-list .dt-row:not(:last-child){position:relative}
-[style*="--garis:1"]::after,.dt-list .dt-row:not(:last-child)::after{content:"";position:absolute;left:16px;right:16px;bottom:0;height:1px;pointer-events:none;background:linear-gradient(90deg,rgba(168,176,171,0) 0%,#b3bab5 30%,#b3bab5 70%,rgba(168,176,171,0) 100%)}
+[style*="--garis:1"]::after,.dt-list .dt-row:not(:last-child)::after{content:"";position:absolute;left:16px;right:16px;bottom:0;height:0;pointer-events:none;border-bottom:1px solid transparent;border-image:linear-gradient(90deg,rgba(168,176,171,0) 0%,#b3bab5 30%,#b3bab5 70%,rgba(168,176,171,0) 100%) 1}
 .dt-list .dt-row:not(:last-child)::after{left:4px;right:4px}
 </style>
 </body>
