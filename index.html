@@ -3508,6 +3508,25 @@ let historyTabAktif = false;
       bersihkanTimerGuru();
       if(tab === 'saya') muatAkunSaya(); else muatSemuaAkunGuru();
     }
+    // Gabungkan guru yang muncul lebih dari sekali (mis. dua dokumen akunLogin untuk orang yang sama)
+    // berdasarkan nama, dan buang entri akun yang persis sama.
+    function gabungDuplikatGuru(daftarGuru){
+      const peta = {}, hasil = [];
+      daftarGuru.forEach(g => {
+        const kunci = String(g.nama || g.email).replace(/\s+/g, ' ').trim().toLowerCase() || g.email;
+        let tujuan = peta[kunci];
+        if(!tujuan){
+          tujuan = { email: g.email, nama: g.nama, daftar: [], _lihat: {} };
+          peta[kunci] = tujuan;
+          hasil.push(tujuan);
+        }
+        g.daftar.forEach(a => {
+          const k = JSON.stringify([a.label || '', a.gmail || '', a.password || '']);
+          if(!tujuan._lihat[k]){ tujuan._lihat[k] = true; tujuan.daftar.push(a); }
+        });
+      });
+      return hasil.map(g => ({ email: g.email, nama: g.nama, daftar: g.daftar }));
+    }
     async function muatSemuaAkunGuru(){
       const area = document.getElementById('akunKonten');
       if(!area || !adalahAdmin()) return;
@@ -3529,7 +3548,8 @@ let historyTabAktif = false;
             if(daftar.length === 0 && (a.gmail || a.password)) daftar = [{ label: a.namaAkun || 'Akun', gmail: a.gmail || '', password: a.password || '' }];
             daftar = daftar.filter(x => x && (x.gmail || x.password));
             return { email: email, nama: (d.data && d.data.nama) || email, daftar: daftar };
-          })
+          });
+        _akunSemua = gabungDuplikatGuru(_akunSemua)
           .sort((x, y) => String(x.nama).localeCompare(String(y.nama), 'id'));
         if(_tabAkunAktif !== 'semua' || !_sheetAkunTerbuka) return;
         renderSemuaAkunGuru();
