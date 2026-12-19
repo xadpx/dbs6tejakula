@@ -4965,23 +4965,8 @@ function renderListPegawai(tipe){
     return;
   }
 
-  const dtStat = arr => '<div class="dt-stats" style="grid-template-columns:repeat(' + arr.length + ',minmax(0,1fr))">'
-    + arr.map(a => '<div class="dt-stat"><b>' + a[0] + '</b><span>' + a[1] + '</span></div>').join('') + '</div>';
-  let kartuRingkasanGuru = '';
-  if(tipe === 'guru'){
-    const guruKelasCount = sumber.filter(r => String(r[2]).trim() === 'Guru Kelas').length;
-    const guruMapelCount = sumber.length - guruKelasCount;
-    kartuRingkasanGuru = dtStat([[sumber.length, 'Total Guru'], [guruKelasCount, 'Guru Kelas'], [guruMapelCount, 'Guru Mapel']]);
-  } else {
-    const hitung = {};
-    sumber.forEach(r => { const j = singkatJabatanTendik(r[2]); hitung[j] = (hitung[j] || 0) + 1; });
-    const teratas = Object.keys(hitung).sort((p, q) => hitung[q] - hitung[p]).slice(0, 2).map(j => [hitung[j], j]);
-    kartuRingkasanGuru = dtStat([[sumber.length, 'Total Tendik']].concat(teratas));
-  }
-
   el.innerHTML = `
 <section class="dt-card">
-${kartuRingkasanGuru}
 <div class="dt-lbl">${tipe === 'guru' ? 'Daftar Guru' : 'Daftar Tendik'}</div>
 <div class="dt-list">
 ${sumber.map((r,i)=>{
