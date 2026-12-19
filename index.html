@@ -5026,24 +5026,26 @@ function bolehUnduhDokumen(tipe){
 }
 function bagianDokumenHTML(tipe, idx){
   if(!bolehUnduhDokumen(tipe)) return '';
-  const daftar = [['nik','KTP'],['nuptk','NUPTK'],['npwp','NPWP'],['rekening','Rekening']];
+  const daftar = [['nik','KTP','badge'],['nuptk','NUPTK','workspace_premium'],['npwp','NPWP','receipt_long'],['rekening','Rekening','account_balance']];
   const baris = daftar.map((d, i) => `
   <div class="dok-row" role="button" tabindex="0" aria-label="Unduh ${d[1]}"
-       onclick="unduhDokumenPegawai('${d[0]}',${idx},this)"
-       style="border-bottom:1px solid #ECF0F3;">
+       onclick="unduhDokumenPegawai('${d[0]}',${idx},this)"${i < daftar.length - 1 ? ' style="border-bottom:1px solid #d6dad6;"' : ''}>
+    <span class="dok-ikon"><span class="material-symbols-rounded">${d[2]}</span></span>
     <span class="dok-nama">${d[1]}</span>
     <span class="dok-badge"><span class="material-symbols-rounded">download</span><span class="dok-spin"></span>Unduh</span>
   </div>`).join('');
   const gabungan = `
   <div class="dok-row dok-semua" role="button" tabindex="0" aria-label="Unduh semua dokumen sebagai satu berkas Word"
        onclick="unduhDokumenGabungan(${idx},this)">
-    <span><span class="dok-nama">Semua dokumen</span><span class="dok-sub">Satu berkas Word, bisa disunting</span></span>
+    <span class="dok-ikon"><span class="material-symbols-rounded">description</span></span>
+    <span class="dok-teks"><span class="dok-nama">Semua dokumen</span><span class="dok-sub">Satu berkas Word</span></span>
     <span class="dok-badge"><span class="material-symbols-rounded">download</span><span class="dok-spin"></span>Unduh</span>
   </div>`;
   return `
 <div class="dok-judul">DOKUMEN</div>
-<div class="dok-card">${baris}${gabungan}
-</div>`;
+<div class="dok-card">${baris}
+</div>
+<div class="dok-label-semua">Atau unduh sekaligus</div>${gabungan}`;
 }
 const _namaDokumen = { nik: 'KTP', nuptk: 'NUPTK', npwp: 'NPWP', rekening: 'Rekening' };
 // ===== Simpan dokumen: iPhone/iPad -> menu Bagikan (Simpan Gambar ke Foto); lainnya -> unduhan biasa =====
@@ -8687,6 +8689,28 @@ svg:has(.donut-ring-fill) .dd-fill{filter:url(#dd-in)}
 #kelasSayaCard .ks-ico{width:36px;height:36px;border-radius:12px;background:#fbe6dc;color:#b8431a;display:grid;place-items:center;flex-shrink:0}
 #kelasSayaCard .ks-t{flex:1;font-size:15px;font-weight:600;color:#3c4240}
 #kelasSayaCard .ks-pill{display:inline-flex;align-items:center;gap:2px;padding:6px 8px 6px 12px;border-radius:999px;background:radial-gradient(ellipse 80% 120% at 28% 30%,#F4875A 0%,#E8683A 48%,#D44E26 100%);color:#fff;font-size:12.5px;font-weight:500}
+</style>
+<style id="dokumen-baru">
+/* Bagian Dokumen di detail guru: kartu abu-abu cekung tipis + kartu jingga "Semua dokumen" di bawah */
+.dok-card{background:#e4e7e4;margin:0 12px 8px;padding:4px 0;border-radius:20px;overflow:hidden;box-shadow:inset 2px 2px 5px rgba(139,148,143,.32),inset -2px -2px 4px rgba(255,255,255,.75)}
+.dok-card .dok-row{gap:12px;justify-content:flex-start;padding:10px 14px;min-height:0}
+.dok-card .dok-row:active{background:rgba(0,0,0,.035)}
+.dok-card .dok-nama{flex:1;min-width:0}
+.dok-ikon{width:34px;height:34px;border-radius:11px;background:#dadeda;color:#4a55b8;display:grid;place-items:center;flex-shrink:0}
+.dok-ikon .material-symbols-rounded{font-size:19px}
+.dok-card .dok-badge{background:#eceeec!important;color:#4a55b8!important;font-size:12.5px;font-weight:500;gap:5px;padding:6px 11px 6px 9px}
+.dok-card .dok-badge .material-symbols-rounded{font-size:15px}
+.dok-label-semua{font-size:12px;color:#5f6663;padding:6px 26px 6px}
+.dok-row.dok-semua{margin:0 12px 8px;padding:9px 10px 9px 12px;min-height:0;gap:10px;justify-content:flex-start;border-radius:16px;background:radial-gradient(ellipse 80% 140% at 18% 20%,#F4875A 0%,#E8683A 48%,#D44E26 100%)}
+.dok-row.dok-semua:active{filter:brightness(.95)}
+.dok-semua .dok-ikon{width:30px;height:30px;border-radius:10px;background:rgba(255,255,255,.22);color:#fff}
+.dok-semua .dok-ikon .material-symbols-rounded{font-size:18px}
+.dok-semua .dok-teks{flex:1;min-width:0}
+.dok-semua .dok-nama{font-size:14px;font-weight:500;color:#fff;line-height:1.25}
+.dok-semua .dok-sub{font-size:12px;color:rgba(255,255,255,.9);margin-top:1px;line-height:1.25}
+.dok-row.dok-semua .dok-badge{background:#fff!important;color:#B8431A!important;font-size:12px;font-weight:500;gap:4px;padding:5px 10px 5px 8px;flex-shrink:0}
+.dok-row.dok-semua .dok-badge .material-symbols-rounded{font-size:14px}
+.dok-semua .dok-spin{border-color:#F3C9B8;border-top-color:#B8431A}
 </style>
 </body>
 </html>
