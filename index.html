@@ -8462,6 +8462,16 @@ svg:has(.donut-ring-fill) .dd-fill{filter:url(#dd-in)}
 .w-9.h-9.rounded-full.overflow-hidden{width:36px!important;height:36px!important;min-width:36px!important;max-width:36px!important;min-height:36px!important;flex:0 0 36px!important;aspect-ratio:1/1;border-radius:50%!important}
 .w-9.h-9.rounded-full.overflow-hidden>div{width:100%!important;height:100%!important;aspect-ratio:1/1;border-radius:50%!important}
 .rounded-full.overflow-hidden.flex-shrink-0[style*="width:52px"]{min-width:52px!important;max-width:52px!important;min-height:52px!important;flex:0 0 52px!important;aspect-ratio:1/1}
+/* Jarak avatar -> nama: 12px di semua daftar (siswa, guru, tendik), tidak bergantung pada kelas Tailwind */
+.w-9.h-9.rounded-full.overflow-hidden + div{margin-left:12px!important;min-width:0}
+/* Cadangan utilitas yang dipakai baris daftar (nilainya sama dengan Tailwind) */
+.ml-3{margin-left:.75rem}
+.ml-2{margin-left:.5rem}
+.w-9{width:2.25rem}
+.h-9{height:2.25rem}
+.flex-shrink-0{flex-shrink:0}
+.min-w-0{min-width:0}
+.flex-1{flex:1 1 0%}
 </style>
 </body>
 </html>
