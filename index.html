@@ -2389,6 +2389,7 @@ class="hidden premium-popup-overlay fixed inset-0 bg-black/40 backdrop-blur-sm f
 </div>  
   <nav id="bottomNav" class="fixed bottom-0 flex justify-center z-50" style="left:50%; width:100%; max-width:480px; padding:0 20px max(8px, env(safe-area-inset-bottom, 8px)); pointer-events:none;">
   <div class="neu-nav-flat flex items-center" style="width:100%; border-radius:9999px; padding:2px 6px; gap:4px; pointer-events:auto;">
+<i id="navInd" class="nav-ind" aria-hidden="true"></i>
 <button
 id="nav-home"
 onclick="nav('home')" aria-label="Beranda" title="Beranda"
@@ -8473,5 +8474,57 @@ svg:has(.donut-ring-fill) .dd-fill{filter:url(#dd-in)}
 .min-w-0{min-width:0}
 .flex-1{flex:1 1 0%}
 </style>
+<style id="nav-geser">
+/* ===== Nav bawah: indikator cekung bergeser + ikon zoom sekilas saat diketuk ===== */
+#bottomNav .neu-nav-flat{position:relative}
+#bottomNav .nav-ind{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/4);border-radius:999px;background:#e1e4e1;box-shadow:inset 4px 4px 9px rgba(139,148,143,.5),inset -4px -4px 8px rgba(255,255,255,.85);transform:translateX(calc(var(--nav-i,0) * 100%));transition:transform .5s cubic-bezier(.34,1.45,.64,1);pointer-events:none;z-index:0}
+#bottomNav .nav-btn{position:relative;z-index:1}
+#bottomNav .nav-btn.nav-active{background:transparent!important;box-shadow:none!important}
+#bottomNav .nav-btn.nav-klik .nav-svg{animation:navZoom .38s cubic-bezier(.3,1.2,.5,1)}
+@keyframes navZoom{0%{transform:scale(1)}35%{transform:scale(1.22)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){#bottomNav .nav-ind{transition:none!important}#bottomNav .nav-btn.nav-klik .nav-svg{animation:none}}
+</style>
+<script id="nav-geser-js">
+(function(){
+  var URUT=["home","siswa","guru","download"], lama;
+  function geser(id){
+    var i=URUT.indexOf(id); if(i<0) return;
+    var ind=document.getElementById("navInd"); if(!ind) return;
+    if(lama===undefined){
+      // pemasangan awal: langsung di posisi, tanpa animasi
+      ind.style.transition="none";
+      ind.style.setProperty("--nav-i",i);
+      void ind.offsetWidth;
+      requestAnimationFrame(function(){ ind.style.transition=""; });
+      lama=i; return;
+    }
+    if(i===lama) return;
+    lama=i;
+    ind.style.setProperty("--nav-i",i);
+    var b=document.getElementById("nav-"+id);
+    if(b){
+      b.classList.remove("nav-klik"); void b.offsetWidth; b.classList.add("nav-klik");
+      setTimeout(function(){ b.classList.remove("nav-klik"); },450);
+    }
+  }
+  // Perpindahan lewat swipe/tombol kembali/kode lain
+  var asli=window.updateNavAktif;
+  if(typeof asli==="function"){
+    window.updateNavAktif=function(p){ var r=asli.apply(this,arguments); geser(p); return r; };
+  }
+  // Ketukan di nav bawah: indikator langsung bergerak tanpa menunggu fade halaman
+  var nav=document.getElementById("bottomNav");
+  if(nav) nav.addEventListener("click",function(e){
+    var b=e.target.closest(".nav-btn"); if(!b) return;
+    var diblok=["modal","modalKategori","rombelPopupOverlay"].some(function(k){
+      var el=document.getElementById(k); return el && !el.classList.contains("hidden");
+    });
+    if(diblok) return;
+    var id=b.id.replace("nav-","");
+    geser(id);
+    if(typeof window.updateNavAktif==="function") window.updateNavAktif(id);
+  },true);
+})();
+</script>
 </body>
 </html>
