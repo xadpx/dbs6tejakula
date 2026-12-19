@@ -3045,8 +3045,8 @@ let historyTabAktif = false;
       dorongModalStep({ type: 'siswaDesil', label: label });
     }
 
-    function renderSiswaDesil(label){
-      let hasil = d.filter(r => String(r[13]).trim() === label);
+    function renderSiswaDesil(label, kelasFilter){
+      let hasil = d.filter(r => String(r[13]).trim() === label && (!kelasFilter || String(r[2]).trim() === kelasFilter));
       hasil.sort((a,b) => String(a[1]).localeCompare(String(b[1]), "id", {sensitivity:"base"}));
 
       document.getElementById('modalHeaderTitle').textContent = `${label} (${hasil.length} siswa)`;
@@ -3127,10 +3127,11 @@ let historyTabAktif = false;
       dorongModalStep({ type: 'siswaStatusAnak', label: label });
     }
 
-    function renderSiswaStatusAnak(label){
+    function renderSiswaStatusAnak(label, kelasFilter){
       const gabunganSemua = label === '__YATIM_PIATU_SEMUA__';
 
       let hasil = d.filter(r => {
+        if(kelasFilter && String(r[2]).trim() !== kelasFilter) return false;
         let s = String(r[14]).trim();
         if(s === "") s = "Tidak Ada";
         if(gabunganSemua){
@@ -5546,6 +5547,125 @@ Status Anak: ${r[14]}`;
       // Penutupan dilakukan lewat tombol back di header.
     })();
 
+    // ===== KELAS SAYA (guru kelas melihat kelasnya sendiri) =====
+    function kelasGuruAktif(){
+      try{
+        if(!window.guruAktif || !window.guruAktif.nama) return null;
+        const nm = String(window.guruAktif.nama).trim().toLowerCase();
+        const k = Object.keys(KELAS_GURU).find(x => x.trim().toLowerCase() === nm);
+        if(!k) return null;
+        const v = String(KELAS_GURU[k]).trim();
+        return /^kelas\s+\S+/i.test(v) ? v : null;
+      }catch(e){ return null; }
+    }
+    function siswaKelasSaya(kelas){
+      return d.filter(r => String(r[2]).trim() === kelas);
+    }
+    function _ksBaris(ikonBg, ikonWarna, ikon, judul, sub, onclick, border){
+      return `<div onpointerdown="buatRipple(event)" onclick="${onclick}" class="flex items-center justify-between px-4 py-3.5 cursor-pointer ripple-effect" style="${border ? 'background-image:linear-gradient(#ECF0F3,#ECF0F3);background-position:bottom;background-repeat:no-repeat;background-size:100% 1px;' : ''}">
+        <div class="flex items-center gap-3 min-w-0">
+          <div style="width:36px;height:36px;border-radius:12px;background:${ikonBg};display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="material-symbols-rounded" style="font-size:19px;color:${ikonWarna};">${ikon}</span></div>
+          <div class="min-w-0"><p style="margin:0;font-size:14px;font-weight:600;color:#1E293B;">${judul}</p><p style="margin:2px 0 0;font-size:12.5px;color:#475569;">${sub}</p></div>
+        </div>
+        <span class="material-symbols-rounded" style="font-size:18px;color:#6b7280;">chevron_right</span>
+      </div>`;
+    }
+    function bukaKelasSaya(){
+      const k = kelasGuruAktif(); if(!k) return;
+      window.modalStack = [];
+      dorongModalStep({ type: 'kelasSaya', kelas: k });
+    }
+    function renderKelasSaya(kelas){
+      document.getElementById('modalHeaderTitle').textContent = 'Kelas Saya';
+      document.getElementById('detailDotsWrap').classList.add('hidden');
+      const hasil = siswaKelasSaya(kelas).sort((a,b) => String(a[1]).localeCompare(String(b[1]), "id", {sensitivity:"base"}));
+      const total = hasil.length;
+      const L = hasil.filter(r => r[4] && r[4].toUpperCase().includes('L')).length;
+      const P = hasil.filter(r => r[4] && r[4].toUpperCase().includes('P')).length;
+      const pL = total ? Math.round(L/total*100) : 0, pP = total ? 100 - pL : 0;
+      const bawah = hasil.filter(r => ["Desil 1","Desil 2","Desil 3","Desil 4"].includes(String(r[13]).trim())).length;
+      const yp = hasil.filter(r => { const s = String(r[14]).trim().toLowerCase(); return s.includes('yatim') || s.includes('piatu'); }).length;
+      const ringkas = `
+        <div class="neu-card" style="padding:16px 18px; margin-bottom:12px;">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;">
+            <p style="margin:0;font-size:18px;font-weight:600;color:#1E293B;">${kelas}</p>
+            <p style="margin:0;font-size:13px;color:#475569;"><b style="font-size:20px;color:#1E293B;">${total}</b> siswa</p>
+          </div>
+          <div style="display:flex;height:8px;border-radius:999px;overflow:hidden;margin-top:12px;background:#d3d7d3;">
+            <div style="width:${pL}%;background:#6f7a75;"></div><div style="width:${pP}%;background:#e8663a;"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:12.5px;color:#475569;">
+            <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#6f7a75;margin-right:6px;"></span>${L} Laki-laki &middot; ${pL}%</span>
+            <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#e8663a;margin-right:6px;"></span>${P} Perempuan &middot; ${pP}%</span>
+          </div>
+        </div>`;
+      const menu = `
+        <div class="neu-card-flat" style="padding:4px; margin-bottom:12px;">
+          ${_ksBaris('#fbe6dc','#b8431a','volunteer_activism','Kesejahteraan', bawah + ' siswa &middot; Desil 1&ndash;4', "dorongModalStep({type:'kelasSayaDesil',kelas:'" + kelas + "'})", true)}
+          ${_ksBaris('#e4e7f7','#4a55b8','child_care','Status anak', yp + ' siswa &middot; Yatim/Piatu', "dorongModalStep({type:'kelasSayaStatus',kelas:'" + kelas + "'})", false)}
+        </div>`;
+      const daftar = total === 0 ? `<p class="text-center text-gray-500 py-6">Belum ada siswa terdata di kelas ini</p>` : `
+        <p style="margin:4px 4px 8px;font-size:13.5px;font-weight:600;color:#1E293B;">Daftar siswa</p>
+        <div class="neu-card-flat" style="padding:4px;">
+          ${hasil.map((r,i) => `
+            <div onpointerdown="buatRipple(event)" onclick="showDetailByNIK('${r[8]}')" class="flex items-center px-4 py-2.5 cursor-pointer active:bg-gray-50 transition ripple-effect"
+              style="${i === hasil.length - 1 ? '' : 'background-image:linear-gradient(#ECF0F3,#ECF0F3);background-position:bottom;background-repeat:no-repeat;background-size:100% 1px;'}">
+              <div class="w-9 h-9 rounded-full overflow-hidden flex items-center justify-center flex-shrink-0">${avatarInisialHTML(r[1], 36)}</div>
+              <div class="ml-3 flex-1 min-w-0"><div class="nama-marquee-wrap"><span class="nama-marquee-text text-[15px] font-medium text-gray-900">${r[1]}</span></div></div>
+            </div>`).join('')}
+        </div>`;
+      document.getElementById('detail-content').innerHTML = `<div class="text-[15px] w-full max-w-4xl mx-auto">${ringkas}${menu}${daftar}</div>`;
+    }
+    function renderKelasSayaDesil(kelas){
+      document.getElementById('modalHeaderTitle').textContent = 'Kesejahteraan · ' + kelas;
+      document.getElementById('detailDotsWrap').classList.add('hidden');
+      const hasil = siswaKelasSaya(kelas);
+      const desil = { "Desil 1":0, "Desil 2":0, "Desil 3":0, "Desil 4":0, "Desil 5":0, "Desil 6-10":0 };
+      hasil.forEach(r => { const x = String(r[13]).trim(); if(desil.hasOwnProperty(x)) desil[x]++; });
+      const tot = Object.values(desil).reduce((a,b)=>a+b,0);
+      const bawah = desil["Desil 1"] + desil["Desil 2"] + desil["Desil 3"] + desil["Desil 4"];
+      const pct = tot ? Math.round(bawah/tot*100) : 0;
+      const ringkas = `
+        <div class="neu-card" style="padding:16px 18px; margin-bottom:12px;">
+          <p style="margin:0;font-size:22px;font-weight:600;color:#1E293B;">${pct}%</p>
+          <p style="margin:2px 0 0;font-size:13.5px;color:#475569;">${bawah} dari ${tot} siswa terdata ada di Desil 1&ndash;4</p>
+          <div style="width:100%;height:6px;border-radius:999px;background:#d3d7d3;margin-top:10px;overflow:hidden;"><div style="width:${pct}%;height:100%;background:#F2545B;border-radius:999px;"></div></div>
+        </div>`;
+      const baris = Object.keys(desil).map((label,i,arr) => {
+        const pb = tot ? Math.round(desil[label]/tot*100) : 0;
+        return `<div onpointerdown="buatRipple(event)" onclick="dorongModalStep({type:'siswaDesil',label:'${label}',kelas:'${kelas}'})" class="flex flex-col px-5 py-3 cursor-pointer ripple-effect" style="${i === arr.length-1 ? '' : 'background-image:linear-gradient(#ECF0F3,#ECF0F3);background-position:bottom;background-repeat:no-repeat;background-size:100% 1px;'}">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3"><div style="width:32px;height:32px;border-radius:12px;background:${WARNA_DESIL[label]}1A;display:flex;align-items:center;justify-content:center;"><span style="font-size:${label==='Desil 6-10'?'12px':'15px'};font-weight:600;color:${WARNA_DESIL[label]};">${label.replace('Desil ','')}</span></div><span class="text-[14px] font-medium text-gray-900">${label}</span></div>
+            <div class="flex items-center gap-2"><span class="text-[14px] font-semibold text-gray-700">${desil[label]}</span><span class="material-symbols-rounded text-[14.5px]" style="color:#6b7280;">chevron_right</span></div>
+          </div>
+          <div style="width:100%;height:4px;border-radius:999px;background:#EEF0F3;margin-top:8px;overflow:hidden;"><div style="width:${pb}%;height:100%;background:${WARNA_DESIL[label]};"></div></div>
+        </div>`; }).join('');
+      document.getElementById('detail-content').innerHTML = `<div class="text-[15px] w-full max-w-4xl mx-auto">${ringkas}<div class="neu-card-flat" style="padding:4px;">${baris}</div></div>`;
+    }
+    function renderKelasSayaStatus(kelas){
+      document.getElementById('modalHeaderTitle').textContent = 'Status anak · ' + kelas;
+      document.getElementById('detailDotsWrap').classList.add('hidden');
+      const hasil = siswaKelasSaya(kelas);
+      const st = { "Tidak Ada":0, "Yatim":0, "Piatu":0, "Yatim Piatu":0 };
+      hasil.forEach(r => { let s = String(r[14]).trim(); if(s === "") s = "Tidak Ada"; st[s] = (st[s]||0) + 1; });
+      const yp = hasil.length - st["Tidak Ada"];
+      const pct = hasil.length ? Math.round(yp/hasil.length*100) : 0;
+      const ringkas = `
+        <div class="neu-card" style="padding:16px 18px; margin-bottom:12px;">
+          <p style="margin:0;font-size:22px;font-weight:600;color:#1E293B;">${pct}%</p>
+          <p style="margin:2px 0 0;font-size:13.5px;color:#475569;">${yp} dari ${hasil.length} siswa berstatus yatim/piatu</p>
+        </div>`;
+      const labels = Object.keys(st);
+      const baris = labels.map((label,i) => {
+        const w = WARNA_STATUS_ANAK[label] || '#4A6AC8';
+        const gabung = label === 'Tidak Ada' ? '' : '';
+        return `<div onpointerdown="buatRipple(event)" onclick="dorongModalStep({type:'siswaStatusAnak',label:'${label}',kelas:'${kelas}'})" class="flex items-center justify-between px-4 py-3 cursor-pointer ripple-effect" style="${i === labels.length-1 ? '' : 'background-image:linear-gradient(#ECF0F3,#ECF0F3);background-position:bottom;background-repeat:no-repeat;background-size:100% 1px;'}">
+          <div class="flex items-center gap-3"><div style="width:32px;height:32px;border-radius:12px;background:${w}1A;display:flex;align-items:center;justify-content:center;"><span class="material-symbols-rounded" style="font-size:16px;color:${w};">shield</span></div><span class="text-[14px] font-medium text-gray-900">${label}</span></div>
+          <div class="flex items-center gap-2"><span class="text-[14px] font-semibold text-gray-700">${st[label]}</span><span class="material-symbols-rounded text-[14.5px]" style="color:#4b5563;">chevron_right</span></div>
+        </div>`; }).join('');
+      document.getElementById('detail-content').innerHTML = `<div class="text-[15px] w-full max-w-4xl mx-auto">${ringkas}<div class="neu-card-flat" style="padding:4px;">${baris}</div></div>`;
+    }
+
     function renderModalStep(step){
       const _modalScrollArea = document.getElementById('modalScrollArea');
       if(_modalScrollArea) _modalScrollArea.scrollTop = 0;
@@ -5557,11 +5677,17 @@ Status Anak: ${r[14]}`;
       }else if(step.type === 'daftarDesil'){
         renderDaftarDesil();
       }else if(step.type === 'siswaDesil'){
-        renderSiswaDesil(step.label);
+        renderSiswaDesil(step.label, step.kelas);
       }else if(step.type === 'daftarStatusAnak'){
         renderDaftarStatusAnak();
       }else if(step.type === 'siswaStatusAnak'){
-        renderSiswaStatusAnak(step.label);
+        renderSiswaStatusAnak(step.label, step.kelas);
+      }else if(step.type === 'kelasSaya'){
+        renderKelasSaya(step.kelas);
+      }else if(step.type === 'kelasSayaDesil'){
+        renderKelasSayaDesil(step.kelas);
+      }else if(step.type === 'kelasSayaStatus'){
+        renderKelasSayaStatus(step.kelas);
       }else if(step.type === 'pegawaiKategori'){
         renderPegawaiKategori(step);
       }else if(step.type === 'detailSiswa'){
@@ -8526,5 +8652,41 @@ svg:has(.donut-ring-fill) .dd-fill{filter:url(#dd-in)}
   },true);
 })();
 </script>
+<script id="kelas-saya-js">
+(function(){
+  function pasang(){
+    var grid=document.getElementById('statGrid'); if(!grid) return null;
+    var c=document.getElementById('kelasSayaCard');
+    if(!c){
+      c=document.createElement('div'); c.id='kelasSayaCard'; c.setAttribute('role','button'); c.tabIndex=0;
+      c.style.display='none';
+      c.innerHTML='<div class="ks-ico"><span class="material-symbols-rounded" style="font-size:20px;">groups</span></div><span class="ks-t">Kelas Saya</span><span class="ks-pill">Lihat detail <span class="material-symbols-rounded" style="font-size:15px;">chevron_right</span></span>';
+      c.addEventListener('click',function(){ if(typeof bukaKelasSaya==='function') bukaKelasSaya(); });
+      c.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click();} });
+      grid.after(c);
+    }
+    return c;
+  }
+  window.perbaruiKelasSaya=function(){
+    var c=pasang(); if(!c) return;
+    var k=null; try{ k=(typeof kelasGuruAktif==='function')?kelasGuruAktif():null; }catch(e){}
+    c.style.display=k?'flex':'none';
+  };
+  ['tampilkanNamaGuru','renderStatusGuru'].forEach(function(n){
+    var f=window[n]; if(typeof f!=='function') return;
+    window[n]=function(){ var r=f.apply(this,arguments); try{window.perbaruiKelasSaya();}catch(e){} return r; };
+  });
+  var t=0, iv=setInterval(function(){ window.perbaruiKelasSaya(); if(++t>20) clearInterval(iv); },1500);
+  window.perbaruiKelasSaya();
+})();
+</script>
+<style id="kelas-saya-css">
+#kelasSayaCard{align-items:center;gap:12px;height:64px;box-sizing:border-box;padding:0 14px 0 16px;margin:0 0 18px;border-radius:20px;cursor:pointer;
+  background:#e4e7e4;box-shadow:6px 6px 14px rgba(139,148,143,.5),-5px -5px 11px rgba(255,255,255,.85);-webkit-tap-highlight-color:transparent;transition:transform .12s ease}
+#kelasSayaCard:active{transform:scale(.985)}
+#kelasSayaCard .ks-ico{width:36px;height:36px;border-radius:12px;background:#fbe6dc;color:#b8431a;display:grid;place-items:center;flex-shrink:0}
+#kelasSayaCard .ks-t{flex:1;font-size:15px;font-weight:600;color:#3c4240}
+#kelasSayaCard .ks-pill{display:inline-flex;align-items:center;gap:2px;padding:6px 8px 6px 12px;border-radius:999px;background:#c9441a;color:#fff;font-size:12.5px;font-weight:500}
+</style>
 </body>
 </html>
