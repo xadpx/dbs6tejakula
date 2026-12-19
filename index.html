@@ -3219,10 +3219,9 @@ let historyTabAktif = false;
                   </div>
                   <div class="ml-3 flex-1 min-w-0">
                     <div class="nama-marquee-wrap"><span class="nama-marquee-text text-[15px] font-medium text-gray-900">${r[1]}</span></div>
-                    <div class="text-[14px] text-gray-600 mt-0.5">${r[2]}</div>
+                    <div class="text-[14px] text-gray-600 mt-0.5" style="display:flex; align-items:center; gap:6px;">${r[2]}<span style="flex-shrink:0; font-size:11.5px; font-weight:600; line-height:1.4; background:${warnaStatusR}26; color:${warnaPekat(warnaStatusR)}; padding:1px 8px; border-radius:999px; white-space:nowrap;">${statusR}</span></div>
                   </div>
                 </div>
-                <span style="flex-shrink:0; margin-left:4px; font-size:10px; font-weight:600; line-height:1.4; background:${warnaStatusR}26; color:${warnaPekat(warnaStatusR)}; padding:1px 6px; border-radius:999px; white-space:nowrap;">${statusR}</span>
               </div>
             `;}).join('')}
           </div>
