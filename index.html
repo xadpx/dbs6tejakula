@@ -1757,7 +1757,7 @@ input::placeholder{color:#64748B !important;opacity:1}
         </div>
       </div>
 
-      <div id="loginSpinner" class="hidden mt-4" style="justify-content:center;"><div class="spinner" style="width:28px;height:28px;border-width:3px;border-color:rgba(20,20,43,.35);border-top-color:var(--color-accent-blue-deep, #3AA8D8);"></div></div>
+      <div id="loginSpinner" class="hidden mt-4" role="status" aria-live="polite" style="justify-content:center;align-items:center;gap:10px;"><span class="login-dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="login-dots-teks">Memverifikasi akun</span></div>
 
       <div id="loginError" class="hidden text-center mt-3" style="color:#DC2626; font-size:14px;"></div>
 
@@ -8822,6 +8822,15 @@ html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz
 html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #p-home .text-gray-400,html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #p-home .text-gray-300{font-size:12px !important;color:var(--tc-cap) !important}
 html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #bottomNav .nav-label{font-size:11px !important;font-weight:500 !important}
 html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #bottomNav .nav-btn:not(.nav-active) .nav-label,html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #bottomNav .nav-btn:not(.nav-active) .nav-svg{color:var(--tc-sub) !important}
+</style>
+<style id="login-dots-css">
+#loginSpinner .login-dots{display:inline-flex;align-items:center;gap:5px}
+#loginSpinner .login-dots span{width:7px;height:7px;border-radius:50%;background:#f26d3a;animation:loginDotBn 1s ease-in-out infinite}
+#loginSpinner .login-dots span:nth-child(2){animation-delay:.15s}
+#loginSpinner .login-dots span:nth-child(3){animation-delay:.3s}
+#loginSpinner .login-dots-teks{font-size:14px;color:#5f6663}
+@keyframes loginDotBn{0%,70%,100%{transform:translateY(0);opacity:.45}35%{transform:translateY(-5px);opacity:1}}
+@media (prefers-reduced-motion:reduce){#loginSpinner .login-dots span{animation:none;opacity:1}}
 </style>
 <style id="ikon-pintasan-bulat">
 #p-home div:has(> [onclick^="bukaKategoriKesejahteraanDariBeranda"]) > div > div:first-child > :first-child:not(#zz):not(#zz){border-radius:50%!important}
