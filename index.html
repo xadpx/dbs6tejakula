@@ -3010,27 +3010,24 @@ let historyTabAktif = false;
             <span style="font-size:11.5px; font-weight:500; color:#4b5563; background:var(--neu-bg); padding:5px 10px; border-radius:999px; box-shadow: var(--neu-raised-sm);">Desil 1&ndash;10</span>
           </div>
           ${Object.keys(desil).map((label,i,arr) => {
-            const persenBar = Math.round((desil[label] / totalSemuaDesil) * 100);
+            const maksDesil = Math.max.apply(null, Object.values(desil)) || 1;
+            const lebarBar = Math.round((desil[label] / maksDesil) * 100);
+            const perluPerhatian = i < 4;
+            const warnaBarDesil = perluPerhatian ? '#f26d3a' : '#9aa49f';
             return `
             <div
               onpointerdown="buatRipple(event)"
               onclick="tampilkanSiswaDesil('${label}')"
-              class="flex flex-col px-7 py-3.5 cursor-pointer active:bg-gray-50 transition ripple-effect"
+              class="px-5 py-3.5 cursor-pointer active:bg-gray-50 transition ripple-effect"
               style="${i === arr.length - 1 ? '' : 'background-image:linear-gradient(#ECF0F3, #ECF0F3); background-position:bottom; background-repeat:no-repeat; background-size:100% 1px;'}">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                  <div style="width:32px;height:32px;border-radius:12px;background:${WARNA_DESIL[label]}1A;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                    <span style="font-size:${label==='Desil 6-10'?'12px':'15px'}; font-weight:600; color:${WARNA_DESIL[label]};">${label.replace('Desil ','')}</span>
-                  </div>
-                  <span class="text-[14px] font-medium text-gray-900">${label}</span>
+              <div style="display:flex; align-items:center; gap:12px;">
+                <span style="width:10px; height:10px; border-radius:3px; background:${warnaBarDesil}; flex-shrink:0;"></span>
+                <span class="text-[15px] font-medium text-gray-900" style="flex:0 0 82px; white-space:nowrap;">${label}</span>
+                <div style="flex:1; min-width:0; height:5px; border-radius:5px; background:#e1e4e1; box-shadow:inset 1.5px 1.5px 3px rgba(139,148,143,.5), inset -1.5px -1.5px 3px rgba(255,255,255,.85); overflow:hidden;">
+                  <div style="width:${lebarBar}%; height:100%; border-radius:5px; background:${warnaBarDesil};"></div>
                 </div>
-                <div class="flex items-center gap-2">
-                  <span class="text-[14px] font-semibold text-gray-700">${desil[label]}</span>
-                  <span class="material-symbols-rounded text-[14.5px]" style="color:#6b7280;">chevron_right</span>
-                </div>
-              </div>
-              <div style="width:100%; height:4px; border-radius:999px; background:#EEF0F3; margin-top:10px; overflow:hidden;">
-                <div style="width:${persenBar}%; height:100%; border-radius:999px; background:${WARNA_DESIL[label]};"></div>
+                <span class="text-[15px] font-semibold text-gray-900 tabular-nums" style="min-width:26px; text-align:right;">${desil[label]}</span>
+                <span class="material-symbols-rounded" style="font-size:16px; color:#5f6663;">chevron_right</span>
               </div>
             </div>
           `;}).join('')}
