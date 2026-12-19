@@ -5651,10 +5651,13 @@ Status Anak: ${r[14]}`;
       const yp = st["Yatim"] + st["Piatu"] + st["Yatim Piatu"];
       const pct = hasil.length ? Math.round(yp/hasil.length*100) : 0;
       const ringkas = `
-        <div class="neu-card" style="padding:16px 18px; margin-bottom:12px;">
-          <p style="margin:0;font-size:22px;font-weight:600;color:#1E293B;">${yp} siswa</p>
-          <p style="margin:2px 0 0;font-size:13.5px;color:#475569;">yatim, piatu, atau yatim piatu &middot; ${pct}% dari ${hasil.length} siswa kelas ini</p>
-          <div style="width:100%;height:6px;border-radius:999px;background:#d3d7d3;margin-top:10px;overflow:hidden;"><div style="width:${pct}%;height:100%;background:#5558C9;border-radius:999px;"></div></div>
+        <div class="neu-card" style="padding:18px; margin-bottom:12px;">
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;">
+            <span style="font-size:34px;font-weight:600;color:#1E293B;line-height:1;">${pct}%</span>
+            <span style="font-size:16px;color:#475569;line-height:1.2;text-align:right;"><span style="font-size:22px;font-weight:600;color:#1E293B;">${yp}</span> dari <span style="font-size:22px;font-weight:600;color:#1E293B;">${hasil.length}</span> siswa</span>
+          </div>
+          <div style="width:100%;height:8px;border-radius:999px;background:#d3d7d3;margin-top:14px;overflow:hidden;"><div style="width:${pct}%;height:100%;background:#5558C9;border-radius:999px;"></div></div>
+          <p style="margin:10px 0 0;font-size:13px;color:#475569;line-height:1.4;">Yatim, piatu, atau yatim piatu di kelas ini</p>
         </div>`;
       const labels = Object.keys(st);
       const baris = labels.map((label,i) => {
