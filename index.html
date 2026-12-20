@@ -8333,10 +8333,10 @@ svg:has(.donut-ring-fill) .dd-fill{filter:url(#dd-in)}
 <style id="tombol-unduh">
 /* ===== Tombol Unduh Data: menciut jadi bulat -> spinner -> centang ===== */
 .unduh-wrap{display:flex;justify-content:center;margin-top:16px}
-#btnUnduh:not(#zz){position:relative;display:block;width:100%;height:52px!important;padding:0;border:0!important;border-radius:26px!important;overflow:hidden;color:#fff!important;background:radial-gradient(ellipse 70% 130% at 30% 30%,#5aa6ea 0%,#3585d6 45%,#1f6fb8 100%)!important;box-shadow:0 4px 10px rgba(31,111,184,.3)!important;transition:width .55s cubic-bezier(.22,1,.36,1),background .4s ease,transform .1s ease;-webkit-tap-highlight-color:transparent}
-#btnUnduh:not(#zz):active{transform:scale(.98)}
+#btnUnduh:not(#zz){position:relative;display:block;width:100%;height:52px!important;padding:0;border:0!important;border-radius:26px!important;overflow:hidden;color:#fff!important;background:#3d93e0!important;box-shadow:4px 4px 10px rgba(61,147,224,.4),-3px -3px 8px rgba(255,255,255,.9)!important;transition:width .55s cubic-bezier(.22,1,.36,1),background .4s ease,transform .1s ease;-webkit-tap-highlight-color:transparent}
+#btnUnduh:not(#zz):active{transform:scale(.98);box-shadow:inset 2px 2px 5px rgba(20,80,150,.5),inset -2px -2px 4px rgba(140,195,245,.5)!important}
 #btnUnduh[data-state="busy"]:not(#zz),#btnUnduh[data-state="done"]:not(#zz){width:52px}
-#btnUnduh[data-state="done"]:not(#zz){background:linear-gradient(180deg,#38a877,#2a8a5f)!important}
+#btnUnduh[data-state="done"]:not(#zz){background:#2f9a6b!important;box-shadow:4px 4px 10px rgba(47,154,107,.35),-3px -3px 8px rgba(255,255,255,.9)!important}
 #btnUnduh:focus-visible{outline:2px solid #5558C9;outline-offset:3px}
 #btnUnduh .unduh-lbl{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:700;white-space:nowrap;opacity:1;transition:opacity .2s ease}
 #btnUnduh:not([data-state="idle"]) .unduh-lbl{opacity:0}
@@ -8689,8 +8689,17 @@ svg:has(.donut-ring-fill) .dd-fill{filter:url(#dd-in)}
     if(!c){
       c=document.createElement('div'); c.id='kelasSayaCard'; c.setAttribute('role','button'); c.tabIndex=0;
       c.style.display='none';
-      c.innerHTML='<div class="ks-ico"><span class="material-symbols-rounded" style="font-size:20px;">groups</span></div><span class="ks-t">Kelas Saya</span><span class="ks-pill">Lihat detail <span class="material-symbols-rounded" style="font-size:15px;">chevron_right</span></span>';
-      c.addEventListener('click',function(){ if(typeof bukaKelasSaya==='function') bukaKelasSaya(); });
+      c.innerHTML='<div class="ks-ico"><span class="material-symbols-rounded" style="font-size:20px;">groups</span></div><span class="ks-t">Kelas Saya</span><span class="ks-pill" aria-hidden="true"><span class="ks-tx">Lihat detail</span><span class="ks-kn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7l-7 7"/></svg></span></span>';
+      var sibukKs=false;
+      c.addEventListener('click',function(){
+        if(sibukKs) return; sibukKs=true;
+        var kurang=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var pl=c.querySelector('.ks-pill'); if(pl&&!kurang) pl.classList.add('go');
+        setTimeout(function(){
+          if(typeof bukaKelasSaya==='function') bukaKelasSaya();
+          setTimeout(function(){ if(pl) pl.classList.remove('go'); sibukKs=false; },400);
+        }, kurang?0:300);
+      });
       c.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click();} });
       grid.after(c);
     }
@@ -8713,9 +8722,16 @@ svg:has(.donut-ring-fill) .dd-fill{filter:url(#dd-in)}
 #kelasSayaCard{align-items:center;gap:12px;height:64px;box-sizing:border-box;padding:0 14px 0 16px;margin:0 0 18px;border-radius:20px;cursor:pointer;
   background:#eceef0;box-shadow:6px 6px 14px rgba(138,146,158,.55),-5px -5px 11px rgba(255,255,255,.85);-webkit-tap-highlight-color:transparent;transition:transform .12s ease}
 #kelasSayaCard:active{transform:scale(.985)}
-#kelasSayaCard .ks-ico{width:36px;height:36px;border-radius:12px;background:#dbeafa;color:#1f6fb8;display:grid;place-items:center;flex-shrink:0}
-#kelasSayaCard .ks-t{flex:1;font-size:15px;font-weight:600;color:#2b3138}
-#kelasSayaCard .ks-pill{display:inline-flex;align-items:center;gap:2px;padding:6px 8px 6px 12px;border-radius:999px;background:radial-gradient(ellipse 80% 120% at 28% 30%,#5aa6ea 0%,#3585d6 48%,#1f6fb8 100%);color:#fff;font-size:12.5px;font-weight:500}
+#kelasSayaCard .ks-ico{width:36px;height:36px;border-radius:12px;background:#eceef0;color:#3d93e0;display:grid;place-items:center;flex-shrink:0;box-shadow:inset 3px 3px 6px rgba(138,146,158,.5),inset -3px -3px 6px rgba(255,255,255,.9)}
+#kelasSayaCard .ks-t{flex:1;min-width:0;font-size:15px;font-weight:600;color:#2b3138}
+#kelasSayaCard .ks-pill{position:relative;display:block;width:112px;height:30px;flex-shrink:0;background:none;border:0;padding:0;box-shadow:none}
+#kelasSayaCard .ks-tx{position:absolute;left:32px;top:0;bottom:0;display:flex;align-items:center;font-size:13px;font-weight:500;line-height:1;color:#3d93e0;white-space:nowrap;transition:opacity .2s ease}
+#kelasSayaCard .ks-kn{position:absolute;left:3px;top:4px;width:22px;height:22px;border-radius:50%;background:#3d93e0;display:flex;align-items:center;justify-content:center;border:0;box-shadow:none;animation:ksHint 2.6s ease-in-out infinite;transition:transform .3s cubic-bezier(.3,1.3,.5,1)}
+#kelasSayaCard .ks-kn svg{display:block;width:12px;height:12px;transform:translateX(.5px)}
+@keyframes ksHint{0%,55%,100%{transform:translateX(0)}68%{transform:translateX(6px)}80%{transform:translateX(0)}88%{transform:translateX(3px)}}
+#kelasSayaCard .ks-pill.go .ks-kn{animation:none;transform:translateX(87px)}
+#kelasSayaCard .ks-pill.go .ks-tx{opacity:0}
+@media (prefers-reduced-motion:reduce){#kelasSayaCard .ks-kn{animation:none;transition:none}#kelasSayaCard .ks-tx{transition:none}}
 </style>
 <style id="dokumen-baru">
 /* Bagian Dokumen di detail guru: kartu abu-abu cekung tipis + kartu jingga "Semua dokumen" di bawah */
@@ -8787,7 +8803,7 @@ html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz
 html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #p-home div:has(> [onclick^="bukaKategoriKesejahteraanDariBeranda"]) > div p:first-child{font-size:15px !important;font-weight:600 !important;color:var(--tc-judul) !important}
 html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #p-home div:has(> [onclick^="bukaKategoriKesejahteraanDariBeranda"]) > div p:last-child{font-size:13px !important;font-weight:400 !important;color:var(--tc-sub) !important}
 html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #kelasSayaCard .ks-t{font-size:15px !important;font-weight:600 !important;color:var(--tc-judul) !important}
-html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #kelasSayaCard .ks-pill{font-size:13px !important;font-weight:600 !important}
+html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #kelasSayaCard .ks-pill{font-size:13px !important;font-weight:500 !important}
 
 /* Judul halaman */
 html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #p-siswa h1,html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #p-guru h1,html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #p-download h1{font-size:20px !important;font-weight:600 !important;color:var(--tc-judul) !important}
