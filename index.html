@@ -2850,7 +2850,7 @@ let historyTabAktif = false;
               </div>
               <div style="width:1px; background:#ECEDF0;"></div>
               <div style="flex:1; min-width:0;">
-                <p style="font-size:15px; font-weight:600; color:var(--c-perempuan); margin:0 0 2px;">Perempuan</p>
+                <p style="font-size:15px; font-weight:600; color:var(--c-perempuan-teks); margin:0 0 2px;">Perempuan</p>
                 <p style="font-size:15px; color:#475569; margin:0 0 6px;">${pctP}% <span style="color:#6b7280;">(${totalP} siswa)</span></p>
                 <div style="width:100%; height:4px; border-radius:999px; background:#EEF0F3; overflow:hidden;"><div style="width:${pctP}%; height:100%; border-radius:999px; background:var(--c-perempuan);"></div></div>
               </div>
@@ -2871,7 +2871,7 @@ let historyTabAktif = false;
             <div style="display:grid; grid-template-columns:1fr 46px 46px 50px 16px; align-items:center; padding:2px 10px 0; font-size:14px; font-weight:600; text-align:center;">
               <div style="text-align:left; padding:8px 0 8px 6px; color:#475569;">Kelas</div>
               <div style="padding:8px 0; color:var(--c-laki-teks); background:var(--c-laki-bg);">L</div>
-              <div style="padding:8px 0; color:var(--c-perempuan); background:var(--c-perempuan-bg);">P</div>
+              <div style="padding:8px 0; color:var(--c-perempuan-teks); background:var(--c-perempuan-bg);">P</div>
               <div style="padding:8px 0; color:#475569;">Total</div>
               <div></div>
             </div>
@@ -5605,11 +5605,11 @@ Status Anak: ${r[14]}`;
             <p style="margin:0;font-size:13px;color:#475569;"><b style="font-size:20px;color:#1E293B;">${total}</b> siswa</p>
           </div>
           <div style="display:flex;height:8px;border-radius:999px;overflow:hidden;margin-top:12px;background:#d8dce1;">
-            <div style="width:${pL}%;background:#6b7684;"></div><div style="width:${pP}%;background:#3585d6;"></div>
+            <div style="width:${pL}%;background:var(--c-laki);"></div><div style="width:${pP}%;background:var(--c-perempuan);"></div>
           </div>
           <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:12.5px;color:#475569;">
-            <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#6b7684;margin-right:6px;"></span>${L} Laki-laki &middot; ${pL}%</span>
-            <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#3585d6;margin-right:6px;"></span>${P} Perempuan &middot; ${pP}%</span>
+            <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c-laki);margin-right:6px;"></span>${L} Laki-laki &middot; ${pL}%</span>
+            <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c-perempuan);margin-right:6px;"></span>${P} Perempuan &middot; ${pP}%</span>
           </div>
         </div>`;
       const menu = `
@@ -8874,6 +8874,16 @@ html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz
 }
 /* Ruang bawah halaman Unduh: tombol Unduh selalu bisa di-scroll sampai di atas navigasi (iPhone 12 dan sejenisnya) */
 #scrollDownload:not(#zz):not(#zz){padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))!important;scroll-padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))}
+</style>
+<style id="warna-lp">
+/* Warna jenis kelamin: ubah di sini saja. Laki-laki = biru langit, perempuan = koral lembut. */
+:root,:root:root{
+  --c-laki:#3d93e0; --c-laki-teks:#1f6fb8; --c-laki-bg:rgba(61,147,224,.14);
+  --c-perempuan:#ee7b8e; --c-perempuan-teks:#b83f58; --c-perempuan-bg:rgba(238,123,142,.16);
+  --cL1:#6ab0ee; --cL2:#3d93e0; --cP1:#f5a0ae; --cP2:#ee7b8e;
+}
+#rombelSummary .rs-l{color:var(--c-laki-teks)!important}
+#rombelSummary .rs-p{color:var(--c-perempuan-teks)!important}
 </style>
 </body>
 </html>
