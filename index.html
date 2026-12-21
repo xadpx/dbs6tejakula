@@ -49,9 +49,9 @@
 
       --color-text-primary:   #1E293B;
       --color-text-secondary: #64748B;
-      --color-border:         #ECEDF0;
+      --color-border:         #e8dfd9;
 
-      --glass-border:     #ECEDF0;
+      --glass-border:     #e8dfd9;
       --glass-border-warm: #F1E9F5;
       --blur-glass: none;
       --blur-glass-sm: none;
@@ -1008,7 +1008,7 @@
       --ink: #1E293B;
       --sub: #64748B;
       --card: #F8FAFC;
-      --card-border: #ECEDF0;
+      --card-border: #e8dfd9;
       --grad1: linear-gradient(135deg, #4A6AC8 0%, #234E4B 100%);
       --grad2: linear-gradient(90deg, #3B5FCC 0%, #234E4B 100%);
       /* Dua warna kunci neumorphism: highlight (terang, arah kiri-atas)
@@ -1459,7 +1459,7 @@
   .pillbar-hint-tooltip,.swipe-hint-grafik{background:var(--f-accent-deep) !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
   .pillbar-hint-tooltip::after{background:var(--f-accent-deep)}
   /* ringkasan kelas terpilih di bawah grafik */
-  #rombelSummary{display:flex;align-items:center;gap:8px;margin:14px 2px 2px;padding-top:12px;border-top:1.5px solid #ECF0F3}
+  #rombelSummary{display:flex;align-items:center;gap:8px;margin:14px 2px 2px;padding-top:12px;border-top:1.5px solid #e8dfd9}
   #rombelSummary.hidden{display:none}
   #rombelSummary .rs-dot{width:9px;height:9px;border-radius:50%;background:var(--f-accent);flex-shrink:0}
   #rombelSummary .rs-nama{flex:1;min-width:0;font-size:14px;font-weight:600;color:var(--f-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1581,7 +1581,7 @@ input::placeholder{color:#64748B !important;opacity:1}
   background:#FFFFFF !important;border-radius:20px !important;padding:4px !important;
   border:none !important;box-shadow:none !important;overflow:hidden}
 .badge-gtk{font-size:10.5px !important;font-weight:600;line-height:1.2;padding:1px 6px !important;border-radius:999px;white-space:nowrap}
-.akun-baris{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 4px;border-bottom:1px solid #ECF0F3}
+.akun-baris{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 4px;border-bottom:1px solid #e8dfd9}
 .akun-baris:last-child{border-bottom:none}
 .akun-lbl{font-size:13px;color:#475569}
 .akun-val{font-size:15px;font-weight:500;color:#1E293B;word-break:break-all;margin-top:2px}
@@ -2739,7 +2739,7 @@ z-[9999]">
       const copyBtn = opsi.copyId
         ? `<span id="${opsi.copyId}" class="material-symbols-rounded text-gray-400 cursor-pointer hover:text-blue-600 transition" style="font-size:13px;margin-left:8px;flex-shrink:0;" onclick="event.stopPropagation(); salinTeks('${String(value).replace(/'/g,"\\'")}', '${opsi.copyId}', '${(opsi.copyLabel||label).replace(/'/g,"\\'")}')">content_copy</span>`
         : '';
-      const isLast = opsi.last ? '' : 'background-image:linear-gradient(#ECF0F3, #ECF0F3); background-position:bottom; background-repeat:no-repeat; background-size:100% 1px;';
+      const isLast = opsi.last ? '' : 'background-image:linear-gradient(#e8dfd9, #e8dfd9); background-position:bottom; background-repeat:no-repeat; background-size:100% 1px;';
       return `
 <div class="flex items-center justify-between" style="padding:12px 20px; ${isLast}">
   <span class="text-gray-500 sm:text-[15px]" style="font-size:14px;">${label}</span>
@@ -2842,13 +2842,13 @@ let historyTabAktif = false;
                 <p style="font-size:15px; color:#475569; margin:0; line-height:1.4;">tersebar di ${data[0].kelas}&ndash;${data[data.length-1].kelas.replace('Kelas ','')}</p>
               </div>
             </div>
-            <div style="display:flex; gap:14px; margin-top:16px; padding-top:14px; border-top:1px solid #ECEDF0;">
+            <div style="display:flex; gap:14px; margin-top:16px; padding-top:14px; border-top:1px solid #e8dfd9;">
               <div style="flex:1; min-width:0;">
                 <p style="font-size:15px; font-weight:600; color:var(--c-laki-teks); margin:0 0 2px;">Laki-laki</p>
                 <p style="font-size:15px; color:#475569; margin:0 0 6px;">${pctL}% <span style="color:#6b7280;">(${totalL} siswa)</span></p>
                 <div style="width:100%; height:4px; border-radius:999px; background:#ebe2dd; overflow:hidden;"><div style="width:${pctL}%; height:100%; border-radius:999px; background:var(--c-laki);"></div></div>
               </div>
-              <div style="width:1px; background:#ECEDF0;"></div>
+              <div style="width:1px; background:#e8dfd9;"></div>
               <div style="flex:1; min-width:0;">
                 <p style="font-size:15px; font-weight:600; color:var(--c-perempuan-teks); margin:0 0 2px;">Perempuan</p>
                 <p style="font-size:15px; color:#475569; margin:0 0 6px;">${pctP}% <span style="color:#6b7280;">(${totalP} siswa)</span></p>
@@ -2861,7 +2861,7 @@ let historyTabAktif = false;
         isi = `
           ${kartuRingkasanRombel}
           <div class="neu-card-flat" style="padding:4px;">
-            <div style="display:flex; align-items:center; justify-content:space-between; padding:14px 16px; background-image:linear-gradient(#ECF0F3, #ECF0F3); background-position:bottom; background-repeat:no-repeat; background-size:100% 1px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:14px 16px; background-image:linear-gradient(#e8dfd9, #e8dfd9); background-position:bottom; background-repeat:no-repeat; background-size:100% 1px;">
               <div style="display:flex; align-items:center; gap:8px;">
                 <span class="material-symbols-rounded text-[14.5px]" style="color:#0091EA;">groups</span>
                 <span style="font-size:15px; font-weight:600; color:#1E293B;">Distribusi Rombel</span>
@@ -2877,7 +2877,7 @@ let historyTabAktif = false;
             </div>
             ${data.map((r,i) => {
               const total = r.L + r.P;
-              const garis = i === data.length - 1 ? '' : 'background-image:linear-gradient(#ECF0F3, #ECF0F3); background-position:bottom; background-repeat:no-repeat; background-size:100% 1px;';
+              const garis = i === data.length - 1 ? '' : 'background-image:linear-gradient(#e8dfd9, #e8dfd9); background-position:bottom; background-repeat:no-repeat; background-size:100% 1px;';
               return `
               <div
                 onpointerdown="buatRipple(event)"
@@ -2984,13 +2984,13 @@ let historyTabAktif = false;
               <span style="display:inline-flex; align-items:center; gap:5px; margin-top:8px; font-size:11.5px; font-weight:600; color:${warnaStatusTeks}; background:${warnaStatusBg}; padding:3px 9px; border-radius:999px;"><span style="width:5px; height:5px; border-radius:50%; background:${warnaStatusTeks}; flex-shrink:0;"></span>${labelStatus}</span>
             </div>
           </div>
-          <div style="display:flex; gap:14px; margin-top:16px; padding-top:14px; border-top:1px solid #ECEDF0;">
+          <div style="display:flex; gap:14px; margin-top:16px; padding-top:14px; border-top:1px solid #e8dfd9;">
             <div style="flex:1; min-width:0;">
               <p style="font-size:13.5px; font-weight:600; color:#1E293B; margin:0 0 2px;">Desil 1&ndash;4</p>
               <p style="font-size:12.5px; color:#475569; margin:0 0 6px;">${pctBawah}% <span style="color:#6b7280;">(${bawahDesil} siswa)</span></p>
               <div style="width:100%; height:4px; border-radius:999px; background:#ebe2dd; overflow:hidden;"><div style="width:${pctBawah}%; height:100%; border-radius:999px; background:#F2545B;"></div></div>
             </div>
-            <div style="width:1px; background:#ECEDF0;"></div>
+            <div style="width:1px; background:#e8dfd9;"></div>
             <div style="flex:1; min-width:0;">
               <p style="font-size:13.5px; font-weight:600; color:#1E293B; margin:0 0 2px;">Desil 5&ndash;10</p>
               <p style="font-size:12.5px; color:#475569; margin:0 0 6px;">${pctAtas}% <span style="color:#6b7280;">(${atasDesil} siswa)</span></p>
@@ -3003,7 +3003,7 @@ let historyTabAktif = false;
       const isi = `
         ${kartuRingkasan}
         <div class="neu-card-flat" style="padding:4px;">
-          <div style="display:flex; align-items:center; justify-content:space-between; padding:14px 16px; background-image:linear-gradient(#ECF0F3, #ECF0F3); background-position:bottom; background-repeat:no-repeat; background-size:100% 1px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; padding:14px 16px; background-image:linear-gradient(#e8dfd9, #e8dfd9); background-position:bottom; background-repeat:no-repeat; background-size:100% 1px;">
             <div style="display:flex; align-items:center; gap:8px;">
               <span class="material-symbols-rounded text-[14.5px]" style="color:#5558C9;">bar_chart</span>
               <span style="font-size:13.5px; font-weight:600; color:#1E293B;">Distribusi Kesejahteraan</span>
@@ -3101,7 +3101,7 @@ let historyTabAktif = false;
               onpointerdown="buatRipple(event)"
               onclick="tampilkanSiswaStatusAnak('${label}')"
               class="flex items-center justify-between px-4 py-3 cursor-pointer active:bg-gray-50 transition ripple-effect"
-              style="${i === labels.length - 1 ? '' : 'background-image:linear-gradient(#ECF0F3, #ECF0F3); background-position:bottom; background-repeat:no-repeat; background-size:100% 1px;'}">
+              style="${i === labels.length - 1 ? '' : 'background-image:linear-gradient(#e8dfd9, #e8dfd9); background-position:bottom; background-repeat:no-repeat; background-size:100% 1px;'}">
               <div class="flex items-center gap-3">
                 <div style="width:32px;height:32px;border-radius:12px;background:${(WARNA_STATUS_ANAK[label] || '#4A6AC8')}1A;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
                   <span style="color:${WARNA_STATUS_ANAK[label] || '#4A6AC8'};"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span>
@@ -3178,7 +3178,7 @@ let historyTabAktif = false;
                 <span style="display:inline-flex; align-items:center; gap:5px; margin-top:8px; font-size:11.5px; font-weight:600; color:#993C1D; background:#F5C4B3; padding:3px 9px; border-radius:999px;"><span style="width:5px; height:5px; border-radius:50%; background:#993C1D; flex-shrink:0;"></span>Perlu pendampingan</span>
               </div>
             </div>
-            <div style="display:flex; gap:12px; margin-top:16px; padding-top:14px; border-top:1px solid #ECEDF0;">
+            <div style="display:flex; gap:12px; margin-top:16px; padding-top:14px; border-top:1px solid #e8dfd9;">
               ${kategoriRincian.map((label2,idx) => `
                 <div style="flex:1; min-width:0;">
                   <p style="font-size:12.5px; font-weight:600; color:#1E293B; margin:0 0 2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${label2}</p>
@@ -3197,7 +3197,7 @@ let historyTabAktif = false;
       }else{isi = `
           ${kartuRingkasanStatus}
           <div class="neu-card-flat" style="padding:4px;">
-            <div style="display:flex; align-items:center; justify-content:space-between; padding:14px 16px; background-image:linear-gradient(#ECF0F3, #ECF0F3); background-position:bottom; background-repeat:no-repeat; background-size:100% 1px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:14px 16px; background-image:linear-gradient(#e8dfd9, #e8dfd9); background-position:bottom; background-repeat:no-repeat; background-size:100% 1px;">
               <div style="display:flex; align-items:center; gap:8px;">
                 <span class="material-symbols-rounded text-[14.5px]" style="color:#5558C9;">groups</span>
                 <span style="font-size:13.5px; font-weight:600; color:#1E293B;">Daftar Siswa</span>
@@ -5575,7 +5575,7 @@ Status Anak: ${r[14]}`;
       return d.filter(r => String(r[2]).trim() === kelas);
     }
     function _ksBaris(ikonBg, ikonWarna, ikon, judul, sub, onclick, border){
-      return `<div onpointerdown="buatRipple(event)" onclick="${onclick}" class="flex items-center justify-between px-4 py-3.5 cursor-pointer ripple-effect" style="${border ? 'background-image:linear-gradient(#ECF0F3,#ECF0F3);background-position:bottom;background-repeat:no-repeat;background-size:100% 1px;' : ''}">
+      return `<div onpointerdown="buatRipple(event)" onclick="${onclick}" class="flex items-center justify-between px-4 py-3.5 cursor-pointer ripple-effect" style="${border ? 'background-image:linear-gradient(#e8dfd9,#e8dfd9);background-position:bottom;background-repeat:no-repeat;background-size:100% 1px;' : ''}">
         <div class="flex items-center gap-3 min-w-0">
           <div style="width:36px;height:36px;border-radius:12px;background:${ikonBg};display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="material-symbols-rounded" style="font-size:19px;color:${ikonWarna};">${ikon}</span></div>
           <div class="min-w-0"><p style="margin:0;font-size:14px;font-weight:600;color:#1E293B;">${judul}</p><p style="margin:2px 0 0;font-size:12.5px;color:#475569;">${sub}</p></div>
@@ -5604,7 +5604,7 @@ Status Anak: ${r[14]}`;
             <p style="margin:0;font-size:18px;font-weight:600;color:#1E293B;">${kelas}</p>
             <p style="margin:0;font-size:13px;color:#475569;"><b style="font-size:20px;color:#1E293B;">${total}</b> siswa</p>
           </div>
-          <div style="display:flex;height:8px;border-radius:999px;overflow:hidden;margin-top:12px;background:#d8dce1;">
+          <div style="display:flex;height:8px;border-radius:999px;overflow:hidden;margin-top:12px;background:#e3d9d3;">
             <div style="width:${pL}%;background:var(--c-laki);"></div><div style="width:${pP}%;background:var(--c-perempuan);"></div>
           </div>
           <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:12.5px;color:#475569;">
@@ -5642,7 +5642,7 @@ Status Anak: ${r[14]}`;
         <div class="neu-card" style="padding:16px 18px; margin-bottom:12px;">
           <p style="margin:0;font-size:22px;font-weight:600;color:#1E293B;">${pct}%</p>
           <p style="margin:2px 0 0;font-size:13.5px;color:#475569;">${bawah} dari ${tot} siswa terdata ada di Desil 1&ndash;4</p>
-          <div style="width:100%;height:6px;border-radius:999px;background:#d8dce1;margin-top:10px;overflow:hidden;"><div style="width:${pct}%;height:100%;background:#F2545B;border-radius:999px;"></div></div>
+          <div style="width:100%;height:6px;border-radius:999px;background:#e3d9d3;margin-top:10px;overflow:hidden;"><div style="width:${pct}%;height:100%;background:#F2545B;border-radius:999px;"></div></div>
         </div>`;
       const baris = Object.keys(desil).map((label,i,arr) => {
         const pb = tot ? Math.round(desil[label]/tot*100) : 0;
@@ -5667,13 +5667,13 @@ Status Anak: ${r[14]}`;
         <div class="neu-card" style="padding:16px 18px; margin-bottom:12px;">
           <p style="margin:0;font-size:22px;font-weight:600;color:#1E293B;">${pct}%</p>
           <p style="margin:2px 0 0;font-size:13.5px;color:#475569;">${yp} dari ${hasil.length} siswa terdata yatim, piatu, atau yatim piatu</p>
-          <div style="width:100%;height:6px;border-radius:999px;background:#d8dce1;margin-top:10px;overflow:hidden;"><div style="width:${pct}%;height:100%;background:#5558C9;border-radius:999px;"></div></div>
+          <div style="width:100%;height:6px;border-radius:999px;background:#e3d9d3;margin-top:10px;overflow:hidden;"><div style="width:${pct}%;height:100%;background:#5558C9;border-radius:999px;"></div></div>
         </div>`;
       const labels = Object.keys(st);
       const baris = labels.map((label,i) => {
         const w = WARNA_STATUS_ANAK[label] || '#4A6AC8';
         const gabung = label === 'Tidak Ada' ? '' : '';
-        return `<div onpointerdown="buatRipple(event)" onclick="dorongModalStep({type:'siswaStatusAnak',label:'${label}',kelas:'${kelas}'})" class="flex items-center justify-between px-4 py-3 cursor-pointer ripple-effect" style="${i === labels.length-1 ? '' : 'background-image:linear-gradient(#ECF0F3,#ECF0F3);background-position:bottom;background-repeat:no-repeat;background-size:100% 1px;'}">
+        return `<div onpointerdown="buatRipple(event)" onclick="dorongModalStep({type:'siswaStatusAnak',label:'${label}',kelas:'${kelas}'})" class="flex items-center justify-between px-4 py-3 cursor-pointer ripple-effect" style="${i === labels.length-1 ? '' : 'background-image:linear-gradient(#e8dfd9,#e8dfd9);background-position:bottom;background-repeat:no-repeat;background-size:100% 1px;'}">
           <div class="flex items-center gap-3"><div style="width:32px;height:32px;border-radius:12px;background:${w}1A;display:flex;align-items:center;justify-content:center;"><span class="material-symbols-rounded" style="font-size:16px;color:${w};">shield</span></div><span class="text-[14px] font-medium text-gray-900">${label}</span></div>
           <div class="flex items-center gap-2"><span class="text-[14px] font-semibold text-gray-700">${st[label]}</span><span class="material-symbols-rounded text-[14.5px]" style="color:#4b5563;">chevron_right</span></div>
         </div>`; }).join('');
@@ -7901,7 +7901,7 @@ body,button,input,select,textarea{font-family:'Plus Jakarta Sans','Inter',sans-s
     for(var i=0;i<n-1;i++){var p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
       var c1=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6],c2=[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];
       dd+=' C'+c1[0]+','+Math.min(c1[1],base)+' '+c2[0]+','+Math.min(c2[1],base)+' '+p2[0]+','+p2[1];}
-    var s='<defs><linearGradient id="chG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--acc);stop-opacity:.5"/><stop offset="1" style="stop-color:var(--acc);stop-opacity:.03"/></linearGradient></defs>';
+    var s='<defs><linearGradient id="chG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--acc);stop-opacity:.28"/><stop offset="1" style="stop-color:var(--acc);stop-opacity:0"/></linearGradient></defs>';
     s+='<path d="'+dd+' L'+pts[n-1][0]+','+base+' L'+pts[0][0]+','+base+' Z" fill="url(#chG)"/>';
     pts.forEach(function(p){s+='<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+p[0]+'" y2="'+(base+5)+'" style="stroke:var(--mute)" stroke-opacity=".5" stroke-dasharray="3 3"/>'});
     s+='<line x1="8" y1="'+base+'" x2="352" y2="'+base+'" style="stroke:var(--mute)" stroke-opacity=".35"/>';
@@ -8222,17 +8222,17 @@ svg:has(.donut-ring-fill) .dd-fill{filter:url(#dd-in)}
 </style>
 <style id="tab-folder">
 /* ===== Tab Guru & Tendik: gaya map/folder (tab aktif menyatu dengan panel di bawahnya) ===== */
-#p-guru #dataTabTrack:not(#zz){position:relative;display:flex;align-items:stretch;height:46px;margin:0!important;padding:0!important;background:transparent!important;border:0!important;border-bottom:1px solid #d0d5db!important;border-radius:0!important;box-shadow:none!important}
-#p-guru .dt-ind{position:absolute;top:0;left:0;bottom:-1px;width:50%;box-sizing:border-box;border-radius:14px 14px 0 0;background:#F3ECE9;border:1px solid #d0d5db;border-bottom-color:#F3ECE9;transition:transform .6s cubic-bezier(.22,1,.36,1);will-change:transform;pointer-events:none}
+#p-guru #dataTabTrack:not(#zz){position:relative;display:flex;align-items:stretch;height:46px;margin:0!important;padding:0!important;background:transparent!important;border:0!important;border-bottom:1px solid #d9cec7!important;border-radius:0!important;box-shadow:none!important}
+#p-guru .dt-ind{position:absolute;top:0;left:0;bottom:-1px;width:50%;box-sizing:border-box;border-radius:14px 14px 0 0;background:#F3ECE9;border:1px solid #d9cec7;border-bottom-color:#F3ECE9;transition:transform .6s cubic-bezier(.22,1,.36,1);will-change:transform;pointer-events:none}
 #p-guru #dataTabTrack[data-tab="tendik"] .dt-ind{transform:translate3d(100%,0,0)}
 #p-guru #dataTabTrack .dt-tab:not(#zz){position:relative;flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;font-size:15px;font-weight:700;color:#6f625c!important;transition:color .45s ease;-webkit-tap-highlight-color:transparent}
 #p-guru #dataTabTrack[data-tab="guru"] #tabDataGuru,#p-guru #dataTabTrack[data-tab="tendik"] #tabDataTendik{color:#2a2724!important}
 #p-guru #dataTabTrack .dt-tab:focus-visible{outline:2px solid #234E4B;outline-offset:-2px}
 #panelDataGuru:not(#zz),#panelDataTendik:not(#zz){padding-top:0!important}
-.dt-card{display:block;background:#F3ECE9;border:1px solid #d0d5db;border-top:0;border-radius:0 0 18px 18px;padding:14px 14px 8px}
+.dt-card{display:block;background:#F3ECE9;border:1px solid #d9cec7;border-top:0;border-radius:0 0 18px 18px;padding:14px 14px 8px}
 .dt-stats{display:grid;padding:4px 0 10px}
 .dt-stat{display:flex;align-items:baseline;justify-content:center;gap:5px;padding:2px 4px;min-width:0}
-.dt-stat+.dt-stat{border-left:1px solid #d8dce1}
+.dt-stat+.dt-stat{border-left:1px solid #e3d9d3}
 .dt-stat b{font-size:16px;font-weight:800;line-height:1;color:#2a2724}
 .dt-stat span{font-size:11.5px;color:#6f625c;white-space:nowrap}
 .dt-lbl{font-size:12px;font-weight:700;color:#6f625c;padding:2px 6px;animation:dtFade .5s ease-out backwards}
@@ -8406,7 +8406,7 @@ svg:has(.donut-ring-fill) .dd-fill{filter:url(#dd-in)}
 @keyframes bShim{0%{background-position:100% 50%}100%{background-position:0 50%}}
 @keyframes bPop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
 #p-home .b-rise{animation-name:bRise!important;animation-duration:.6s!important;animation-timing-function:cubic-bezier(.22,1,.36,1)!important;animation-fill-mode:backwards!important;animation-delay:var(--bd,0s)!important}
-.b-sk{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;box-shadow:none!important;border-radius:8px!important;background:linear-gradient(90deg,#d8dce1 25%,#F3ECE9 37%,#d8dce1 63%)!important;background-size:400% 100%!important;animation:bShim 1.4s ease-in-out infinite!important}
+.b-sk{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;box-shadow:none!important;border-radius:8px!important;background:linear-gradient(90deg,#e3d9d3 25%,#F3ECE9 37%,#e3d9d3 63%)!important;background-size:400% 100%!important;animation:bShim 1.4s ease-in-out infinite!important}
 #namaGuruAktif.b-sk{display:block;width:120px;height:18px;margin-top:4px}
 #hN.b-sk{display:block;width:38px;height:20px}
 #heroA .hc span.b-sk{display:block;width:24px;height:9px}
@@ -8541,7 +8541,7 @@ svg:has(.donut-ring-fill) .dd-fill{filter:url(#dd-in)}
 </style>
 <style id="card-popup-warna-guru">
 /* Card di Detail Rombel, Kesejahteraan, dan Status Anak meniru warna card list Guru & Tendik */
-#modalBox .neu-card:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz),#modalBox .neu-card-flat:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz),#modalKategoriBox .neu-card:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz),#modalKategoriBox .neu-card-flat:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz),#modalBox .rombel-row:not(.open):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz),#modalKategoriBox .rombel-row:not(.open):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz){background:#F3ECE9!important;background-image:none!important;border:1px solid #d0d5db!important;box-shadow:none!important}
+#modalBox .neu-card:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz),#modalBox .neu-card-flat:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz),#modalKategoriBox .neu-card:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz),#modalKategoriBox .neu-card-flat:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz),#modalBox .rombel-row:not(.open):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz),#modalKategoriBox .rombel-row:not(.open):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz){background:#F3ECE9!important;background-image:none!important;border:1px solid #d9cec7!important;box-shadow:none!important}
 </style>
 <style id="chart-card-font-kecil">
 /* Card "Sebaran Siswa" (Beranda): font lebih kecil + spasi bagian bawah dirapikan */
@@ -8565,7 +8565,7 @@ svg:has(.donut-ring-fill) .dd-fill{filter:url(#dd-in)}
 </style>
 <style id="chart-area-cekung">
 /* Area grafik "Sebaran Siswa": efek cekung tipis (seperti di mockup nomor 2) */
-#chartSvg:not(#zz):not(#zz):not(#zz){box-sizing:border-box;background:#e3e6ea;border-radius:16px;padding:6px 4px 2px;margin-top:10px;
+#chartSvg:not(#zz):not(#zz):not(#zz){box-sizing:border-box;background:#F3ECE9;border-radius:16px;padding:6px 4px 2px;margin-top:10px;
   box-shadow:inset 3px 3px 7px rgba(150,118,98,.39),inset -3px -3px 6px rgba(255,255,255,.9)}
 </style>
 <style id="kartu-guru-tendik-b">
@@ -8739,7 +8739,7 @@ svg:has(.donut-ring-fill) .dd-fill{filter:url(#dd-in)}
 .dok-card .dok-row{gap:12px;justify-content:flex-start;padding:10px 14px;min-height:0}
 .dok-card .dok-row:active{background:rgba(0,0,0,.035)}
 .dok-card .dok-nama{flex:1;min-width:0}
-.dok-ikon{width:34px;height:34px;border-radius:11px;background:#dfe3e7;color:#234E4B;display:grid;place-items:center;flex-shrink:0}
+.dok-ikon{width:34px;height:34px;border-radius:11px;background:#F3ECE9;color:#234E4B;display:grid;place-items:center;flex-shrink:0}
 .dok-ikon .material-symbols-rounded{font-size:19px}
 .dok-card .dok-badge{background:#F3ECE9!important;color:#234E4B!important;font-size:12.5px;font-weight:500;gap:5px;padding:6px 11px 6px 9px}
 .dok-card .dok-badge .material-symbols-rounded{font-size:15px}
