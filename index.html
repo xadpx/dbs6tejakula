@@ -2001,6 +2001,7 @@ class="hidden premium-popup-overlay fixed inset-0 bg-black/40 backdrop-blur-sm f
         Guru & Tendik
       </h1>
 
+      <div id="dataTabWrap">
       <div id="dataTabTrack" data-no-ripple data-tab="guru" role="tablist" aria-label="Pilih kelompok">
         <span class="dt-ind" aria-hidden="true"></span>
         <button id="tabDataGuru" role="tab" aria-selected="true" onclick="switchDataTab('guru')" class="dt-tab">
@@ -2011,6 +2012,7 @@ class="hidden premium-popup-overlay fixed inset-0 bg-black/40 backdrop-blur-sm f
           <span class="material-symbols-rounded text-[13px]">badge</span>
           Tendik
         </button>
+      </div>
       </div>
 
     </div>
@@ -3679,9 +3681,13 @@ let historyTabAktif = false;
     function cekUlangTahunHariIni(){
       if(_ultahTerbuka || !Array.isArray(d) || d.length === 0) return;
       const uji = location.hash === '#tesultah';
-      // Hanya tampil saat aplikasi pertama kali dibuka. sessionStorage bertahan
-      // saat halaman di-refresh, jadi refresh tidak memunculkan popup lagi.
+      // Hanya tampil saat aplikasi pertama kali dibuka, TIDAK saat di-refresh.
+      // Dua lapis: (1) deteksi navigasi 'reload', (2) penanda sesi (sessionStorage).
       try{
+        const nav0 = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || null;
+        const adalahReload = (nav0 && nav0.type === 'reload') ||
+          (!nav0 && performance.navigation && performance.navigation.type === 1);
+        if(adalahReload){ sessionStorage.setItem('ultahSesi', '1'); return; }
         if(!uji){
           if(sessionStorage.getItem('ultahSesi') === '1') return;
           sessionStorage.setItem('ultahSesi', '1');
@@ -8159,15 +8165,25 @@ svg:has(.donut-ring-fill) .dd-fill{filter:url(#dd-in)}
 #p-home div:has(> [onclick^="bukaKategoriKesejahteraanDariBeranda"]) > div:not(:first-child) > div:first-child > .material-symbols-rounded:last-child:not(#zz):not(#zz){color:#6f625c!important;background:#F3ECE9!important;box-shadow:3px 3px 7px rgba(150,118,98,.39),-3px -3px 6px rgba(255,255,255,.85)!important}
 </style>
 <style id="tab-folder">
-/* ===== Tab Guru & Tendik: gaya map/folder (tab aktif menyatu dengan panel di bawahnya) ===== */
-#p-guru #dataTabTrack:not(#zz){position:relative;display:flex;align-items:stretch;height:46px;margin:0!important;padding:0!important;background:transparent!important;border:0!important;border-bottom:1px solid #d9cec7!important;border-radius:0!important;box-shadow:none!important}
-#p-guru .dt-ind{position:absolute;top:0;left:0;bottom:-1px;width:50%;box-sizing:border-box;border-radius:14px 14px 0 0;background:#F3ECE9;border:1px solid #d9cec7;border-bottom-color:#F3ECE9;transition:transform .6s cubic-bezier(.22,1,.36,1);will-change:transform;pointer-events:none}
-#p-guru #dataTabTrack[data-tab="tendik"] .dt-ind{transform:translate3d(100%,0,0)}
-#p-guru #dataTabTrack .dt-tab:not(#zz){position:relative;flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;font-size:15px;font-weight:700;color:#6f625c!important;transition:color .45s ease;-webkit-tap-highlight-color:transparent}
-#p-guru #dataTabTrack[data-tab="guru"] #tabDataGuru,#p-guru #dataTabTrack[data-tab="tendik"] #tabDataTendik{color:#2a2724!important}
+/* ===== Tab Guru & Tendik: segmented neumorphic (sesuai referensi) ===== */
+#dataTabWrap{display:flex;justify-content:center;padding:12px;margin:0 0 14px;background:#E7E6E2;border-radius:22px}
+#p-guru #dataTabTrack:not(#zz){position:relative;display:flex;align-items:stretch;width:250px;max-width:100%;height:46px;margin:0!important;padding:0!important;box-sizing:border-box;background:#E7E6E2!important;border:0!important;border-radius:999px!important;box-shadow:-1px -1px 1px rgba(255,255,255,.95),0 1px 1px rgba(255,255,255,.8),inset 2px 2px 4px rgba(0,0,0,.24),inset -2px -2px 4px rgba(255,255,255,.95)!important}
+#p-guru .dt-ind{position:absolute;top:1px;bottom:1px;left:1px;width:calc(50% - 1px);box-sizing:border-box;border-radius:999px;background:#EFEEEA;border:0;box-shadow:6px 2px 11px rgba(0,0,0,.22),1px 1px 2px rgba(0,0,0,.10),inset 4px 0 6px -3px rgba(0,0,0,.20),inset -1px -1px 1px rgba(255,255,255,.95),inset 0 1px 1px rgba(255,255,255,.8);transition:transform .6s cubic-bezier(.22,1,.36,1),box-shadow .6s ease;will-change:transform;pointer-events:none}
+#p-guru #dataTabTrack[data-tab="tendik"] .dt-ind{transform:translate3d(100%,0,0);box-shadow:-6px 2px 11px rgba(0,0,0,.22),-1px 1px 2px rgba(0,0,0,.10),inset -4px 0 6px -3px rgba(0,0,0,.20),inset 1px -1px 1px rgba(255,255,255,.95),inset 0 1px 1px rgba(255,255,255,.8)}
+#p-guru #dataTabTrack .dt-tab:not(#zz){position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-content:center;gap:0;min-height:0;padding:0;background:transparent!important;border:0!important;border-radius:999px!important;box-shadow:none!important;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',sans-serif;font-size:16px;font-weight:500;color:#7B7A76!important;transition:color .45s ease;-webkit-tap-highlight-color:transparent}
+#p-guru #dataTabTrack .dt-tab .material-symbols-rounded{display:none}
+#p-guru #dataTabTrack[data-tab="guru"] #tabDataGuru,#p-guru #dataTabTrack[data-tab="tendik"] #tabDataTendik{color:#000!important;font-weight:600}
 #p-guru #dataTabTrack .dt-tab:focus-visible{outline:2px solid #234E4B;outline-offset:-2px}
+@media (prefers-color-scheme: dark){
+#dataTabWrap{background:#2B2B2F}
+#p-guru #dataTabTrack:not(#zz){background:#2B2B2F!important;box-shadow:-1px -1px 1px rgba(255,255,255,.06),0 1px 1px rgba(255,255,255,.05),inset 2px 2px 4px rgba(0,0,0,.55),inset -2px -2px 4px rgba(255,255,255,.07)!important}
+#p-guru .dt-ind{background:#38383D;box-shadow:6px 2px 11px rgba(0,0,0,.5),1px 1px 2px rgba(0,0,0,.3),inset 4px 0 6px -3px rgba(0,0,0,.35),inset -1px -1px 1px rgba(255,255,255,.08),inset 0 1px 1px rgba(255,255,255,.1)}
+#p-guru #dataTabTrack[data-tab="tendik"] .dt-ind{box-shadow:-6px 2px 11px rgba(0,0,0,.5),-1px 1px 2px rgba(0,0,0,.3),inset -4px 0 6px -3px rgba(0,0,0,.35),inset 1px -1px 1px rgba(255,255,255,.08),inset 0 1px 1px rgba(255,255,255,.1)}
+#p-guru #dataTabTrack .dt-tab:not(#zz){color:#9A9A9F!important}
+#p-guru #dataTabTrack[data-tab="guru"] #tabDataGuru,#p-guru #dataTabTrack[data-tab="tendik"] #tabDataTendik{color:#fff!important}
+}
 #panelDataGuru:not(#zz),#panelDataTendik:not(#zz){padding-top:0!important}
-.dt-card{display:block;background:#F3ECE9;border:1px solid #d9cec7;border-top:0;border-radius:0 0 18px 18px;padding:14px 14px 8px}
+.dt-card{display:block;background:#F3ECE9;border:1px solid #d9cec7;border-radius:18px;padding:14px 14px 8px}
 .dt-stats{display:grid;padding:4px 0 10px}
 .dt-stat{display:flex;align-items:baseline;justify-content:center;gap:5px;padding:2px 4px;min-width:0}
 .dt-stat+.dt-stat{border-left:1px solid #e3d9d3}
@@ -8859,19 +8875,19 @@ html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz
 </style>
 <style id="ultah-kecil">
 html body #ultahOverlay:not(#zz):not(#zz){padding:20px !important}
-html body #ultahOverlay:not(#zz):not(#zz) #ultahCard{max-width:236px !important;padding:14px 12px 12px !important;border-radius:20px !important}
-html body #ultahOverlay:not(#zz):not(#zz) .ultah-x{width:28px !important;height:28px !important;top:8px !important;right:8px !important}
-html body #ultahOverlay:not(#zz):not(#zz) .ultah-x .material-symbols-rounded{font-size:16px !important}
-html body #ultahOverlay:not(#zz):not(#zz) .ultah-ikon{width:40px !important;height:40px !important;margin-bottom:6px !important}
-html body #ultahOverlay:not(#zz):not(#zz) .ultah-ikon .material-symbols-rounded{font-size:20px !important}
-html body #ultahOverlay:not(#zz):not(#zz) .ultah-judul{font-size:14px !important}
-html body #ultahOverlay:not(#zz):not(#zz) .ultah-tgl{font-size:10.5px !important}
-html body #ultahOverlay:not(#zz):not(#zz) .ultah-car{margin-top:8px !important;border-radius:14px !important}
-html body #ultahOverlay:not(#zz):not(#zz) .ultah-sl{padding:8px 14px !important;min-height:62px !important}
-html body #ultahOverlay:not(#zz):not(#zz) .ultah-n{font-size:15px !important}
-html body #ultahOverlay:not(#zz):not(#zz) .ultah-m{font-size:11.5px !important}
-html body #ultahOverlay:not(#zz):not(#zz) .ultah-dots{margin-top:8px !important}
-html body #ultahOverlay:not(#zz):not(#zz) .ultah-hint{font-size:10.5px !important;margin-top:4px !important}
+html body #ultahOverlay:not(#zz):not(#zz) #ultahCard{max-width:280px !important;padding:18px 14px 14px !important;border-radius:24px !important}
+html body #ultahOverlay:not(#zz):not(#zz) .ultah-x{width:32px !important;height:32px !important;top:9px !important;right:9px !important}
+html body #ultahOverlay:not(#zz):not(#zz) .ultah-x .material-symbols-rounded{font-size:18px !important}
+html body #ultahOverlay:not(#zz):not(#zz) .ultah-ikon{width:48px !important;height:48px !important;margin-bottom:8px !important}
+html body #ultahOverlay:not(#zz):not(#zz) .ultah-ikon .material-symbols-rounded{font-size:24px !important}
+html body #ultahOverlay:not(#zz):not(#zz) .ultah-judul{font-size:16px !important}
+html body #ultahOverlay:not(#zz):not(#zz) .ultah-tgl{font-size:12px !important}
+html body #ultahOverlay:not(#zz):not(#zz) .ultah-car{margin-top:10px !important;border-radius:16px !important}
+html body #ultahOverlay:not(#zz):not(#zz) .ultah-sl{padding:10px 18px !important;min-height:76px !important}
+html body #ultahOverlay:not(#zz):not(#zz) .ultah-n{font-size:17px !important}
+html body #ultahOverlay:not(#zz):not(#zz) .ultah-m{font-size:13px !important}
+html body #ultahOverlay:not(#zz):not(#zz) .ultah-dots{margin-top:10px !important}
+html body #ultahOverlay:not(#zz):not(#zz) .ultah-hint{font-size:11.5px !important;margin-top:5px !important}
 </style>
 </body>
 </html>
