@@ -8842,9 +8842,10 @@ html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz
 </style>
 <style id="pembatas-nama">
 /* Pembatas antar baris pada daftar yang berisi nama: garis 1px, kedua ujung memudar */
-[style*="--garis:1"],.dt-list .dt-row:not(:last-child){position:relative}
-[style*="--garis:1"]::after,.dt-list .dt-row:not(:last-child)::after{content:"";position:absolute;left:16px;right:16px;bottom:0;height:0;pointer-events:none;border-bottom:1px solid transparent;border-image:linear-gradient(90deg,rgba(172,180,191,0) 0%,#b4bcc6 30%,#b4bcc6 70%,rgba(172,180,191,0) 100%) 1}
+[style*="--garis"],.dt-list .dt-row:not(:last-child){position:relative}
+[style*="--garis"]::after,.dt-list .dt-row:not(:last-child)::after{content:"";position:absolute;left:16px;right:16px;bottom:0;height:1px;pointer-events:none;background:linear-gradient(90deg,rgba(180,188,198,0) 0%,#b4bcc6 30%,#b4bcc6 70%,rgba(180,188,198,0) 100%)}
 .dt-list .dt-row:not(:last-child)::after{left:4px;right:4px}
+html.gelap body [style*="--garis"]::after,html.gelap body .dt-list .dt-row:not(:last-child)::after{background:linear-gradient(90deg,rgba(180,188,198,0) 0%,#b4bcc6 30%,#b4bcc6 70%,rgba(180,188,198,0) 100%)}
 </style>
 <style id="kategori-grid-a">
 /* ===== Pilih Kategori (Unduh): grid 2 kolom rapi, "Semua Data" di kanan bawah (gaya ring oranye tipis) ===== */
