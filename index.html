@@ -8547,6 +8547,11 @@ svg:has(.donut-ring-fill) .dd-fill{filter:url(#dd-in)}
 #switchBulat{width:24px;height:24px;top:3px;left:3px;box-shadow:0 2px 5px rgba(90,65,50,.35)!important}
 #switchBulat.on{transform:translateX(22px)!important}
 #switchRentang:active #switchBulat.on{margin-left:-4px}
+/* Popup detail siswa/guru/tendik: geser dari samping */
+#modal{opacity:1!important;transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.8,.2)!important}
+#modal.show{transform:none;transition:transform .42s cubic-bezier(.22,1,.36,1)!important}
+#modal #modalBox{opacity:1!important;transform:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){#modal,#modal.show{transition:none!important}}
 
 #btnUnduh.unduh-goyang{animation:unduhGoyang .42s ease}
 @keyframes unduhGoyang{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
