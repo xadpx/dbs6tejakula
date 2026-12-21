@@ -8877,6 +8877,8 @@ html body #ultahOverlay:not(#zz):not(#zz) .ultah-hint{font-size:11.5px !importan
 </style>
 <style id="tema-css">
 html.gelap{color-scheme:dark}
+html.gelap body #dataTabTrack:not(#_):not(#__):not(#___):not(#____){background:#2C2624!important}
+html.gelap body #dataTabTrack>.dt-ind:not(#_):not(#__):not(#___):not(#____){background:#453D3A!important}
 html.gelap body .timbul:not(#_):not(#__):not(#___):not(#____){background-color:#3C3533!important;background-image:none!important}
 html.gelap body #heroA .hring{background:#362F2C!important}
 html.gelap body #hrg>circle[style*="--disc"]{fill:#3D3633!important}
@@ -8896,7 +8898,8 @@ function satu(c,k){var v;if(c[0]=='#'){var x=c.slice(1);if(x.length<5)x=x.replac
  if(k=='bg'){if(l<.6)return c;l=Math.max(.17,Math.min(.34,.19+(.935-l)*1.1));s=Math.min(s,.12)}
  else{if(l>.55)return c;var biru=h>200&&h<245&&l<.3;l=s>.25&&!biru?.68:Math.min(.92,1-l*.6);if(biru){h=30;s=.1}else s=Math.min(s,.45)}
  return'hsla('+h+','+s*100+'%,'+l*100+'%,'+a+')'}
-function resep(v){var L=pecah2(v);if(L.every(function(x){return /(^|\s)0(px)?\s+0(px)?\s+0(px)?(\s|$)/.test(x)}))return null;
+function resep(v){var L=pecah2(v);
+ var B=L.filter(function(x){var n=x.match(/-?[\d.]+/g);return n&&+n[2]>1});if(B.length)L=B;if(L.every(function(x){return /(^|\s)0(px)?\s+0(px)?\s+0(px)?(\s|$)/.test(x)}))return null;
  return L.every(function(x){return /inset/.test(x)})?'inset 2px 2px 5px rgba(0,0,0,.35), inset -2px -2px 5px rgba(255,255,255,.04)':'5px 5px 12px rgba(0,0,0,.4), -3px -3px 8px rgba(255,255,255,.05), inset 0 1px 0 rgba(255,255,255,.07)'}
 function pecah2(v){return v.replace(/!important/,'').split(/,(?![^(]*\))/).map(function(x){return x.replace(/(rgba?|hsla?)\([^)]*\)|#\w+/g,'').trim()})}
 function ubah(n,val){if(/^(box-shadow|--shadow|--ssh|--nv-sh|--neu-(raised|pressed).*)$/.test(n)&&!/var\(|^\s*(none|inherit|initial|unset)/.test(val)){var R=resep(val);if(R)return R+(/!important/.test(val)?' !important':'')}var k=/shadow|-sh$|ssh|flood|^filter$|--neu-(light|dark|raised|pressed)/.test(n)?'sh':/^(color|fill|stroke|caret-color|-webkit-text-fill-color)$|--.*(ink|sub|mute|text|acc|tc-)/.test(n)?'fg':'bg';
