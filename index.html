@@ -2488,12 +2488,15 @@ z-[9999]">
     (function shuffleKategoriChips(){
       const container = document.getElementById('kategoriList');
       if (!container) return;
-      const chips = Array.from(container.children);
+      // "Semua Data" tidak ikut diacak: selalu paling akhir (kolom 2, baris terbawah).
+      const semuaChip = Array.from(container.children).find(c => c.querySelector('#semuaData'));
+      const chips = Array.from(container.children).filter(c => c !== semuaChip);
       for (let i = chips.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [chips[i], chips[j]] = [chips[j], chips[i]];
       }
       chips.forEach(chip => container.appendChild(chip));
+      if (semuaChip) container.appendChild(semuaChip);
     })();
 
     // ======================================================
@@ -8924,6 +8927,8 @@ html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz
 #p-download #kategoriList .kategori-chip .si-on{display:none}
 #p-download #kategoriList .kategori-chip:has(#semuaData:checked) .si-on{display:inline-block}
 #p-download #kategoriList .kategori-chip:has(#semuaData:checked) .si-off{display:none}
+/* Posisi tetap: "Semua Data" selalu di kolom 2, baris paling bawah */
+#p-download #kategoriList .kategori-chip:has(#semuaData){grid-column:2!important;order:99!important}
 @media (max-width:380px){
   #p-download #kategoriList .kategori-chip:not(#zz):not(#zz):not(#zz):not(#zz){padding:0 10px!important;gap:6px!important}
 }
