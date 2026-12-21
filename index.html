@@ -8879,6 +8879,7 @@ html body #ultahOverlay:not(#zz):not(#zz) .ultah-hint{font-size:11.5px !importan
 #btnTema{--h:44px;position:relative;width:calc(var(--h)*1.8);height:var(--h);padding:0;border:0;border-radius:999px;margin:0 10px 0 auto;flex-shrink:0;background:#E6DCD6;box-shadow:inset 2px 2px 5px rgba(120,90,70,.3),inset -2px -2px 5px #fff;cursor:pointer}
 #btnTema span{position:absolute;top:3px;left:3px;width:calc(var(--h) - 6px);height:calc(var(--h) - 6px);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;background:#FFF8F4;color:#EA6645;box-shadow:2px 2px 5px rgba(120,90,70,.25);transition:left .25s}
 html.gelap{color-scheme:dark}
+html.gelap body .timbul:not(#_):not(#__):not(#___):not(#____){background-color:#3C3533!important;background-image:none!important}
 html.gelap body #btnTema{background:#2A2422!important;box-shadow:inset 2px 2px 5px rgba(0,0,0,.4),inset -2px -2px 5px rgba(255,255,255,.04)!important}
 html.gelap #btnTema span{left:calc(var(--h)*.8 + 3px);background:#453D3A;color:#8FD0C7;box-shadow:2px 2px 5px rgba(0,0,0,.35)}
 @media (prefers-reduced-motion:reduce){#btnTema span{transition:none}}
@@ -8902,7 +8903,7 @@ function satu(c,k){var v;if(c[0]=='#'){var x=c.slice(1);if(x.length<5)x=x.replac
  else{if(l>.55)return c;var biru=h>200&&h<245&&l<.3;l=s>.25&&!biru?.68:Math.min(.92,1-l*.6);if(biru){h=30;s=.1}else s=Math.min(s,.45)}
  return'hsla('+h+','+s*100+'%,'+l*100+'%,'+a+')'}
 function resep(v){var L=pecah2(v);if(L.every(function(x){return /(^|\s)0(px)?\s+0(px)?\s+0(px)?(\s|$)/.test(x)}))return null;
- return L.every(function(x){return /inset/.test(x)})?'inset 2px 2px 5px rgba(0,0,0,.35), inset -2px -2px 5px rgba(255,255,255,.04)':'4px 4px 10px rgba(0,0,0,.32), -3px -3px 8px rgba(255,255,255,.035)'}
+ return L.every(function(x){return /inset/.test(x)})?'inset 2px 2px 5px rgba(0,0,0,.35), inset -2px -2px 5px rgba(255,255,255,.04)':'5px 5px 12px rgba(0,0,0,.4), -3px -3px 8px rgba(255,255,255,.05), inset 0 1px 0 rgba(255,255,255,.07)'}
 function pecah2(v){return v.replace(/!important/,'').split(/,(?![^(]*\))/).map(function(x){return x.replace(/(rgba?|hsla?)\([^)]*\)|#\w+/g,'').trim()})}
 function ubah(n,val){if(/^(box-shadow|--shadow|--ssh|--nv-sh|--neu-(raised|pressed).*)$/.test(n)&&!/var\(|^\s*(none|inherit|initial|unset)/.test(val)){var R=resep(val);if(R)return R+(/!important/.test(val)?' !important':'')}var k=/shadow|-sh$|ssh|flood|^filter$|--neu-(light|dark|raised|pressed)/.test(n)?'sh':/^(color|fill|stroke|caret-color|-webkit-text-fill-color)$|--.*(ink|sub|mute|text|acc|tc-)/.test(n)?'fg':'bg';
  return val.replace(/url\([^)]*\)|#[0-9a-fA-F]{3,8}\b|rgba?\([^()]*\)|\bwhite\b(?!-)/g,function(c){return c.indexOf('url(')==0?c:satu(c,k)})}
@@ -8922,9 +8923,15 @@ function inline(e){if(e.id=='btnTema'||!e.style)return;var rec=asli.get(e)||{};
  if(Object.keys(rec).length)asli.set(e,rec)}
 function semua(el){inline(el);el.querySelectorAll('[style],[fill],[stroke],[stop-color],[flood-color]').forEach(inline)}
 function pulihkan(){asli.forEach(function(rec,e){for(var n in rec){var r=rec[n];if(n[0]=='@'){if(e.getAttribute(n.slice(1))===r.baru)e.setAttribute(n.slice(1),r.lama)}else if(e.style.getPropertyValue(n)===r.baru)e.style.setProperty(n,r.lama,r.p)}});asli.clear()}
-var t,mo=new MutationObserver(function(ms){ms.forEach(function(m){if(m.type=='attributes')inline(m.target);else m.addedNodes.forEach(function(n){if(n.nodeType==1){semua(n);if(n.tagName=='STYLE'&&n!==sheet){clearTimeout(t);t=setTimeout(bangun,50)}}else if(m.target.tagName=='STYLE'&&m.target!==sheet){clearTimeout(t);t=setTimeout(bangun,50)}})})});
+var t,mo=new MutationObserver(function(ms){nanti();ms.forEach(function(m){if(m.type=='attributes')inline(m.target);else m.addedNodes.forEach(function(n){if(n.nodeType==1){semua(n);if(n.tagName=='STYLE'&&n!==sheet){clearTimeout(t);t=setTimeout(bangun,50)}}else if(m.target.tagName=='STYLE'&&m.target!==sheet){clearTimeout(t);t=setTimeout(bangun,50)}})})});
+var tt;
+function netral(t){return (t.match(/rgba?\([^)]*\)/g)||[]).every(function(c){var v=c.match(/[\d.]+/g).map(Number),M=Math.max(v[0],v[1],v[2]);return v[3]===0||(M<90&&M-Math.min(v[0],v[1],v[2])<20)})}
+function tandai(){var g=H.classList.contains('gelap');document.querySelectorAll('.timbul').forEach(function(e){e.classList.remove('timbul')});if(!g)return;
+ document.querySelectorAll('body *').forEach(function(e){if(e.id=='btnTema')return;var c=getComputedStyle(e);if(c.boxShadow.indexOf('255, 255, 255, 0.05)')>-1&&netral(c.backgroundColor)&&netral(c.backgroundImage))e.classList.add('timbul')})}
+function nanti(){clearTimeout(tt);tt=setTimeout(tandai,150)}
 function terapkan(g){mo.disconnect();H.classList.toggle('gelap',g);
  if(g){bangun();semua(document.body);mo.observe(H,{subtree:true,childList:true,attributes:true,attributeFilter:['style','fill','stroke']})}else{pulihkan();sheet.textContent=''}
+ tandai();
  var b=document.getElementById('btnTema');if(b){b.firstChild.textContent=g?'dark_mode':'light_mode';b.setAttribute('aria-checked',g);b.setAttribute('aria-label','Mode gelap')}
  var m=document.querySelector('meta[name="theme-color"]');if(m){m.dataset.terang=m.dataset.terang||m.content;m.content=g?'#362F2C':m.dataset.terang}}
 function mulai(){sheet=document.createElement('style');sheet.id='tema-gelap';document.body.appendChild(sheet);
@@ -8932,6 +8939,7 @@ function mulai(){sheet=document.createElement('style');sheet.id='tema-gelap';doc
  if(n){var b=document.createElement('button');b.id='btnTema';b.type='button';b.setAttribute('role','switch');
  var L=document.getElementById('btnNotifUpdate');if(L&&window.ResizeObserver)new ResizeObserver(function(){if(L.offsetHeight)b.style.setProperty('--h',L.offsetHeight+'px')}).observe(L);b.innerHTML='<span class="material-symbols-rounded">light_mode</span>';n.before(b);
   b.onclick=function(){g=!g;try{localStorage.setItem(KEY,g?'gelap':'terang')}catch(e){}terapkan(g)}}
+ addEventListener('click',function(){if(g)nanti()},true);
  terapkan(g);addEventListener('load',function(){if(g)terapkan(true)})}
 if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',mulai);else mulai();
 })();
