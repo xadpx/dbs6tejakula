@@ -3601,16 +3601,29 @@ let historyTabAktif = false;
         const g = x.g, gi = x.gi;
         const sub = g.daftar.length ? (g.daftar.length + ' akun') : 'Belum ada data akun';
         const isi = g.daftar.length === 0 ? '<p style="font-size:14px;color:#64748B;margin:0 0 14px;">Belum ada data akun.</p>' : g.daftar.map((a, i) => `
-          <div class="akun-sublabel">${escHtml(a.label || ('Akun ' + (i + 1)))}</div>
+          <div class="akun-kotak"><div class="akun-kepala"><span class="akun-ikon${/belajar/i.test(a.label || '') ? ' belajar' : ''}"><span class="material-symbols-rounded" aria-hidden="true">${/belajar/i.test(a.label || '') ? 'school' : 'mail'}</span></span><span>${escHtml(a.label || ('Akun ' + (i + 1)))}</span></div>
           <div class="akun-baris"><div style="min-width:0;"><div class="akun-lbl">Email / Username</div><div class="akun-val">${escHtml(a.gmail || '-')}</div></div>
             <div class="akun-aksi"><button class="akun-btn" aria-label="Salin email atau username" onclick="salinAkunGuru(${gi},${i},'gmail')"><span id="gEmailIkon${gi}_${i}" class="material-symbols-rounded">content_copy</span></button></div></div>
           <div class="akun-baris"><div style="min-width:0;"><div class="akun-lbl">Password</div><div class="akun-val" id="gPwTeks${gi}_${i}">\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022</div></div>
             <div class="akun-aksi">
               <button class="akun-btn" aria-label="Tampilkan password" onclick="togglePasswordGuru(${gi},${i})"><span id="gPwLihat${gi}_${i}" class="material-symbols-rounded">visibility</span></button>
               <button class="akun-btn" aria-label="Salin password" onclick="salinAkunGuru(${gi},${i},'password')"><span id="gPwIkon${gi}_${i}" class="material-symbols-rounded">content_copy</span></button>
-            </div></div>`).join('');
-        return `<details class="akun-grup"><summary><span><span class="gnama">${escHtml(g.nama)}</span><span class="gsub">${sub}</span></span><span class="material-symbols-rounded akun-chev">expand_more</span></summary>${isi}</details>`;
+            </div></div></div>`).join('');
+        return `<details class="akun-grup" ontoggle="satuGuruTerbuka(this)"><summary><span><span class="gnama">${escHtml(g.nama)}</span><span class="gsub">${sub}</span></span><span class="material-symbols-rounded akun-chev">expand_more</span></summary>${isi}</details>`;
       }).join('');
+    }
+    // Hanya satu guru yang terbuka: yang lain ditutup & password-nya disembunyikan lagi.
+    function satuGuruTerbuka(el){
+      if(!el.open) return;
+      document.querySelectorAll('#akunSemuaList details.akun-grup[open]').forEach(d => {
+        if(d === el) return;
+        d.open = false;
+        d.querySelectorAll('[id^="gPwTeks"]').forEach(t => {
+          const k = t.id.slice(7).split('_');
+          sembunyikanPasswordGuru(+k[0], +k[1]);
+        });
+      });
+      requestAnimationFrame(() => el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
     }
     function salinAkunGuru(gi, i, jenis){
       const g = _akunSemua && _akunSemua[gi];
@@ -8920,6 +8933,35 @@ html.gelap body #heroA svg text{fill:#F2E9E4!important}
 html.gelap body #heroA .hring div,html.gelap body #heroA .hring span{color:#F2E9E4!important}
 html.gelap body :has(>[style*="conic-gradient"])>[style*="inset:10px"]{background:#3D3633!important}
 html.gelap #statGrid>div:not(#cardTot):not(.k-hide):not(#zz):not(#zz):not(#zz)::after{background:#3D3633 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B8ADA8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center/14px no-repeat!important;box-shadow:none!important;filter:none!important}
+</style>
+<style id="akun-guru-kartu">
+html body #sheetAkun #akunSemuaList{padding:2px 6px}
+html body #sheetAkun #akunSemuaList:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .akun-grup{background:#F3ECE9!important;box-shadow:5px 5px 12px rgba(150,118,98,.32),-4px -4px 10px rgba(255,255,255,.9)!important;border:0!important;border-radius:26px!important;margin:0 0 14px!important;padding:0 14px!important}
+html body #sheetAkun #akunSemuaList:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .akun-grup summary{min-height:74px;padding:0 6px}
+html body #sheetAkun #akunSemuaList:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .gnama{font-size:18px!important;font-weight:600!important;color:#1E293B!important}
+html body #sheetAkun #akunSemuaList:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .gsub{font-size:15px!important;color:#6f625c!important}
+html body #sheetAkun #akunSemuaList:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .akun-kotak{background:#F3ECE9;box-shadow:inset 3px 3px 8px rgba(150,118,98,.28),inset -3px -3px 8px rgba(255,255,255,.9);border-radius:22px;padding:14px 14px 6px;margin:0 0 12px}
+html body #sheetAkun #akunSemuaList:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .akun-kepala{display:flex;align-items:center;gap:14px;font-size:17px;font-weight:600;color:#1E293B;margin-bottom:8px}
+html body #sheetAkun #akunSemuaList:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .akun-ikon{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:rgba(35,78,75,.14);color:#234E4B}
+html body #sheetAkun #akunSemuaList:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .akun-ikon.belajar{background:rgba(236,103,69,.15);color:#C94A2B}
+html body #sheetAkun #akunSemuaList:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .akun-baris{padding:10px 0!important;border-bottom:1px solid #e0d4ce!important}
+html body #sheetAkun #akunSemuaList:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .akun-baris:last-child{border-bottom:0!important}
+html body #sheetAkun #akunSemuaList:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .akun-lbl{font-size:15px!important;color:#6f625c!important}
+html body #sheetAkun #akunSemuaList:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .akun-val{font-size:16px!important;font-weight:600!important;color:#1E293B!important}
+html body #sheetAkun #akunSemuaList:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .akun-btn{width:54px;height:54px;background:#F3ECE9!important;box-shadow:5px 5px 12px rgba(150,118,98,.32),-4px -4px 10px rgba(255,255,255,.9)!important;border:0!important;color:#1E293B!important}
+html.gelap body #sheetAkun #akunSemuaList:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .akun-grup{background:#362F2C!important;box-shadow:5px 5px 12px rgba(0,0,0,.38),-3px -3px 8px rgba(255,255,255,.04)!important;border:0!important;border-radius:26px!important;margin:0 0 14px!important;padding:0 14px!important}
+html.gelap body #sheetAkun #akunSemuaList:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .akun-grup summary{min-height:74px;padding:0 6px}
+html.gelap body #sheetAkun #akunSemuaList:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .gnama{font-size:18px!important;font-weight:600!important;color:#F2E9E4!important}
+html.gelap body #sheetAkun #akunSemuaList:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .gsub{font-size:15px!important;color:#B8ADA8!important}
+html.gelap body #sheetAkun #akunSemuaList:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .akun-kotak{background:#362F2C;box-shadow:inset 4px 4px 10px rgba(0,0,0,.38),inset -3px -3px 8px rgba(255,255,255,.04);border-radius:22px;padding:14px 14px 6px;margin:0 0 12px}
+html.gelap body #sheetAkun #akunSemuaList:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .akun-kepala{display:flex;align-items:center;gap:14px;font-size:17px;font-weight:600;color:#F2E9E4;margin-bottom:8px}
+html.gelap body #sheetAkun #akunSemuaList:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .akun-ikon{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:#2F4440;color:#8FC9BD}
+html.gelap body #sheetAkun #akunSemuaList:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .akun-ikon.belajar{background:#51372F;color:#F0957A}
+html.gelap body #sheetAkun #akunSemuaList:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .akun-baris{padding:10px 0!important;border-bottom:1px solid #463E3A!important}
+html.gelap body #sheetAkun #akunSemuaList:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .akun-baris:last-child{border-bottom:0!important}
+html.gelap body #sheetAkun #akunSemuaList:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .akun-lbl{font-size:15px!important;color:#B8ADA8!important}
+html.gelap body #sheetAkun #akunSemuaList:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .akun-val{font-size:16px!important;font-weight:600!important;color:#F2E9E4!important}
+html.gelap body #sheetAkun #akunSemuaList:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .akun-btn{width:54px;height:54px;background:#3C3533!important;box-shadow:5px 5px 12px rgba(0,0,0,.38),-3px -3px 8px rgba(255,255,255,.04)!important;border:0!important;color:#F2E9E4!important}
 </style>
 <script id="tema-js">
 (function(){
