@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="light only">
+  <meta name="color-scheme" content="only light">
   <meta name="theme-color" content="#F3ECE9">
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -2272,16 +2272,6 @@ Unduh Data
       <div class="sheet-head">
         <div class="sheet-judul"><span class="material-symbols-rounded">key</span><span id="akunJudulTeks">Akun Saya</span></div>
         <button type="button" class="sheet-tutup" aria-label="Tutup" onclick="tutupSheetAkun()"><span class="material-symbols-rounded">close</span></button>
-      </div>
-      <div id="temaBox">
-        <div class="tema-label">Tampilan</div>
-        <div id="temaSeg" role="radiogroup" aria-label="Tampilan" data-tema="otomatis">
-          <span class="tema-ind" aria-hidden="true"></span>
-          <button type="button" role="radio" aria-checked="false" data-v="terang" onclick="setTema('terang')">Terang</button>
-          <button type="button" role="radio" aria-checked="false" data-v="gelap" onclick="setTema('gelap')">Gelap</button>
-          <button type="button" role="radio" aria-checked="false" data-v="otomatis" onclick="setTema('otomatis')">Otomatis</button>
-        </div>
-        <div class="tema-ket">Otomatis mengikuti pengaturan tema di perangkat Anda.</div>
       </div>
       <div id="akunTab" class="akun-tabs hidden" role="tablist">
         <button type="button" class="akun-tab" data-tab="semua" role="tab" onclick="tampilTabAkun('semua')">Semua Guru</button>
@@ -8988,66 +8978,7 @@ html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz
 html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #statGrid>#cardTot>#heroA{box-sizing:border-box;padding:14px !important;border-radius:18px !important;background:#BCDAD4 !important;box-shadow:inset 4px 4px 9px rgba(0,0,0,.18),inset -3px -3px 7px rgba(255,255,255,.35) !important}
 html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #heroA .hchip,html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #heroA .hpill{color:#1E293B !important}
 html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #heroA .hpill{background:rgba(255,255,255,.55) !important;box-shadow:none !important}
-html.gelap body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #statGrid>#cardTot{background:#3C3533 !important;box-shadow:6px 6px 14px rgba(0,0,0,.45),-4px -4px 10px rgba(255,255,255,.05) !important}
-html.gelap body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #statGrid>#cardTot>#heroA{background:#2F5952 !important;box-shadow:inset 4px 4px 9px rgba(0,0,0,.35),inset -3px -3px 7px rgba(255,255,255,.08) !important}
-html.gelap body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #heroA h2,html.gelap body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #heroA .hchip,html.gelap body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #heroA .hpill{color:#F2E9E4 !important}
-html.gelap body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #heroA .hpill{background:rgba(0,0,0,.22) !important}
 </style>
-<script id="tema-js">
-(function(){
-var H=document.documentElement,asli=new Map(),sheet;
-function hsl(r,g,b){r/=255;g/=255;b/=255;var M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2,d=M-m,h=0,s=0;if(d){s=d/(1-Math.abs(2*l-1));h=60*(M==r?((g-b)/d+6)%6:M==g?(b-r)/d+2:(r-g)/d+4)}return[h,s,l]}
-function satu(c,k){var v;if(c[0]=='#'){var x=c.slice(1);if(x.length<5)x=x.replace(/./g,'$&$&');v=[0,2,4].map(function(i){return parseInt(x.substr(i,2),16)});v.push(x.length>6?parseInt(x.substr(6),16)/255:1)}else if(c=='white')v=[255,255,255,1];else v=c.replace(/^rgba?\(|\)$/g,'').split(/[, \/]+/).map(Number);
- var a=v[3]==null?1:v[3];if(!a||v.some(isNaN))return c;var t=hsl(v[0],v[1],v[2]),h=t[0],s=t[1],l=t[2];
- if(k=='sh')return l>.8?'rgba(255,255,255,'+a*.06+')':'rgba(0,0,0,'+Math.min(.55,a*.9)+')';
- if(k=='bg'){if(l<.6)return c;l=Math.max(.17,Math.min(.34,.19+(.935-l)*1.1));s=Math.min(s,.12)}
- else{if(l>.55)return c;var biru=h>200&&h<245&&l<.3;l=s>.25&&!biru?.68:Math.min(.92,1-l*.6);if(biru){h=30;s=.1}else s=Math.min(s,.45)}
- return'hsla('+h+','+s*100+'%,'+l*100+'%,'+a+')'}
-function resep(v){var L=pecah2(v);
- var B=L.filter(function(x){var n=x.match(/-?[\d.]+/g);return n&&+n[2]>1});if(B.length)L=B;if(L.every(function(x){return /(^|\s)0(px)?\s+0(px)?\s+0(px)?(\s|$)/.test(x)}))return null;
- return L.every(function(x){return /inset/.test(x)})?'inset 2px 2px 5px rgba(0,0,0,.35), inset -2px -2px 5px rgba(255,255,255,.04)':'5px 5px 12px rgba(0,0,0,.4), -3px -3px 8px rgba(255,255,255,.05), inset 0 1px 0 rgba(255,255,255,.07)'}
-function pecah2(v){return v.replace(/!important/,'').split(/,(?![^(]*\))/).map(function(x){return x.replace(/(rgba?|hsla?)\([^)]*\)|#\w+/g,'').trim()})}
-function ubah(n,val){if(/^(box-shadow|--shadow|--ssh|--nv-sh|--neu-(raised|pressed).*)$/.test(n)&&!/var\(|^\s*(none|inherit|initial|unset)/.test(val)){var R=resep(val);if(R)return R+(/!important/.test(val)?' !important':'')}var k=/shadow|-sh$|ssh|flood|^filter$|--neu-(light|dark|raised|pressed)/.test(n)?'sh':/^(color|fill|stroke|caret-color|-webkit-text-fill-color)$|--.*(ink|sub|mute|text|acc|tc-)/.test(n)?'fg':'bg';
- return val.replace(/url\([^)]*\)|#[0-9a-fA-F]{3,8}\b|rgba?\([^()]*\)|\bwhite\b(?!-)/g,function(c){return c.indexOf('url(')==0?c:satu(c,k)})}
-var WARNA=/^(color|fill|stroke|caret-color|-webkit-text-fill-color|box-shadow|text-shadow|stop-color|flood-color|filter|--.+|background(-color|-image)?|border(-(top|right|bottom|left))?(-color)?|outline(-color)?)$/;
-function pecah(t){return t.match(/(?:\([^()]*(?:\([^()]*(?:\([^()]*\))*[^()]*\))*[^()]*\)|"[^"]*"|'[^']*'|[^;])+/g)||[]}
-function aturan(list){var out='';Array.prototype.forEach.call(list,function(r){
- if(r.media&&r.cssRules){if(!/prefers-color-scheme|print/.test(r.media.mediaText))out+='@media '+r.media.mediaText+'{'+aturan(r.cssRules)+'}';return}
- if(!r.selectorText||/btnTema|\.gelap/.test(r.selectorText))return;
- var d=pecah(r.style.cssText).map(function(x){var i=x.indexOf(':'),n=x.slice(0,i).trim(),v=x.slice(i+1).trim();return WARNA.test(n)?n+':'+ubah(n,v):''}).filter(Boolean).join(';');
- if(!d)return;
- var sel=r.selectorText.split(/,(?![^(]*\))/).map(function(s){s=s.trim();return /^(:root|html)/.test(s)?s.replace(/^(:root|html)/,'$&.gelap'):'html.gelap '+s}).join(',');
- out+=sel+'{'+d+'}'});return out}
-function bangun(){var css='';Array.prototype.forEach.call(document.styleSheets,function(s){if(s.ownerNode===sheet||s.ownerNode.id=='tema-css')return;try{css+=aturan(s.cssRules)}catch(e){}});if(sheet.textContent!==css)sheet.textContent=css}
-function inline(e){if(e.id=='btnTema'||!e.style)return;var rec=asli.get(e)||{};
- Array.prototype.slice.call(e.style).forEach(function(n){if(!WARNA.test(n))return;var v=e.style.getPropertyValue(n),p=e.style.getPropertyPriority(n);if(rec[n]&&rec[n].baru===v)return;var b=ubah(n,v);if(b===v)return;e.style.setProperty(n,b,p);rec[n]={lama:v,baru:e.style.getPropertyValue(n),p:p}});
- ['fill','stroke','stop-color','flood-color'].forEach(function(n){var v=e.getAttribute(n),key='@'+n;if(!v||(rec[key]&&rec[key].baru===v))return;var b=ubah(n=='stop-color'?'color':n,v);if(b===v)return;e.setAttribute(n,b);rec[key]={lama:v,baru:b}});
- if(Object.keys(rec).length)asli.set(e,rec)}
-function semua(el){inline(el);el.querySelectorAll('[style],[fill],[stroke],[stop-color],[flood-color]').forEach(inline)}
-function pulihkan(){asli.forEach(function(rec,e){for(var n in rec){var r=rec[n];if(n[0]=='@'){if(e.getAttribute(n.slice(1))===r.baru)e.setAttribute(n.slice(1),r.lama)}else if(e.style.getPropertyValue(n)===r.baru)e.style.setProperty(n,r.lama,r.p)}});asli.clear()}
-var t,mo=new MutationObserver(function(ms){nanti();ms.forEach(function(m){if(m.type=='attributes')inline(m.target);else m.addedNodes.forEach(function(n){if(n.nodeType==1){semua(n);if(n.tagName=='STYLE'&&n!==sheet){clearTimeout(t);t=setTimeout(bangun,50)}}else if(m.target.tagName=='STYLE'&&m.target!==sheet){clearTimeout(t);t=setTimeout(bangun,50)}})})});
-var tt;
-function netral(t){return (t.match(/rgba?\([^)]*\)/g)||[]).every(function(c){var v=c.match(/[\d.]+/g).map(Number),M=Math.max(v[0],v[1],v[2]);return v[3]===0||(M<90&&M-Math.min(v[0],v[1],v[2])<20)})}
-function tandai(){var g=H.classList.contains('gelap');document.querySelectorAll('.timbul').forEach(function(e){e.classList.remove('timbul')});if(!g)return;
- document.querySelectorAll('body *').forEach(function(e){if(e.id=='btnTema')return;var c=getComputedStyle(e);if(c.boxShadow.indexOf('255, 255, 255, 0.05)')>-1&&netral(c.backgroundColor)&&netral(c.backgroundImage))e.classList.add('timbul')})}
-function nanti(){clearTimeout(tt);tt=setTimeout(tandai,150)}
-function terapkan(g){mo.disconnect();H.classList.toggle('gelap',g);
- if(g){bangun();semua(document.body);mo.observe(H,{subtree:true,childList:true,attributes:true,attributeFilter:['style','fill','stroke']})}else{pulihkan();sheet.textContent=''}
- tandai();
- var m=document.querySelector('meta[name="theme-color"]');if(m){m.dataset.terang=m.dataset.terang||m.content;m.content=g?'#362F2C':m.dataset.terang}}
-function mulai(){sheet=document.createElement('style');sheet.id='tema-gelap';document.body.appendChild(sheet);
- var mq=window.matchMedia('(prefers-color-scheme: dark)');
- function pref(){try{var p=localStorage.getItem('tema');return p=='terang'||p=='gelap'?p:'otomatis'}catch(e){return 'otomatis'}}
- function gelap(){var p=pref();return p=='gelap'||(p=='otomatis'&&mq.matches)}
- function ui(){var p=pref(),s=document.getElementById('temaSeg');if(!s)return;s.setAttribute('data-tema',p);s.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-checked',b.getAttribute('data-v')==p?'true':'false')})}
- function ikut(){terapkan(gelap());ui()}
- window.setTema=function(m){try{localStorage.setItem('tema',m)}catch(e){}ikut()};
- addEventListener('click',function(){if(gelap())nanti()},true);
- function osBerubah(){if(pref()=='otomatis')ikut()}
- if(mq.addEventListener)mq.addEventListener('change',osBerubah);else mq.addListener(osBerubah);
- ikut();addEventListener('load',function(){if(gelap())ikut()})}
-if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',mulai);else mulai();
-})();
-</script>
+<style id="terang-saja">:root,html{color-scheme:only light !important}</style>
 </body>
 </html>
