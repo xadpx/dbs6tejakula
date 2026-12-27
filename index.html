@@ -5110,6 +5110,7 @@ function unduhBerkasBiasa(berkas){
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(href), 4000);
+  showToast('Berkas diunduh', 1800);
 }
 // ===== Pratinjau dokumen: foto bisa ditekan lama untuk menu Simpan bawaan perangkat =====
 let _berkasPreview = null, _urlPreview = null;
@@ -5508,9 +5509,9 @@ Status Anak: ${r[14]}`;
       const teks = buatTeksDetail();
       if(!teks) return;
       try{
-        await navigator.clipboard.writeText(teks);
+        await navigator.clipboard.writeText(teks); showToast('Data siswa disalin', 1800);
       }catch(err){
-        console.error('Gagal menyalin data siswa:', err);
+        console.error('Gagal menyalin data siswa:', err); showToast('Gagal menyalin, coba lagi', 2500);
       }
     }
 
@@ -5522,13 +5523,13 @@ Status Anak: ${r[14]}`;
         try{
           await navigator.share({ text: teks });
         }catch(err){
-          console.error('Gagal membagikan data siswa:', err);
+          console.error('Gagal membagikan data siswa:', err); if(!(err && err.name === 'AbortError')) showToast('Gagal membagikan, coba lagi', 2500);
         }
       }else{
         try{
-          await navigator.clipboard.writeText(teks);
+          await navigator.clipboard.writeText(teks); showToast('Data siswa disalin', 1800);
         }catch(err){
-          console.error('Gagal menyalin data siswa:', err);
+          console.error('Gagal menyalin data siswa:', err); showToast('Gagal menyalin, coba lagi', 2500);
         }
       }
     }
@@ -5560,7 +5561,7 @@ Status Anak: ${r[14]}`;
 
   }catch(err){
 
-    console.error(err);
+    console.error(err); showToast('Gagal menyalin, coba lagi', 2500);
 
   }
 
@@ -6589,6 +6590,7 @@ function setNavDisabled(disabled){
     link.download = namaFile;
     link.href = canvasAkhir.toDataURL("image/jpeg", 0.95);
     link.click();
+    showToast('Gambar diunduh', 1800);
 
   } catch(err) {
     console.error(err);
@@ -7955,7 +7957,7 @@ html.gelap{--hero:linear-gradient(135deg,rgba(122,125,224,.3),rgba(35,78,75,.12)
   if(!grid||!card||!Le||!Pe)return;
   Array.prototype.forEach.call(grid.children,function(c){if(c!==card&&/Rombel/.test(c.textContent||''))c.classList.add('k-hide')});
   var h=document.createElement('div');h.id='heroA';
-  h.innerHTML='<div><div class="hchip">Dashboard</div><h2>SD Negeri 6 Tejakula</h2><div class="hpill" id="hPill" hidden><span class="material-symbols-rounded" aria-hidden="true">sync</span><span id="hPillTeks"></span></div></div><div class="hring"><svg id="hrg" viewBox="0 0 100 100"></svg><div class="hc"><strong id="hN">–</strong><span>siswa</span></div></div><div class="dstat"><div><strong id="dsN">–</strong><span>Siswa</span></div><div><strong id="dsR">–</strong><span>Rombel</span></div></div>';
+  h.innerHTML='<div><div class="hchip">Dashboard</div><h2>SD Negeri 6 Tejakula</h2><div class="hpill" id="hPill" hidden><span class="material-symbols-rounded" aria-hidden="true">sync</span><span id="hPillTeks"></span></div></div><div class="hring"><svg id="hrg" viewBox="0 0 100 100"></svg><div class="hc"><strong id="hN">–</strong><span>siswa</span></div></div><div class="dstat" role="button" tabindex="0" aria-label="Buka Detail Rombel" style="cursor:pointer" onclick="bukaDataRombelDariBeranda()" onkeydown="if(event.key===&quot;Enter&quot;)bukaDataRombelDariBeranda()"><div><strong id="dsN">–</strong><span>Siswa</span></div><div><strong id="dsR">–</strong><span>Rombel</span></div></div>';
   card.appendChild(h);
   var BLN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
   window.perbaruiPillHero=function(){
