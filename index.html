@@ -5539,23 +5539,29 @@ Status Anak: ${r[14]}`;
   try{
 
     await navigator.clipboard.writeText(teks);
-    showToast(`${labelToast} disalin`, 1800);
+    
 
     const icon = document.getElementById(iconId);
+
+    if(!icon) showToast(`${labelToast} disalin`, 1800);
 
     if(icon){
 
       icon.textContent = "check";
+      const tombol = icon.closest('button,[role="button"],[onclick]') || icon.parentElement;
+      tombol.classList.add('tersalin');
+      clearTimeout(tombol._tSalin);
       icon.classList.remove("text-gray-600");
       icon.classList.add("text-green-600");
 
-      setTimeout(function(){
+      tombol._tSalin = setTimeout(function(){
+        tombol.classList.remove('tersalin');
 
         icon.textContent = "content_copy";
         icon.classList.remove("text-green-600");
         icon.classList.add("text-gray-600");
 
-      },1000);
+      },2000);
 
     }
 
@@ -9041,6 +9047,12 @@ html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz
 html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #kelasSayaCard{grid-area:3/2/4/-1 !important;margin:0 !important}
 html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #homeNormalContent>div:first-child>div:has(>[onclick^="bukaKategoriKesejahteraanDariBeranda"]){grid-area:4/2/5/-1 !important;gap:14px !important}
 }
+</style>
+<style id="notif-tombol">
+html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) .tersalin{width:auto !important;min-width:max-content !important;flex:0 0 auto !important;padding:0 12px !important;gap:6px;display:inline-flex !important;align-items:center;justify-content:center;border-radius:999px !important;background:#234E4B !important;color:#fff !important}
+html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) .tersalin .material-symbols-rounded{color:#fff !important}
+html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) .tersalin::after{content:"Tersalin";font-family:Manrope,Inter,sans-serif !important;font-size:13px;font-weight:600;line-height:1;white-space:nowrap}
+html body .material-symbols-rounded.tersalin{padding:4px 10px !important}
 </style>
 <style id="terang-saja">:root,html{color-scheme:only light !important}</style>
 <script>requestAnimationFrame(function(){var e=document.getElementById('anti-kilat');if(e)e.remove()})</script>
