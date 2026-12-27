@@ -18,7 +18,9 @@
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
   <link rel="preconnect" href="https://cdn.tailwindcss.com">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <style id="anti-kilat">html{background:#F3ECE9}body{visibility:hidden !important}</style>
+<script>setTimeout(function(){var e=document.getElementById('anti-kilat');if(e)e.remove()},4000)</script>
+<script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -7843,7 +7845,7 @@ body,button,input,select,textarea{font-family:'Plus Jakarta Sans','Inter',sans-s
   function draw(){
     var d=window.rombelData; if(!d||!d.length)return;
     var v=d.map(function(r){return r.L+r.P}),n=d.length,tot=v.reduce(function(a,b){return a+b},0);
-    var W=360,pl=28,pr=28,base=150,top=48,hi=Math.max.apply(0,v),mn=Math.min.apply(0,v);
+    var lebar=window.matchMedia('(min-width:1024px)').matches,W=lebar?620:360,pl=28,pr=28,base=150,top=48,hi=Math.max.apply(0,v),mn=Math.min.apply(0,v);
     var lo=hi===mn?0:Math.max(0,hi-(hi-mn)*1.9),pts=v.map(function(x,i){return[n===1?W/2:pl+i*(W-pl-pr)/(n-1),base-((x-lo)/((hi-lo)||1))*(base-top)]});
     var dd='M'+pts[0][0]+','+pts[0][1];
     for(var i=0;i<n-1;i++){var p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
@@ -7852,10 +7854,12 @@ body,button,input,select,textarea{font-family:'Plus Jakarta Sans','Inter',sans-s
     var s='<defs><linearGradient id="chG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--acc);stop-opacity:.28"/><stop offset="1" style="stop-color:var(--acc);stop-opacity:0"/></linearGradient></defs>';
     s+='<path d="'+dd+' L'+pts[n-1][0]+','+base+' L'+pts[0][0]+','+base+' Z" fill="url(#chG)"/>';
     pts.forEach(function(p){s+='<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+p[0]+'" y2="'+(base+5)+'" style="stroke:var(--mute)" stroke-opacity=".5" stroke-dasharray="3 3"/>'});
-    s+='<line x1="8" y1="'+base+'" x2="352" y2="'+base+'" style="stroke:var(--mute)" stroke-opacity=".35"/>';
+    s+='<line x1="8" y1="'+base+'" x2="'+(W-8)+'" y2="'+base+'" style="stroke:var(--mute)" stroke-opacity=".35"/>';
     s+='<path d="'+dd+'" fill="none" style="stroke:var(--acc)" stroke-width="3" stroke-linecap="round"/>';
     pts.forEach(function(p,i){s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5.5" fill="#fff" style="stroke:var(--acc)" stroke-width="3"/><text x="'+p[0]+'" y="'+(p[1]-14)+'" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--ink)">'+v[i]+'</text><text x="'+p[0]+'" y="'+(base+24)+'" text-anchor="middle" font-size="11" style="fill:var(--mute)">'+lab(d[i].kelas)+'</text>'});
+    document.getElementById('chartSvg').setAttribute('viewBox','0 0 '+W+' 200');
     document.getElementById('chartSvg').innerHTML=s;
+    var dn=document.getElementById('dsN'),dr=document.getElementById('dsR');if(dn)dn.textContent=tot;if(dr)dr.textContent=n;
     document.getElementById('chBadge').textContent=n+' Rombel';
     document.getElementById('chTot').textContent=tot;
     var mi=v.indexOf(hi);document.getElementById('chTop').textContent=lab(d[mi].kelas);
@@ -7864,6 +7868,7 @@ body,button,input,select,textarea{font-family:'Plus Jakarta Sans','Inter',sans-s
   var t=document.getElementById('subtitleRombel');
   if(t)new MutationObserver(draw).observe(t,{childList:true,characterData:true,subtree:true});
   draw();
+  window.matchMedia('(min-width:1024px)').addEventListener('change',draw);
 })();
 </script>
 <style id="restyle-glass">
@@ -7950,7 +7955,7 @@ html.gelap{--hero:linear-gradient(135deg,rgba(122,125,224,.3),rgba(35,78,75,.12)
   if(!grid||!card||!Le||!Pe)return;
   Array.prototype.forEach.call(grid.children,function(c){if(c!==card&&/Rombel/.test(c.textContent||''))c.classList.add('k-hide')});
   var h=document.createElement('div');h.id='heroA';
-  h.innerHTML='<div><div class="hchip">Dashboard</div><h2>SD Negeri 6 Tejakula</h2><div class="hpill" id="hPill" hidden><span class="material-symbols-rounded" aria-hidden="true">sync</span><span id="hPillTeks"></span></div></div><div class="hring"><svg id="hrg" viewBox="0 0 100 100"></svg><div class="hc"><strong id="hN">–</strong><span>siswa</span></div></div>';
+  h.innerHTML='<div><div class="hchip">Dashboard</div><h2>SD Negeri 6 Tejakula</h2><div class="hpill" id="hPill" hidden><span class="material-symbols-rounded" aria-hidden="true">sync</span><span id="hPillTeks"></span></div></div><div class="hring"><svg id="hrg" viewBox="0 0 100 100"></svg><div class="hc"><strong id="hN">–</strong><span>siswa</span></div></div><div class="dstat"><div><strong id="dsN">–</strong><span>Siswa</span></div><div><strong id="dsR">–</strong><span>Rombel</span></div></div>';
   card.appendChild(h);
   var BLN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
   window.perbaruiPillHero=function(){
@@ -9014,6 +9019,28 @@ html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz
 html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #homeNormalContent>div:first-child>div:has(>[onclick^="bukaKategoriKesejahteraanDariBeranda"]){grid-area:4/2/auto/4;grid-template-columns:minmax(0,1fr) !important;align-content:start;gap:16px !important;margin:0 !important}
 }
 </style>
+<style id="desktop2">
+html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #heroA .dstat{display:none}
+@media (min-width:1024px){
+html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #p-home{max-width:1080px !important;width:min(1080px, calc(100% - 220px)) !important;margin-left:calc(220px + max(0px, (100% - 220px - 1080px) / 2)) !important;padding:16px 32px 24px !important}
+html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #homeNormalContent>div:first-child{grid-template-columns:minmax(0,3.8fr) minmax(0,1fr) minmax(0,1fr) !important;grid-template-rows:auto auto auto auto 1fr;column-gap:16px !important;row-gap:14px !important;align-items:stretch !important}
+html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #statGrid>#cardTot{grid-area:1/1/2/-1 !important}
+html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #statGrid>#cardTot>#heroA{display:flex !important;align-items:center;gap:24px;min-height:0 !important;padding:16px 28px !important}
+html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #heroA>div:first-child{flex:1}
+html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #heroA .hring{display:none !important}
+html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #heroA .dstat{display:flex;gap:28px;text-align:center;color:#1E293B}
+html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #heroA .dstat strong{display:block;font-size:30px;font-weight:600;line-height:1.2}
+html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #heroA .dstat span{font-size:12px}
+html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #homeNormalContent .secT,html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #homeNormalContent>div:first-child>div:has(>.secP){display:none !important}
+html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #chartCard{grid-area:2/1/6/2 !important;margin:0 !important;align-self:start}
+html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #chartSvg{width:100% !important;height:auto !important;max-height:240px}
+html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #statGrid>div:nth-child(3):not(.k-hide){grid-area:2/2 !important;margin:0 !important;min-height:0 !important}
+html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #statGrid>div:nth-child(4):not(.k-hide){grid-area:2/3 !important;margin:0 !important;min-height:0 !important}
+html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #kelasSayaCard{grid-area:3/2/4/-1 !important;margin:0 !important}
+html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #homeNormalContent>div:first-child>div:has(>[onclick^="bukaKategoriKesejahteraanDariBeranda"]){grid-area:4/2/5/-1 !important;gap:14px !important}
+}
+</style>
 <style id="terang-saja">:root,html{color-scheme:only light !important}</style>
+<script>requestAnimationFrame(function(){var e=document.getElementById('anti-kilat');if(e)e.remove()})</script>
 </body>
 </html>
