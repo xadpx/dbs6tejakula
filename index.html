@@ -1712,7 +1712,7 @@ input::placeholder{color:#64748B !important;opacity:1}
       try{ sudahLogin = !!localStorage.getItem('guruLogin'); }catch(e){}
       var css = sudahLogin
         ? '#p-login{display:none!important}'
-        : '#p-home{display:none!important} nav{display:none!important}';
+        : '#p-home{display:none!important} nav{display:none!important} html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #bottomNav{display:none!important}';
       var style = document.createElement('style');
       style.id = 'antiFlashLogin';
       style.textContent = css;
@@ -9100,6 +9100,10 @@ html.gelap body #sheetAkun #akunSayaList:not(#_):not(#_):not(#_):not(#_):not(#_)
 html.gelap body #sheetAkun #akunSayaList:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .akun-btn{width:40px;height:40px;background:#3C3533!important;box-shadow:5px 5px 12px rgba(0,0,0,.38),-2px -2px 6px rgba(255,255,255,0.04)!important;border:0!important;color:#F2E9E4!important}
 html body #sheetAkun #akunSayaList .akun-kt{padding:12px 14px!important}
 html body #sheetAkun #akunSayaList .akun-kt .akun-kotak{margin:0}
+</style>
+
+<style id="nav-sembunyi-login">
+html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #bottomNav.hidden{display:none!important}
 </style>
 </body>
 </html>
