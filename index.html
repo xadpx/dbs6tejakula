@@ -5553,7 +5553,7 @@ Status Anak: ${r[14]}`;
       const tombol = icon.closest('button,[role="button"],[onclick]') || icon.parentElement;
       tombol.classList.add('tersalin','memuat');
       clearTimeout(tombol._tMuat);
-      tombol._tMuat = setTimeout(function(){ tombol.classList.remove('memuat'); },1000);
+      tombol._tMuat = setTimeout(function(){ tombol.classList.remove('memuat'); },400);
       clearTimeout(tombol._tSalin);
       icon.classList.remove("text-gray-600");
       icon.classList.add("text-green-600");
@@ -9063,9 +9063,9 @@ html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz
 </style>
 <style id="centang-putar">
 @keyframes putarMuat{from{transform:rotate(0) scale(var(--sk))}to{transform:rotate(360deg) scale(var(--sk))}}
-html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) .tersalin{--sk:.65;transform:scale(var(--sk));box-shadow:0 0 0 4px rgba(35,78,75,.18) !important}
-html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) .salin-detail.tersalin{--sk:.73}
-html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) .tersalin.memuat{box-sizing:border-box !important;background:transparent !important;color:transparent !important;border:3px solid rgba(35,78,75,.2) !important;border-top-color:#234E4B !important;box-shadow:none !important;animation:putarMuat .7s linear infinite}
+html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) .tersalin{--sk:.5;transform:scale(var(--sk));box-shadow:0 0 0 4px rgba(35,78,75,.18) !important}
+html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) .salin-detail.tersalin{--sk:.58}
+html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) .tersalin.memuat{box-sizing:border-box !important;background:transparent !important;color:transparent !important;border:3px solid rgba(35,78,75,.2) !important;border-top-color:#234E4B !important;box-shadow:none !important;animation:putarMuat .4s linear 1}
 html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) .tersalin.memuat .material-symbols-rounded{color:transparent !important}
 </style>
 <style id="terang-saja">:root,html{color-scheme:only light !important}</style>
