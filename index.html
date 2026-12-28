@@ -3472,6 +3472,30 @@ let historyTabAktif = false;
       ['#C6D9DB','#21545C','#ADC6C9','62,154,166'],
       ['#D6DBC3','#41521F','#BFC7A5','132,163,62']
     ];
+    // ===== ATUR WARNA AKUN DI SINI =====
+    // Tulis kata dari nama akun (huruf kecil) lalu nama warnanya. Cukup sebagian nama:
+    // 'coretax' sudah cocok untuk "Coretax Pajak", "Akun Coretax", dan sebagainya.
+    // Warna yang tersedia: hijau, oranye, biru, ungu, kuning, merah muda, tosca, zaitun
+    // (boleh juga angka 1 sampai 8 sesuai urutan itu).
+    // Akun yang tidak cocok dengan daftar ini mendapat warna otomatis.
+    const WARNA_AKUN_TETAP = {
+      'pribadi': 'biru',
+      'belajar': 'hijau',
+      'myasn': 'merah muda',
+      'ptkdatadik': 'ungu',
+      'datadik': 'ungu',
+      'infogtk': 'ungu',
+      'coretax': 'kuning'
+    };
+    const NAMA_WARNA_AKUN = ['hijau','oranye','biru','ungu','kuning','merah muda','tosca','zaitun'];
+    function warnaTetapAkun(nama){
+      const kunci = Object.keys(WARNA_AKUN_TETAP).sort((x, y) => y.length - x.length);
+      const cocok = kunci.filter(k => nama === k).concat(kunci.filter(k => nama.indexOf(k) !== -1))[0];
+      if(cocok === undefined) return -1;
+      const v = WARNA_AKUN_TETAP[cocok];
+      if(typeof v === 'number') return (v >= 1 && v <= PALET_AKUN.length) ? v - 1 : -1;
+      return NAMA_WARNA_AKUN.indexOf(String(v).trim().toLowerCase());
+    }
     // Mengembalikan daftar indeks warna untuk sebuah daftar akun.
     // "Pribadi" selalu hijau, "Belajar" selalu oranye; sisanya dari nama (tetap),
     // dan dalam satu daftar diusahakan tidak ada warna yang sama.
@@ -3480,7 +3504,7 @@ let historyTabAktif = false;
       daftar.forEach(x => {
         const nama = String((x && x.label) || '').trim().toLowerCase();
         let k = -1;
-        if(/pribadi/.test(nama)) k = 0; else if(/belajar/.test(nama)) k = 1;
+        k = warnaTetapAkun(nama);
         if(k >= 0) dipakai[k] = true;
         hasil.push(k);
       });
