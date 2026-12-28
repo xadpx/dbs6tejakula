@@ -3461,6 +3461,48 @@ let historyTabAktif = false;
     function escHtml(t){
       return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     }
+    // ===== Warna label akun (Kalem A): tiap nama akun punya warna tetap =====
+    const PALET_AKUN = [
+      ['#C9D8D0','#1F4A41','#B2C5BA','62,138,117'],
+      ['#E6CFC4','#7A3519','#D6B8A8','217,112,63'],
+      ['#CDD2E3','#2F3F78','#B5BCD3','94,120,212'],
+      ['#DACFE0','#552F6B','#C6B7D0','160,107,191'],
+      ['#E6DABD','#5E4410','#D3C39C','201,162,58'],
+      ['#E4CCD4','#6E2B46','#D2B2BE','204,108,144'],
+      ['#C6D9DB','#21545C','#ADC6C9','62,154,166'],
+      ['#D6DBC3','#41521F','#BFC7A5','132,163,62']
+    ];
+    // Mengembalikan daftar indeks warna untuk sebuah daftar akun.
+    // "Pribadi" selalu hijau, "Belajar" selalu oranye; sisanya dari nama (tetap),
+    // dan dalam satu daftar diusahakan tidak ada warna yang sama.
+    function indeksWarnaAkun(daftar){
+      const dipakai = {}, hasil = [];
+      daftar.forEach(x => {
+        const nama = String((x && x.label) || '').trim().toLowerCase();
+        let k = -1;
+        if(/pribadi/.test(nama)) k = 0; else if(/belajar/.test(nama)) k = 1;
+        if(k >= 0) dipakai[k] = true;
+        hasil.push(k);
+      });
+      daftar.forEach((x, i) => {
+        if(hasil[i] >= 0) return;
+        const nama = String((x && x.label) || '').trim().toLowerCase();
+        let h = 0;
+        for(let c = 0; c < nama.length; c++) h = (h * 31 + nama.charCodeAt(c)) >>> 0;
+        let k = 2 + (h % (PALET_AKUN.length - 2));
+        for(let t = 0; t < PALET_AKUN.length - 2 && dipakai[k]; t++) k = 2 + ((k - 1) % (PALET_AKUN.length - 2));
+        dipakai[k] = true;
+        hasil[i] = k;
+      });
+      return hasil;
+    }
+    function gayaWarnaAkun(k){
+      const c = PALET_AKUN[k] || PALET_AKUN[0];
+      return '--a-bg:' + c[0] + ';--a-tx:' + c[1] + ';--a-br:' + c[2] + ';--a-bgd:rgba(' + c[3] + ',.26);--a-txd:' + c[0] + ';--a-brd:rgba(' + c[3] + ',.5);';
+    }
+    function kepalaAkunHTML(label, k, belajar){
+      return '<div class="akun-kepala"><span class="akun-ikon akun-warna" style="' + gayaWarnaAkun(k) + '"><span class="material-symbols-rounded" aria-hidden="true">' + (belajar ? 'school' : 'mail') + '</span></span><span class="akun-pil akun-warna" style="' + gayaWarnaAkun(k) + '">' + escHtml(label) + '</span></div>';
+    }
     function muatAkunSaya(){
       const area = document.getElementById('akunKonten');
       if(!area || !window.guruAktif) return;
@@ -3484,11 +3526,12 @@ let historyTabAktif = false;
             return;
           }
           _daftarAkunSaya = daftar;
+          const _warnaAkun = indeksWarnaAkun(daftar);
           area.innerHTML = '<div id="akunSayaList">' + daftar.map((x, i) => {
             const belajar = /belajar/i.test(x.label || '');
             return `
             <div class="akun-kt"><div class="akun-kotak">
-              <div class="akun-kepala"><span class="akun-ikon${belajar ? ' belajar' : ''}"><span class="material-symbols-rounded" aria-hidden="true">${belajar ? 'school' : 'mail'}</span></span><span>${escHtml(x.label || ('Akun ' + (i + 1)))}</span></div>
+              ${kepalaAkunHTML(x.label || ('Akun ' + (i + 1)), _warnaAkun[i], belajar)}
               <div class="akun-baris"><div style="min-width:0;"><div class="akun-lbl">Email / Username</div><div class="akun-val">${escHtml(x.gmail || '-')}</div></div>
                 <div class="akun-aksi"><button class="akun-btn" aria-label="Salin email atau username" onclick="salinAkunSaya(${i}, 'gmail')"><span id="copyEmailAkun${i}" class="material-symbols-rounded">content_copy</span></button></div></div>
               <div class="akun-baris"><div style="min-width:0;"><div class="akun-lbl">Password</div><div class="akun-val" id="akunPwTeks${i}">••••••••••</div></div>
@@ -3595,8 +3638,9 @@ let historyTabAktif = false;
       box.innerHTML = cocok.map(x => {
         const g = x.g, gi = x.gi;
         const sub = g.daftar.length ? (g.daftar.length + ' akun') : 'Belum ada data akun';
+        const _warnaAdmin = indeksWarnaAkun(g.daftar);
         const isi = g.daftar.length === 0 ? '<p style="font-size:14px;color:#64748B;margin:0 0 14px;">Belum ada data akun.</p>' : g.daftar.map((a, i) => `
-          <div class="akun-kotak"><div class="akun-kepala"><span class="akun-ikon${/belajar/i.test(a.label || '') ? ' belajar' : ''}"><span class="material-symbols-rounded" aria-hidden="true">${/belajar/i.test(a.label || '') ? 'school' : 'mail'}</span></span><span>${escHtml(a.label || ('Akun ' + (i + 1)))}</span></div>
+          <div class="akun-kotak">${kepalaAkunHTML(a.label || ('Akun ' + (i + 1)), _warnaAdmin[i], /belajar/i.test(a.label || ''))}
           <div class="akun-baris"><div style="min-width:0;"><div class="akun-lbl">Email / Username</div><div class="akun-val">${escHtml(a.gmail || '-')}</div></div>
             <div class="akun-aksi"><button class="akun-btn" aria-label="Salin email atau username" onclick="salinAkunGuru(${gi},${i},'gmail')"><span id="gEmailIkon${gi}_${i}" class="material-symbols-rounded">content_copy</span></button></div></div>
           <div class="akun-baris"><div style="min-width:0;"><div class="akun-lbl">Password</div><div class="akun-val" id="gPwTeks${gi}_${i}">\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022</div></div>
@@ -9104,6 +9148,13 @@ html body #sheetAkun #akunSayaList .akun-kt .akun-kotak{margin:0}
 
 <style id="nav-sembunyi-login">
 html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #bottomNav.hidden{display:none!important}
+</style>
+
+<style id="warna-label-akun">
+html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .akun-warna.akun-ikon{background:var(--a-bg)!important;color:var(--a-tx)!important;box-shadow:inset 0 0 0 1px var(--a-br)!important}
+html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .akun-pil.akun-warna{display:inline-block;font-size:13px;font-weight:600;line-height:1.3;padding:5px 12px;border-radius:999px;background:var(--a-bg)!important;color:var(--a-tx)!important;box-shadow:inset 0 0 0 1px var(--a-br)!important}
+html.gelap body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .akun-warna.akun-ikon,html.gelap body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .akun-pil.akun-warna{background:var(--a-bgd)!important;color:var(--a-txd)!important;box-shadow:inset 0 0 0 1px var(--a-brd)!important}
+html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #sheetAkun .akun-kepala{gap:12px}
 </style>
 </body>
 </html>
