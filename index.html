@@ -9192,6 +9192,10 @@ html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_
 body.mode-anda #p-download>:not(#andaView){display:none!important}
 body.mode-anda #p-download #andaView{display:block;position:absolute;inset:0;overflow-y:auto;background:#F3ECE9;color:#1E293B;padding:20px 16px calc(112px + env(safe-area-inset-bottom,0px))}
 .an-wrap{max-width:520px;margin:0 auto}
+.an-chip input{position:absolute;opacity:0}
+.an-chip span{display:flex;align-items:center;height:44px;padding:0 14px;border:1px solid #BFAFA6;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer}
+.an-chip input:checked+span{background:#234E4B;border-color:#234E4B;color:#fff}
+.an-chip input:focus-visible+span{outline:2px solid #234E4B;outline-offset:2px}
 .an-bulat{width:48px;height:48px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#234E4B;font-weight:700;background:#F3ECE9;box-shadow:4px 4px 9px rgba(150,118,98,.23),-4px -4px 9px #fff}
 .an-tabs{display:flex;border-bottom:1px solid #E6DAD4;margin:12px 0}
 .an-tabs button{flex:1;height:46px;font-size:15px;color:#5F5550;border-bottom:3px solid transparent}
@@ -9237,7 +9241,7 @@ function renderAnda(){
     <div id="anIsi"></div></div>`;
   const isi = document.getElementById('anIsi');
   if(anTab === 'dokumen'){
-    isi.innerHTML = [['nik','KTP'],['nuptk','NUPTK'],['npwp','NPWP'],['rekening','Rekening']].map(x => `<div class="an-baris"><b>${x[1]}</b><button class="an-aksi" onclick="unduhSaya('${x[0]}',this)">Unduh</button></div>`).join('');
+    isi.innerHTML = '<h3 style="font-weight:700;margin-top:10px">Identitas</h3>' + [['nik','KTP'],['nuptk','NUPTK'],['npwp','NPWP'],['rekening','Rekening']].map(x => `<div class="an-baris"><b>${x[1]}</b><button class="an-aksi" onclick="unduhSaya('${x[0]}',this)">Unduh</button></div>`).join('');
   }else if(anTab === 'lainnya'){
     isi.innerHTML = Object.entries(TAUTAN).map(([k, l]) => `<h3 style="font-weight:700;margin-top:14px">${k}</h3>` + l.map(([n, u]) => `<div class="an-baris" style="display:block"><b>${n}</b><br>${u ? `<a class="an-aksi" href="${escHtml(u)}" target="_blank" rel="noopener">${escHtml(u)}</a>` : '<span class="an-kecil">Alamat belum diisi</span>'}</div>`).join('')).join('');
   }else muatAkunAnda(isi);
@@ -9273,8 +9277,8 @@ function menuAnda(){
 function renderKelasUnduh(kelas){
   document.getElementById('modalHeaderTitle').textContent = 'Unduh data ' + kelas;
   document.getElementById('detailDotsWrap').classList.add('hidden');
-  const pil = [...document.querySelectorAll('.kategori')].map(c => `<label style="display:flex;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid #E6DAD4"><input type="checkbox" class="an-kat" value="${c.id === 'semuaData' ? '__semua' : escHtml(c.value)}">${c.id === 'semuaData' ? 'Semua Data' : escHtml(((c.closest('label') || document.body).querySelector('span:last-of-type') || {}).textContent || c.value)}</label>`).join('');
-  document.getElementById('detail-content').innerHTML = `<div style="max-width:520px;margin:0 auto">${pil}<button style="width:100%;height:48px;margin-top:16px;border-radius:10px;background:#234E4B;color:#fff;font-weight:700" onclick="unduhKelas('${kelas}')">Unduh</button></div>`;
+  const pil = [...document.querySelectorAll('.kategori')].map(c => `<label class="an-chip"><input type="checkbox" class="an-kat" value="${c.id === 'semuaData' ? '__semua' : escHtml(c.value)}"><span>${c.id === 'semuaData' ? 'Semua Data' : escHtml(((c.closest('label') || document.body).querySelector('span:last-of-type') || {}).textContent || c.value)}</span></label>`).join('');
+  document.getElementById('detail-content').innerHTML = `<div style="max-width:520px;margin:0 auto"><p style="font-size:13px;color:#5F5550;margin-bottom:12px">Pilih data yang ingin diunduh.</p><div style="display:flex;flex-wrap:wrap;gap:10px">${pil}</div><button style="width:100%;height:48px;margin-top:24px;border-radius:10px;background:#234E4B;color:#fff;font-weight:700" onclick="unduhKelas('${kelas}')">Unduh</button></div>`;
 }
 function unduhKelas(kelas){
   if(kelas !== kelasGuruAktif()) return;
