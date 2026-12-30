@@ -2429,6 +2429,9 @@ class="nav-inactive nav-btn transition-colors duration-150">
 <span class="nav-icon-wrap"><svg class="nav-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg></span><span class="nav-label">Unduh</span>
 
 </button>
+<button id="nav-anda" onclick="bukaAnda()" aria-label="Anda" title="Anda" data-no-ripple class="nav-inactive nav-btn transition-colors duration-150" style="display:none">
+<span class="nav-icon-wrap"><svg class="nav-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><span class="nav-label">Anda</span>
+</button>
 
   </div>
 </nav>
@@ -3395,25 +3398,9 @@ let historyTabAktif = false;
     function peranAktif(){ return String((window.guruAktif && window.guruAktif.peran) || '').trim().toLowerCase(); }
     function adalahAdmin(){ return peranAktif() === 'admin'; }
     // Guru dan admin sama-sama boleh membuka akun sendiri & mengunduh dokumen guru.
-    function bolehLihatAkunDokumen(){ const p = peranAktif(); return p === 'guru' || p === 'admin' || p === 'kepsek'; }
+    function bolehLihatAkunDokumen(){ const p = peranAktif(); return ['guru','admin','kepsek','guru agama','guru olahraga'].includes(p); }
 
-    function terapkanPeran(){
-      const btn = document.getElementById('avatarGuruBtn');
-      if(!btn) return;
-      const guru = bolehLihatAkunDokumen();
-      btn.classList.toggle('bisa-diketuk', guru);
-      if(guru){
-        btn.setAttribute('role', 'button');
-        btn.setAttribute('tabindex', '0');
-        btn.setAttribute('aria-label', 'Akun saya');
-        btn.onclick = bukaSheetAkun;
-        btn.onkeydown = function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); bukaSheetAkun(); } };
-      }else{
-        btn.removeAttribute('role'); btn.removeAttribute('tabindex'); btn.removeAttribute('aria-label');
-        btn.onclick = null; btn.onkeydown = null;
-      }
-    }
-
+    function terapkanPeran(){}
     let _sheetAkunTerbuka = false;
     function bukaSheetAkun(){
       if(!bolehLihatAkunDokumen()) return;
@@ -9192,11 +9179,15 @@ html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_
 body.mode-anda #p-download>:not(#andaView){display:none!important}
 body.mode-anda #p-download #andaView{display:block;position:absolute;inset:0;overflow-y:auto;background:#F3ECE9;color:#1E293B;padding:20px 16px calc(112px + env(safe-area-inset-bottom,0px))}
 .an-wrap{max-width:520px;margin:0 auto}
+.an-kartu{max-width:520px;margin:0 auto;padding:20px;border-radius:24px;background:#F3ECE9;box-shadow:4px 4px 10px rgba(150,118,98,.23),-4px -4px 10px #fff}
 .an-chip input{position:absolute;opacity:0}
-.an-chip span{display:flex;align-items:center;height:44px;padding:0 14px;border:1px solid #BFAFA6;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer}
-.an-chip input:checked+span{background:#234E4B;border-color:#234E4B;color:#fff}
+.an-chip span{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:500;cursor:pointer;color:#5F5550;background:#F3ECE9;box-shadow:4px 4px 9px rgba(150,118,98,.23),-4px -4px 9px #fff}
+.an-chip span::before{content:'';width:16px;height:16px;box-sizing:border-box;border:1.5px solid #BFAFA6;border-radius:50%;flex:none;color:#fff;font-size:10px;line-height:13px;text-align:center}
+.an-chip input:checked+span{background:rgba(35,78,75,.16);color:#234E4B;box-shadow:inset 3px 3px 8px rgba(150,118,98,.23),inset -3px -3px 7px rgba(255,255,255,.85)}
+.an-chip input:checked+span::before{content:'✓';background:#234E4B;border-color:#234E4B}
 .an-chip input:focus-visible+span{outline:2px solid #234E4B;outline-offset:2px}
-.an-bulat{width:48px;height:48px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#234E4B;font-weight:700;background:#F3ECE9;box-shadow:4px 4px 9px rgba(150,118,98,.23),-4px -4px 9px #fff}
+@media (max-width:1023px){html body.nav5:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #bottomNav .nav-ind{width:calc((100% - 10px)/5)!important}}
+html body.nav5:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #bottomNav .neu-nav-flat{grid-template-columns:repeat(5,1fr)!important}
 .an-tabs{display:flex;border-bottom:1px solid #E6DAD4;margin:12px 0}
 .an-tabs button{flex:1;height:46px;font-size:15px;color:#5F5550;border-bottom:3px solid transparent}
 .an-tabs button.on{color:#1E293B;font-weight:700;border-color:#234E4B}
@@ -9219,15 +9210,23 @@ function anEl(){
   if(!v){ v = document.createElement('div'); v.id = 'andaView'; document.getElementById('p-download').appendChild(v); }
   return v;
 }
-function sinkronAnda(){
-  const on = !!window.guruAktif && !aksesPenuh(), btn = document.getElementById('nav-download');
-  document.body.classList.toggle('mode-anda', on);
-  if(!btn) return;
-  const ikon = btn.querySelector('span');
-  if(!anIkonAsli) anIkonAsli = ikon.innerHTML;
-  ikon.innerHTML = on ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>' : anIkonAsli;
-  btn.title = on ? 'Anda' : 'Unduh'; btn.setAttribute('aria-label', btn.title);
+let anDipilih = false;
+function unduhSemua(){
+  if(['admin','kepsek','guru agama','guru olahraga'].includes(peranAktif())) return true;
+  const n = String((window.guruAktif && window.guruAktif.nama) || '').trim().toLowerCase();
+  const k = Object.keys(KELAS_GURU).find(x => x.toLowerCase() === n);
+  return !!k && /agama|pjok|olahraga/i.test(KELAS_GURU[k]);
 }
+function sinkronAnda(){
+  const login = !!window.guruAktif, semua = login && unduhSemua();
+  const u = document.getElementById('nav-download'), a = document.getElementById('nav-anda');
+  if(!u || !a) return;
+  u.style.setProperty('display', login && !semua ? 'none' : '', login && !semua ? 'important' : '');
+  a.style.display = login ? '' : 'none';
+  document.body.classList.toggle('nav5', semua);
+  document.body.classList.toggle('mode-anda', login && (!semua || anDipilih));
+}
+function bukaAnda(){ anDipilih = true; anTab = 'akun'; sinkronAnda(); renderAnda(); nav('download'); }
 function renderAnda(){
   if(!window.guruAktif) return;
   const g = window.guruAktif;
@@ -9237,6 +9236,7 @@ function renderAnda(){
       <div style="flex:1;min-width:0;overflow-wrap:anywhere"><h2 style="font-size:19px;font-weight:700">${escHtml(g.nama || '')}</h2><div class="an-kecil">${escHtml(g.email || '')}</div></div>
       <button class="an-bulat" aria-label="Pengaturan" onclick="menuAnda()"><span class="material-symbols-rounded">settings</span></button>
     </div>
+    ${adalahAdmin() ? `<div class="an-baris"><b>Akun semua guru</b><button class="an-aksi" onclick="bukaSheetAkun()">Buka</button></div>` : ''}
     <div class="an-tabs">${['akun','dokumen','lainnya'].map(t => `<button class="${t===anTab?'on':''}" onclick="anTab='${t}';renderAnda()">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>
     <div id="anIsi"></div></div>`;
   const isi = document.getElementById('anIsi');
@@ -9278,7 +9278,7 @@ function renderKelasUnduh(kelas){
   document.getElementById('modalHeaderTitle').textContent = 'Unduh data ' + kelas;
   document.getElementById('detailDotsWrap').classList.add('hidden');
   const pil = [...document.querySelectorAll('.kategori')].map(c => `<label class="an-chip"><input type="checkbox" class="an-kat" value="${c.id === 'semuaData' ? '__semua' : escHtml(c.value)}"><span>${c.id === 'semuaData' ? 'Semua Data' : escHtml(((c.closest('label') || document.body).querySelector('span:last-of-type') || {}).textContent || c.value)}</span></label>`).join('');
-  document.getElementById('detail-content').innerHTML = `<div style="max-width:520px;margin:0 auto"><p style="font-size:13px;color:#5F5550;margin-bottom:12px">Pilih data yang ingin diunduh.</p><div style="display:flex;flex-wrap:wrap;gap:10px">${pil}</div><button style="width:100%;height:48px;margin-top:24px;border-radius:10px;background:#234E4B;color:#fff;font-weight:700" onclick="unduhKelas('${kelas}')">Unduh</button></div>`;
+  document.getElementById('detail-content').innerHTML = `<div class="an-kartu"><div style="font-size:14px;font-weight:500">Pilih Kelas</div><div style="height:40px;display:flex;align-items:center;margin:8px 0 16px;padding:0 16px;border-radius:999px;box-shadow:inset 3px 3px 8px rgba(150,118,98,.23),inset -3px -3px 7px rgba(255,255,255,.85);font-size:14px">${escHtml(kelas)}</div><div style="font-size:14px;font-weight:500">Pilih Kategori</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">${pil}</div><button style="width:100%;height:48px;margin-top:20px;border-radius:999px;background:#234E4B;color:#fff;font-weight:600;box-shadow:4px 4px 10px rgba(150,118,98,.23),-4px -4px 10px #fff" onclick="unduhKelas('${kelas}')">Unduh Data</button></div>`;
 }
 function unduhKelas(kelas){
   if(kelas !== kelasGuruAktif()) return;
@@ -9294,7 +9294,22 @@ function unduhKelas(kelas){
 const _peranLama = terapkanPeran;
 terapkanPeran = function(){ _peranLama(); sinkronAnda(); };
 const _navLama = nav;
-nav = function(p){ sinkronAnda(); if(p === 'download' && document.body.classList.contains('mode-anda')){ anTab = 'akun'; renderAnda(); } _navLama(p); };
+nav = function(p){
+  if(p === 'download' && document.getElementById('modal').classList.contains('hidden')){ sinkronAnda(); if(document.body.classList.contains('mode-anda')) renderAnda(); }
+  _navLama(p);
+};
+document.getElementById('nav-download').addEventListener('click', () => { anDipilih = false; sinkronAnda(); }, true);
+const _aktifLama = updateNavAktif;
+updateNavAktif = function(p){
+  if(p !== 'download') anDipilih = false;
+  _aktifLama(p);
+  sinkronAnda();
+  const a = document.getElementById('nav-anda'), u = document.getElementById('nav-download');
+  const diAnda = p === 'download' && document.body.classList.contains('mode-anda');
+  a.classList.toggle('nav-active', diAnda); a.classList.toggle('nav-inactive', !diAnda);
+  if(diAnda){ u.classList.remove('nav-active'); u.classList.add('nav-inactive'); if(!document.getElementById('anIsi')) renderAnda(); }
+  if(p === 'download') document.getElementById('navInd').style.setProperty('--nav-i', diAnda && document.body.classList.contains('nav5') ? 4 : 3);
+};
 window.addEventListener('load', sinkronAnda);
 sinkronAnda();
 </script>
