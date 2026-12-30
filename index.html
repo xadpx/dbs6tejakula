@@ -3395,7 +3395,7 @@ let historyTabAktif = false;
     function peranAktif(){ return String((window.guruAktif && window.guruAktif.peran) || '').trim().toLowerCase(); }
     function adalahAdmin(){ return peranAktif() === 'admin'; }
     // Guru dan admin sama-sama boleh membuka akun sendiri & mengunduh dokumen guru.
-    function bolehLihatAkunDokumen(){ const p = peranAktif(); return p === 'guru' || p === 'admin'; }
+    function bolehLihatAkunDokumen(){ const p = peranAktif(); return p === 'guru' || p === 'admin' || p === 'kepsek'; }
 
     function terapkanPeran(){
       const btn = document.getElementById('avatarGuruBtn');
@@ -5129,12 +5129,16 @@ function folderDokumen(nama){
   return peta[n.toLowerCase()] || n;
 }
 // Tombol unduh hanya untuk guru yang login (peran guru) dan hanya di detail guru.
-function bolehUnduhDokumen(tipe){
-  const guru = bolehLihatAkunDokumen();
-  return guru && tipe === 'guru';
+function aksesPenuh(){ return ['admin','kepsek'].includes(peranAktif()); }
+function indeksGuruSendiri(){
+  const n = String((window.guruAktif && window.guruAktif.nama) || '').trim().toLowerCase();
+  return n ? dataGuru.findIndex(r => String(r[1]).trim().toLowerCase() === n) : -1;
+}
+function bolehUnduhDokumen(tipe, idx){
+  return bolehLihatAkunDokumen() && tipe === 'guru' && (aksesPenuh() || idx === indeksGuruSendiri());
 }
 function bagianDokumenHTML(tipe, idx){
-  if(!bolehUnduhDokumen(tipe)) return '';
+  if(!bolehUnduhDokumen(tipe, idx)) return '';
   const daftar = [['nik','KTP','badge'],['nuptk','NUPTK','workspace_premium'],['npwp','NPWP','receipt_long'],['rekening','Rekening','account_balance']];
   const baris = daftar.map((d, i) => `
   <div class="dok-row" role="button" tabindex="0" aria-label="Unduh ${d[1]}"
@@ -5282,7 +5286,7 @@ function pesanGagalDokumen(err){
 }
 async function unduhDokumenPegawai(jenis, idx, tombol){
   const r = dataGuru[idx];
-  if(!r) return;
+  if(!r || !bolehUnduhDokumen('guru', idx)) return;
   if(tombol && tombol.dataset.sibuk === '1') return;
   const badge = tombol ? tombol.querySelector('.dok-badge') : null;
   if(tombol){ tombol.dataset.sibuk = '1'; tombol.setAttribute('aria-busy', 'true'); }
@@ -5418,7 +5422,7 @@ function _buatDocx(g){
 }
 async function unduhDokumenGabungan(idx, tombol){
   const r = dataGuru[idx];
-  if(!r) return;
+  if(!r || !bolehUnduhDokumen('guru', idx)) return;
   if(tombol && tombol.dataset.sibuk === '1') return;
   const badge = tombol ? tombol.querySelector('.dok-badge') : null;
   if(tombol){ tombol.dataset.sibuk = '1'; tombol.setAttribute('aria-busy', 'true'); }
@@ -5730,6 +5734,7 @@ Status Anak: ${r[14]}`;
         </div>`;
       const menu = `
         <div class="neu-card-flat" style="padding:4px; margin-bottom:12px;">
+          ${_ksBaris('#e3eee9','#234E4B','download','Unduh data kelas', 'Pilih kategori', "dorongModalStep({type:'kelasSayaUnduh',kelas:'" + kelas + "'})")}
           ${_ksBaris('#dbeafa','#234E4B','volunteer_activism','Kesejahteraan', bawah + ' siswa &middot; Desil 1&ndash;4', "dorongModalStep({type:'kelasSayaDesil',kelas:'" + kelas + "'})", true)}
           ${_ksBaris('#e4e7f7','#4a55b8','child_care','Status anak', yp + ' siswa &middot; Yatim/Piatu', "dorongModalStep({type:'kelasSayaStatus',kelas:'" + kelas + "'})", false)}
         </div>`;
@@ -5800,7 +5805,9 @@ Status Anak: ${r[14]}`;
       const _modalScrollArea = document.getElementById('modalScrollArea');
       if(_modalScrollArea) _modalScrollArea.scrollTop = 0;
 
-      if(step.type === 'daftarKelas'){
+      if(step.type === 'kelasSayaUnduh'){
+        renderKelasUnduh(step.kelas);
+      }else if(step.type === 'daftarKelas'){
         renderDaftarKelas();
       }else if(step.type === 'siswaKelas'){
         renderSiswaKelas(step.kelas);
@@ -9180,5 +9187,112 @@ html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_
 html.gelap body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .akun-warna.akun-ikon,html.gelap body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .akun-pil.akun-warna{background:var(--a-bgd)!important;color:var(--a-txd)!important;box-shadow:inset 0 0 0 1px var(--a-brd)!important}
 html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #sheetAkun .akun-kepala{gap:12px}
 </style>
+<style>
+#p-download #andaView{display:none}
+body.mode-anda #p-download>:not(#andaView){display:none!important}
+body.mode-anda #p-download #andaView{display:block;position:absolute;inset:0;overflow-y:auto;background:#F3ECE9;color:#1E293B;padding:20px 16px calc(112px + env(safe-area-inset-bottom,0px))}
+.an-wrap{max-width:520px;margin:0 auto}
+.an-bulat{width:48px;height:48px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#234E4B;font-weight:700;background:#F3ECE9;box-shadow:4px 4px 9px rgba(150,118,98,.23),-4px -4px 9px #fff}
+.an-tabs{display:flex;border-bottom:1px solid #E6DAD4;margin:12px 0}
+.an-tabs button{flex:1;height:46px;font-size:15px;color:#5F5550;border-bottom:3px solid transparent}
+.an-tabs button.on{color:#1E293B;font-weight:700;border-color:#234E4B}
+.an-baris{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:6px 0;border-bottom:1px solid #E6DAD4;overflow-wrap:anywhere}
+.an-aksi{min-height:44px;flex:none;color:#234E4B;font-weight:600;text-decoration:underline}
+.an-kecil{font-size:13px;color:#5F5550}
+.an-menu{position:absolute;right:16px;top:74px;width:240px;padding:8px 14px;border-radius:18px;background:#F3ECE9;box-shadow:0 10px 30px rgba(90,66,52,.35);z-index:5}
+.an-menu button{display:block;width:100%;min-height:44px;text-align:left;font-weight:600}
+</style>
+<script>
+// Alamat tautan: isi di sini. Yang kosong tampil "belum diisi".
+const TAUTAN = {
+  'Kepegawaian': [['Info GTK',''],['SIMPKB',''],['e-Kinerja',''],['MyASN','']],
+  'Mengajar': [['belajar.id',''],['Ruang GTK',''],['Rapor Pendidikan','']],
+  'Sekolah': [['Grup WhatsApp',''],['Drive sekolah','']]
+};
+let anTab = 'akun', anAkun = [], anIkonAsli = '';
+function anEl(){
+  let v = document.getElementById('andaView');
+  if(!v){ v = document.createElement('div'); v.id = 'andaView'; document.getElementById('p-download').appendChild(v); }
+  return v;
+}
+function sinkronAnda(){
+  const on = !!window.guruAktif && !aksesPenuh(), btn = document.getElementById('nav-download');
+  document.body.classList.toggle('mode-anda', on);
+  if(!btn) return;
+  const ikon = btn.querySelector('span');
+  if(!anIkonAsli) anIkonAsli = ikon.innerHTML;
+  ikon.innerHTML = on ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>' : anIkonAsli;
+  btn.title = on ? 'Anda' : 'Unduh'; btn.setAttribute('aria-label', btn.title);
+}
+function renderAnda(){
+  if(!window.guruAktif) return;
+  const g = window.guruAktif;
+  anEl().innerHTML = `<div class="an-wrap">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div class="an-bulat">${escHtml(hitungInisial(g.nama || ''))}</div>
+      <div style="flex:1;min-width:0;overflow-wrap:anywhere"><h2 style="font-size:19px;font-weight:700">${escHtml(g.nama || '')}</h2><div class="an-kecil">${escHtml(g.email || '')}</div></div>
+      <button class="an-bulat" aria-label="Pengaturan" onclick="menuAnda()"><span class="material-symbols-rounded">settings</span></button>
+    </div>
+    <div class="an-tabs">${['akun','dokumen','lainnya'].map(t => `<button class="${t===anTab?'on':''}" onclick="anTab='${t}';renderAnda()">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>
+    <div id="anIsi"></div></div>`;
+  const isi = document.getElementById('anIsi');
+  if(anTab === 'dokumen'){
+    isi.innerHTML = [['nik','KTP'],['nuptk','NUPTK'],['npwp','NPWP'],['rekening','Rekening']].map(x => `<div class="an-baris"><b>${x[1]}</b><button class="an-aksi" onclick="unduhSaya('${x[0]}',this)">Unduh</button></div>`).join('');
+  }else if(anTab === 'lainnya'){
+    isi.innerHTML = Object.entries(TAUTAN).map(([k, l]) => `<h3 style="font-weight:700;margin-top:14px">${k}</h3>` + l.map(([n, u]) => `<div class="an-baris" style="display:block"><b>${n}</b><br>${u ? `<a class="an-aksi" href="${escHtml(u)}" target="_blank" rel="noopener">${escHtml(u)}</a>` : '<span class="an-kecil">Alamat belum diisi</span>'}</div>`).join('')).join('');
+  }else muatAkunAnda(isi);
+}
+function muatAkunAnda(isi){
+  isi.textContent = 'Memuat data...';
+  const email = String(window.guruAktif.email || '').toLowerCase();
+  tungguFirebase().then(fb => fb.bacaDok('akunSaya', email)).then(a => {
+    let l = [];
+    try{ l = JSON.parse((a && a.daftarAkun) || '[]'); }catch(e){}
+    if(!Array.isArray(l)) l = [];
+    if(!l.length && a && (a.gmail || a.password)) l = [{label:a.namaAkun, gmail:a.gmail, password:a.password}];
+    anAkun = l.filter(x => x && (x.gmail || x.password));
+    isi.innerHTML = anAkun.map((x, i) => `<div class="an-baris"><div><b>${escHtml(x.label || 'Akun')}</b><div class="an-kecil">${escHtml(x.gmail || '-')}</div><div class="an-kecil" id="anPw${i}">••••••••</div></div><button class="an-aksi" onclick="lihatPw(${i},this)">Lihat</button></div>`).join('') || 'Data akun belum diisi. Silakan hubungi admin.';
+  }).catch(() => { isi.textContent = 'Data akun gagal dimuat. Periksa koneksi, lalu buka tab ini lagi.'; });
+}
+function lihatPw(i, b){
+  const buka = b.textContent === 'Lihat';
+  document.getElementById('anPw' + i).textContent = buka ? (anAkun[i].password || '-') : '••••••••';
+  b.textContent = buka ? 'Sembunyikan' : 'Lihat';
+}
+async function unduhSaya(jenis, b){
+  if(!dataGuru.length){ showToast('Menyiapkan data...', 1500); muatDataGuru(); for(let k = 0; k < 50 && !dataGuru.length; k++) await new Promise(r => setTimeout(r, 200)); }
+  const i = indeksGuruSendiri();
+  if(i < 0){ showToast('Data Anda belum ditemukan. Coba lagi sebentar atau hubungi admin.', 3500); return; }
+  unduhDokumenPegawai(jenis, i, b);
+}
+function menuAnda(){
+  const lama = document.getElementById('anMenu');
+  if(lama){ lama.remove(); return; }
+  anEl().insertAdjacentHTML('beforeend', `<div class="an-menu" id="anMenu"><button onclick="this.parentNode.innerHTML='<p><b>Dashboard SD Negeri 6 Tejakula</b></p><p class=an-kecil>Data siswa, guru, dan tenaga kependidikan.</p>'">Tentang aplikasi</button><button style="color:#A32D24" onclick="if(confirm('Keluar dari aplikasi?')){document.getElementById('anMenu').remove();logoutGuru();sinkronAnda()}">Keluar</button></div>`);
+}
+function renderKelasUnduh(kelas){
+  document.getElementById('modalHeaderTitle').textContent = 'Unduh data ' + kelas;
+  document.getElementById('detailDotsWrap').classList.add('hidden');
+  const pil = [...document.querySelectorAll('.kategori')].map(c => `<label style="display:flex;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid #E6DAD4"><input type="checkbox" class="an-kat" value="${c.id === 'semuaData' ? '__semua' : escHtml(c.value)}">${c.id === 'semuaData' ? 'Semua Data' : escHtml(((c.closest('label') || document.body).querySelector('span:last-of-type') || {}).textContent || c.value)}</label>`).join('');
+  document.getElementById('detail-content').innerHTML = `<div style="max-width:520px;margin:0 auto">${pil}<button style="width:100%;height:48px;margin-top:16px;border-radius:10px;background:#234E4B;color:#fff;font-weight:700" onclick="unduhKelas('${kelas}')">Unduh</button></div>`;
+}
+function unduhKelas(kelas){
+  if(kelas !== kelasGuruAktif()) return;
+  const pilih = [...document.querySelectorAll('.an-kat:checked')].map(c => c.value);
+  if(!pilih.length){ showToast('Pilih minimal satu kategori', 3000); return; }
+  muatXLSX().then(() => {
+    if(modeRentang) toggleRentang();
+    document.getElementById('kelasDownload').value = kelas;
+    document.querySelectorAll('.kategori').forEach(c => { c.checked = c.id === 'semuaData' ? pilih.includes('__semua') : pilih.includes(c.value); });
+    downloadCSVSetelahXLSX();
+  }).catch(() => showToast('Gagal memuat pustaka Excel. Coba lagi.', 3500));
+}
+const _peranLama = terapkanPeran;
+terapkanPeran = function(){ _peranLama(); sinkronAnda(); };
+const _navLama = nav;
+nav = function(p){ sinkronAnda(); if(p === 'download' && document.body.classList.contains('mode-anda')){ anTab = 'akun'; renderAnda(); } _navLama(p); };
+window.addEventListener('load', sinkronAnda);
+sinkronAnda();
+</script>
 </body>
 </html>
