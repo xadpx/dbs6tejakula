@@ -9612,6 +9612,7 @@ html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz
 html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) .an-wrap>div:first-child .an-bulat{width:48px!important;height:48px!important;flex:none;display:flex;align-items:center;justify-content:center}
 html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #p-login,html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #p-login>div{background-color:#F6F9FD!important;background-image:linear-gradient(#EAF0F8 1px,transparent 1px),linear-gradient(90deg,#EAF0F8 1px,transparent 1px)!important;background-size:32px 32px!important}
 html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #p-login .mk-b{color:#2A5B7D!important;font-style:normal}
+html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #mkNav,html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #mkNav button{pointer-events:auto!important}
 #mkKurang[hidden],#mkDaftar[hidden]{display:none!important}
 #mkDaftar{order:0}
 #mkDaftar button{display:block;width:100%;min-height:44px;margin-top:6px;padding:0 16px;text-align:left;background:#fff;border:1px solid #D8E1ED;border-radius:12px;font-size:13px;color:#0F1E3D}
@@ -9637,6 +9638,7 @@ function tandai(){
   var aktif=peta.findIndex(function(p){var n=$('nav-'+p); return n&&n.classList.contains('nav-active')});
   tombol.forEach(function(b,i){b.classList.toggle('on',i===(aktif<0?0:aktif))});
   var an=$('nav-anda'); if(tombol[4]) tombol[4].style.display=(an&&an.style.display==='none')?'none':'';
+  var un=$('nav-download'); if(tombol[3]) tombol[3].style.setProperty('display',(un&&un.style.display==='none')?'none':'flex','important');
 }
 tombol.forEach(function(b,i){b.addEventListener('click',function(e){e.stopPropagation(); $('nav-'+peta[i]).click(); setTimeout(tandai,50)})});
 function isi(){
