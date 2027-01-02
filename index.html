@@ -9422,12 +9422,35 @@ window.addEventListener('load', sinkronDropKelas);
 sinkronDropKelas();
 // ===== Cari siswa dari Beranda (tab Siswa disembunyikan) =====
 function bukaCariSiswa(){
-  document.getElementById('srch').value = '';
+  const cari = document.getElementById('srch');
+  cari.value = '';
   filterSiswa();
+  // iPhone hanya membuka keyboard bila fokus terjadi tepat saat diketuk,
+  // sedangkan layar cari belum tampil: buka dulu lewat input sementara.
+  document.getElementById('cariSementara')?.remove();
+  const s = document.createElement('input');
+  s.id = 'cariSementara';
+  s.setAttribute('aria-hidden', 'true');
+  s.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;border:0;padding:0;font-size:16px';
+  document.body.appendChild(s);
+  s.focus({ preventScroll: true });
   nav('siswa');
-  setTimeout(() => {
-    if(!document.getElementById('p-siswa').classList.contains('hidden')) document.getElementById('srch').focus();
-  }, 400);
+  let coba = 0;
+  const pindah = () => {
+    // pengguna sudah mengetuk tempat lain: jangan rebut fokus
+    if(document.activeElement !== s){ s.remove(); return; }
+    if(!document.getElementById('p-siswa').classList.contains('hidden')){
+      cari.value = s.value;
+      cari.focus({ preventScroll: true });
+      s.remove();
+      if(cari.value) filterSiswa();
+    }else if(++coba < 40){
+      setTimeout(pindah, 50);
+    }else{
+      s.remove();
+    }
+  };
+  setTimeout(pindah, 50);
 }
 // layar cari adalah bagian dari Beranda, jadi tombol Beranda tetap menyala
 const _aktifSebelumCari = updateNavAktif;
