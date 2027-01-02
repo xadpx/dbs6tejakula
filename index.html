@@ -8015,6 +8015,10 @@ body,button,input,select,textarea{font-family:'Plus Jakarta Sans','Inter',sans-s
   grid.after(h); h.after(c);
   var NS='http://www.w3.org/2000/svg';
   function lab(k){k=String(k);return /^\d/.test(k)?'Kelas '+k:k}
+  var terang=window.IntersectionObserver?0:1,raf=0,tampil=false;
+  function isi(){return document.getElementById('chIsi')}
+  function setTerang(x){terang=x;var g=isi();if(g)g.style.opacity=x}
+  function kelasSayaNorm(){try{var k=typeof kelasGuruAktif==='function'?kelasGuruAktif():null;return k?String(k).replace(/\s+/g,' ').trim().toLowerCase():''}catch(e){return ''}}
   function draw(){
     var d=window.rombelData; if(!d||!d.length)return;
     var v=d.map(function(r){return r.L+r.P}),n=d.length,tot=v.reduce(function(a,b){return a+b},0);
@@ -8029,9 +8033,10 @@ body,button,input,select,textarea{font-family:'Plus Jakarta Sans','Inter',sans-s
     pts.forEach(function(p){s+='<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+p[0]+'" y2="'+(base+5)+'" style="stroke:var(--mute)" stroke-opacity=".5" stroke-dasharray="3 3"/>'});
     s+='<line x1="8" y1="'+base+'" x2="'+(W-8)+'" y2="'+base+'" style="stroke:var(--mute)" stroke-opacity=".35"/>';
     s+='<path d="'+dd+'" fill="none" style="stroke:var(--acc)" stroke-width="3" stroke-linecap="round"/>';
-    pts.forEach(function(p,i){s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5.5" fill="#fff" style="stroke:var(--acc)" stroke-width="3"/><text x="'+p[0]+'" y="'+(p[1]-14)+'" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--ink)">'+v[i]+'</text><text x="'+p[0]+'" y="'+(base+24)+'" text-anchor="middle" font-size="11" style="fill:var(--mute)">'+lab(d[i].kelas)+'</text>'});
+    var ks=kelasSayaNorm();
+    pts.forEach(function(p,i){var saya=!!ks&&lab(d[i].kelas).replace(/\s+/g,' ').trim().toLowerCase()===ks;s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(saya?7:5.5)+'" '+(saya?'style="fill:#F97316;stroke:#fff" stroke-width="2.5"':'fill="#fff" style="stroke:var(--acc)" stroke-width="3"')+'/><text x="'+p[0]+'" y="'+(p[1]-14)+'" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--ink)">'+v[i]+'</text><text x="'+p[0]+'" y="'+(base+24)+'" text-anchor="middle" font-size="11" style="fill:var(--mute)">'+lab(d[i].kelas)+'</text>'});
     document.getElementById('chartSvg').setAttribute('viewBox','0 0 '+W+' 200');
-    document.getElementById('chartSvg').innerHTML=s;
+    document.getElementById('chartSvg').innerHTML='<g id="chIsi" style="opacity:'+terang+'">'+s+'</g>';
     var dn=document.getElementById('dsN'),dr=document.getElementById('dsR');if(dn)dn.textContent=tot;if(dr)dr.textContent=n;
     var mi=v.indexOf(hi);document.getElementById('chTop').textContent=lab(d[mi].kelas);
     document.getElementById('chTopS').textContent='Terbanyak ('+hi+' siswa)';
@@ -8040,6 +8045,25 @@ body,button,input,select,textarea{font-family:'Plus Jakarta Sans','Inter',sans-s
   if(t)new MutationObserver(draw).observe(t,{childList:true,characterData:true,subtree:true});
   draw();
   window.matchMedia('(min-width:1024px)').addEventListener('change',draw);
+  // gambar ulang saat akun yang login berganti
+  var namaLama=window.tampilkanNamaGuru;
+  if(typeof namaLama==='function')window.tampilkanNamaGuru=function(){var r=namaLama.apply(this,arguments);draw();return r};
+  if(window.IntersectionObserver){
+    new IntersectionObserver(function(es){
+      var e=es[es.length-1];
+      if(e.intersectionRatio>=0.95&&!tampil){
+        tampil=true;var awal=null;
+        raf=requestAnimationFrame(function langkah(w){
+          if(awal===null)awal=w;
+          var t=Math.min((w-awal)/1900,1);
+          setTerang(t*t*(3-2*t));
+          if(t<1)raf=requestAnimationFrame(langkah);
+        });
+      }else if(!e.isIntersecting&&tampil){
+        tampil=false;cancelAnimationFrame(raf);setTerang(0);
+      }
+    },{rootMargin:'0px 0px -70px 0px',threshold:[0,0.95]}).observe(document.getElementById('chartSvg'));
+  }
 })();
 </script>
 <style id="restyle-glass">
