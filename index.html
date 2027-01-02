@@ -1689,6 +1689,16 @@ input::placeholder{color:#64748B !important;opacity:1}
 .nav-label{display:block !important;font-size:12px;font-weight:500;letter-spacing:0;color:#475569}
 #bottomNav .nav-btn.nav-active .nav-label{color:var(--nav-aktif) !important;font-weight:600}
 </style>
+<style id="dropdown-kelas">
+#ddKelas{position:relative;margin:10px 0 2px;z-index:30}
+#ddKelas[hidden],#ddKelasMenu[hidden]{display:none}
+#ddKelasBtn,#ddKelasMenu{background:#F3ECE9;box-shadow:3px 3px 8px rgba(150,118,98,.25),-3px -3px 8px rgba(255,255,255,.9)}
+#ddKelasBtn{width:100%;height:44px;border:0;border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:0 16px 0 20px;font-size:14px;font-weight:500;color:#1E293B}
+#ddKelasMenu{position:absolute;left:0;right:0;top:52px;border-radius:20px;padding:6px;max-height:55vh;overflow-y:auto}
+#ddKelasMenu button{width:100%;border:0;background:transparent;display:flex;justify-content:space-between;align-items:center;padding:11px 16px;border-radius:14px;font-size:14px;color:#1E293B}
+#ddKelasMenu small{font-size:13px;color:#4B5350}
+#ddKelasMenu button[aria-selected="true"]{background:rgba(35,78,75,.12);color:#234E4B;font-weight:600}
+</style>
 </head>
 <body class="text-base">
   <script>
@@ -1974,6 +1984,13 @@ class="hidden premium-popup-overlay fixed inset-0 bg-black/40 backdrop-blur-sm f
             cancel
           </span>
         </div>
+      </div>
+      <div id="ddKelas" hidden>
+        <button type="button" id="ddKelasBtn" data-no-ripple aria-haspopup="listbox" aria-expanded="false" onclick="toggleDropKelas()">
+          <span id="ddKelasTeks">Pilih kelas</span>
+          <span class="material-symbols-rounded" id="ddKelasIkon" aria-hidden="true">expand_more</span>
+        </button>
+        <div id="ddKelasMenu" role="listbox" aria-label="Pilih kelas" hidden></div>
       </div>
     </div>
 
@@ -2274,10 +2291,6 @@ Unduh Data
       <div class="sheet-head">
         <div class="sheet-judul"><span class="material-symbols-rounded">key</span><span id="akunJudulTeks">Akun Saya</span></div>
         <button type="button" class="sheet-tutup" aria-label="Tutup" onclick="tutupSheetAkun()"><span class="material-symbols-rounded">close</span></button>
-      </div>
-      <div id="akunTab" class="akun-tabs hidden" role="tablist">
-        <button type="button" class="akun-tab" data-tab="semua" role="tab" onclick="tampilTabAkun('semua')">Semua Guru</button>
-        <button type="button" class="akun-tab" data-tab="saya" role="tab" onclick="tampilTabAkun('saya')">Akun Saya</button>
       </div>
       <div id="akunKonten"></div>
     </div>
@@ -3414,7 +3427,7 @@ let historyTabAktif = false;
       const judulEl = document.getElementById('akunJudulTeks');
       if(adalahAdmin()){
         if(tabEl) tabEl.classList.remove('hidden');
-        if(judulEl) judulEl.textContent = 'Akun';
+        if(judulEl) judulEl.textContent = 'Akun semua guru';
         tampilTabAkun('semua');
       }else{
         if(tabEl) tabEl.classList.add('hidden');
@@ -4587,18 +4600,124 @@ function keluarModeCariBeranda(){
   }
 }
 
+// ===== Dropdown kelas di halaman Siswa =====
+// Guru kelas sudah punya "Kelas Saya", jadi dropdown ini tidak ditampilkan untuk mereka.
+function pakaiDropKelas(){ return !!window.guruAktif && (aksesPenuh() || !kelasGuruAktif()); }
+function daftarRombel(){
+  return [...new Set(d.map(r => String(r[2]).trim()).filter(Boolean))].sort((a,b) => a.localeCompare(b, 'id', {numeric:true}));
+}
+let _kelasDipilih = '';
+function tutupDropKelas(){
+  const m = document.getElementById('ddKelasMenu');
+  m.hidden = true;
+  document.getElementById('ddKelasBtn').setAttribute('aria-expanded', 'false');
+  document.getElementById('ddKelasIkon').textContent = 'expand_more';
+}
+function resetDropKelas(){
+  _kelasDipilih = '';
+  document.getElementById('ddKelasTeks').textContent = 'Pilih kelas';
+  tutupDropKelas();
+}
+function toggleDropKelas(){
+  const m = document.getElementById('ddKelasMenu');
+  if(!m.hidden){ tutupDropKelas(); return; }
+  const kelas = daftarRombel();
+  if(!kelas.length){ showToast('Data siswa masih dimuat', 2000); return; }
+  m.innerHTML = '';
+  kelas.forEach(k => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('role', 'option');
+    b.setAttribute('aria-selected', k === _kelasDipilih ? 'true' : 'false');
+    b.setAttribute('data-no-ripple', '');
+    b.innerHTML = '<span>' + escHtml(k) + '</span><small>' + siswaKelasSaya(k).length + ' siswa</small>';
+    b.onclick = () => pilihKelasSiswa(k);
+    m.appendChild(b);
+  });
+  m.hidden = false;
+  document.getElementById('ddKelasBtn').setAttribute('aria-expanded', 'true');
+  document.getElementById('ddKelasIkon').textContent = 'expand_less';
+}
+function pilihKelasSiswa(k){
+  const cari = document.getElementById('srch');
+  cari.value = ''; cari.blur();
+  document.getElementById('btnHapusSrch').classList.add('hidden');
+  const hasil = siswaKelasSaya(k).sort((a,b) => String(a[1]).localeCompare(String(b[1]), 'id', {sensitivity:'base'}));
+  tutupDropKelas();
+  _kelasDipilih = k;
+  document.getElementById('ddKelasTeks').textContent = k + ' \u00b7 ' + hasil.length + ' siswa';
+  tampilkanDaftarSiswa(hasil);
+  document.getElementById('scrollSiswa').scrollTop = 0;
+}
+function sinkronDropKelas(){
+  const w = document.getElementById('ddKelas'), pakai = pakaiDropKelas();
+  if(w.hidden !== !pakai){
+    w.hidden = !pakai;
+    // segarkan tulisan pada kartu kosong
+    if(!document.getElementById('srch').value) filterSiswa();
+  }
+}
+document.addEventListener('click', e => { if(!e.target.closest('#ddKelas')) tutupDropKelas(); });
+function tampilkanDaftarSiswa(hasil){
+  document.getElementById("list-siswa").innerHTML = `
+<div class="neu-card-flat" style="padding:4px;">
+
+${hasil.map((r,i)=>{
+
+const belumLengkap = r.some(v => !String(v).trim());
+const garis = i === hasil.length - 1 ? '' : '--garis:1;';
+
+return `
+
+<div
+onpointerdown="buatRipple(event)"
+onclick="showDetailByNIK('${r[8]}')"
+class="flex items-center px-4 py-2.5 cursor-pointer active:bg-gray-50 transition ripple-effect"
+style="${garis}">
+
+  <div class="w-9 h-9 rounded-full overflow-hidden flex items-center justify-center flex-shrink-0 ${belumLengkap ? 'opacity-40' : ''}">
+
+    ${avatarInisialHTML(r[1], 36)}
+
+  </div>
+
+  <div class="ml-3 flex-1 min-w-0">
+
+    <div class="nama-marquee-wrap">
+      <span class="nama-marquee-text text-[15px] font-medium text-gray-900">${r[1]}</span>
+    </div>
+
+    <div class="text-[13px] text-gray-600 mt-0.5">
+      ${r[2]}
+    </div>
+
+  </div>
+
+</div>
+
+`;
+}).join("")}
+
+</div>
+
+`;
+  pasangMarqueeList(document.getElementById("list-siswa"));
+}
 function filterSiswa() {
 
   const q = document.getElementById("srch").value.trim().toLowerCase();
 
   const btnHapus = document.getElementById("btnHapusSrch");
 
+  // pencarian selalu mencakup seluruh sekolah
+  resetDropKelas();
+
   if(q === ""){
     btnHapus.classList.add("hidden");
     document.getElementById("list-siswa").innerHTML = `
       <div class="rounded-3xl overflow-hidden flex flex-col items-center justify-center text-center pt-14 pb-14 px-6" style="background:var(--neu-bg); border:none; box-shadow: var(--neu-raised-md);">
         <span class="material-symbols-rounded text-[40px] text-gray-300 mb-2">keyboard</span>
-        <p class="text-sm text-gray-600 font-normal">Ketik minimal 3 huruf Nama siswa</p>
+        <p class="text-sm text-gray-600 font-normal">${pakaiDropKelas() ? 'Pilih kelas atau ketik minimal 3 huruf' : 'Ketik minimal 3 huruf Nama siswa'}</p>
       </div>
     `;
     return;
@@ -4669,49 +4788,7 @@ hasil.sort((a, b) => {
     return;
   }
 
-  document.getElementById("list-siswa").innerHTML = `
-<div class="neu-card-flat" style="padding:4px;">
-
-${hasil.map((r,i)=>{
-
-const belumLengkap = r.some(v => !String(v).trim());
-const garis = i === hasil.length - 1 ? '' : '--garis:1;';
-
-return `
-
-<div
-onpointerdown="buatRipple(event)"
-onclick="showDetailByNIK('${r[8]}')"
-class="flex items-center px-4 py-2.5 cursor-pointer active:bg-gray-50 transition ripple-effect"
-style="${garis}">
-
-  <div class="w-9 h-9 rounded-full overflow-hidden flex items-center justify-center flex-shrink-0 ${belumLengkap ? 'opacity-40' : ''}">
-
-    ${avatarInisialHTML(r[1], 36)}
-
-  </div>
-
-  <div class="ml-3 flex-1 min-w-0">
-
-    <div class="nama-marquee-wrap">
-      <span class="nama-marquee-text text-[15px] font-medium text-gray-900">${r[1]}</span>
-    </div>
-
-    <div class="text-[13px] text-gray-600 mt-0.5">
-      ${r[2]}
-    </div>
-
-  </div>
-
-</div>
-
-`;
-}).join("")}
-
-</div>
-
-`;
-  pasangMarqueeList(document.getElementById("list-siswa"));
+  tampilkanDaftarSiswa(hasil);
 }
 function hapusPencarianSiswa(){
   document.getElementById("srch").value = "";
@@ -5125,7 +5202,8 @@ function bolehUnduhDokumen(tipe, idx){
   return bolehLihatAkunDokumen() && tipe === 'guru' && (aksesPenuh() || idx === indeksGuruSendiri());
 }
 function bagianDokumenHTML(tipe, idx){
-  if(!bolehUnduhDokumen(tipe, idx)) return '';
+  // dokumen milik sendiri diunduh lewat Anda -> Dokumen
+  if(!bolehUnduhDokumen(tipe, idx) || !aksesPenuh() || idx === indeksGuruSendiri()) return '';
   const daftar = [['nik','KTP','badge'],['nuptk','NUPTK','workspace_premium'],['npwp','NPWP','receipt_long'],['rekening','Rekening','account_balance']];
   const baris = daftar.map((d, i) => `
   <div class="dok-row" role="button" tabindex="0" aria-label="Unduh ${d[1]}"
@@ -7912,7 +7990,7 @@ body,button,input,select,textarea{font-family:'Plus Jakarta Sans','Inter',sans-s
   
   var h=document.createElement('div');h.className='secT';h.textContent='Statistik Siswa';
   var c=document.createElement('div');c.id='chartCard';
-  c.innerHTML='<div class="hd"><div><h4>Sebaran Siswa</h4><div class="sb">Jumlah siswa per kelas</div></div><div class="bd" id="chBadge">– Rombel</div></div><svg id="chartSvg" viewBox="0 0 360 200" role="img" aria-label="Grafik jumlah siswa per kelas"></svg><div class="sm"><div><span class="ib"><span class="material-symbols-rounded">groups</span></span><span><b id="chTot">–</b><small>Total siswa</small></span></div><div><span class="ib"><span class="material-symbols-rounded">trending_up</span></span><span><b class="o" id="chTop">–</b><small id="chTopS">Terbanyak</small></span></div></div>';
+  c.innerHTML='<div class="hd"><div><h4>Sebaran Siswa</h4><div class="sb">Jumlah siswa per kelas</div></div></div><svg id="chartSvg" viewBox="0 0 360 200" role="img" aria-label="Grafik jumlah siswa per kelas"></svg><div class="sm"><div><span class="ib"><span class="material-symbols-rounded">trending_up</span></span><span><b class="o" id="chTop">–</b><small id="chTopS">Terbanyak</small></span></div></div>';
   grid.after(h); h.after(c);
   var NS='http://www.w3.org/2000/svg';
   function lab(k){k=String(k);return /^\d/.test(k)?'Kelas '+k:k}
@@ -7934,8 +8012,6 @@ body,button,input,select,textarea{font-family:'Plus Jakarta Sans','Inter',sans-s
     document.getElementById('chartSvg').setAttribute('viewBox','0 0 '+W+' 200');
     document.getElementById('chartSvg').innerHTML=s;
     var dn=document.getElementById('dsN'),dr=document.getElementById('dsR');if(dn)dn.textContent=tot;if(dr)dr.textContent=n;
-    document.getElementById('chBadge').textContent=n+' Rombel';
-    document.getElementById('chTot').textContent=tot;
     var mi=v.indexOf(hi);document.getElementById('chTop').textContent=lab(d[mi].kelas);
     document.getElementById('chTopS').textContent='Terbanyak ('+hi+' siswa)';
   }
@@ -8498,7 +8574,7 @@ svg:has(.donut-ring-fill) .dd-fill{filter:url(#dd-in)}
       var num=document.getElementById('tot'+n), sp=document.getElementById('tot'+n+'Spin');
       if(num&&sp) skeleton({sk:sp,watch:num,pop:num,siap:function(){return !num.classList.contains('hidden')}});
     });
-    ['chTot','chTop','subKesejahteraanBeranda','subStatusAnakBeranda'].forEach(function(id){
+    ['chTop','subKesejahteraanBeranda','subStatusAnakBeranda'].forEach(function(id){
       var el=document.getElementById(id); if(el) skeleton(teks(el));
     });
     var cs=document.getElementById('chartSvg');
@@ -9255,8 +9331,13 @@ function muatAkunAnda(isi){
     if(!Array.isArray(l)) l = [];
     if(!l.length && a && (a.gmail || a.password)) l = [{label:a.namaAkun, gmail:a.gmail, password:a.password}];
     anAkun = l.filter(x => x && (x.gmail || x.password));
-    isi.innerHTML = anAkun.map((x, i) => `<div class="an-baris"><div><b>${escHtml(x.label || 'Akun')}</b><div class="an-kecil">${escHtml(x.gmail || '-')}</div><div class="an-kecil" id="anPw${i}">••••••••</div></div><button class="an-aksi" onclick="lihatPw(${i},this)">Lihat</button></div>`).join('') || 'Data akun belum diisi. Silakan hubungi admin.';
+    isi.innerHTML = anAkun.map((x, i) => `<div class="an-baris"><div><b>${escHtml(x.label || 'Akun')}</b><div class="an-kecil">${escHtml(x.gmail || '-')}</div><div class="an-kecil" id="anPw${i}">••••••••</div></div>${adalahAdmin() ? `<span style="display:flex;gap:14px;flex-shrink:0">${x.gmail ? `<button class="an-aksi" onclick="salinAnda(${i},'gmail')">Salin email</button>` : ''}${x.password ? `<button class="an-aksi" onclick="salinAnda(${i},'password')">Salin sandi</button>` : ''}<button class="an-aksi" onclick="lihatPw(${i},this)">Lihat</button></span>` : `<button class="an-aksi" onclick="lihatPw(${i},this)">Lihat</button>`}</div>`).join('') || (adalahAdmin() ? 'Anda belum memiliki data akun sendiri.' : 'Data akun belum diisi. Silakan hubungi admin.');
   }).catch(() => { isi.textContent = 'Data akun gagal dimuat. Periksa koneksi, lalu buka tab ini lagi.'; });
+}
+function salinAnda(i, kunci){
+  navigator.clipboard.writeText(String(anAkun[i][kunci] || ''))
+    .then(() => showToast('Tersalin', 1500))
+    .catch(() => showToast('Gagal menyalin', 2500));
 }
 function lihatPw(i, b){
   const buka = b.textContent === 'Lihat';
@@ -9312,6 +9393,12 @@ updateNavAktif = function(p){
 };
 window.addEventListener('load', sinkronAnda);
 sinkronAnda();
+const _peranSebelumDrop = terapkanPeran;
+terapkanPeran = function(){ _peranSebelumDrop(); sinkronDropKelas(); };
+const _navSebelumDrop = nav;
+nav = function(p){ if(p === 'siswa') sinkronDropKelas(); else tutupDropKelas(); _navSebelumDrop(p); };
+window.addEventListener('load', sinkronDropKelas);
+sinkronDropKelas();
 </script>
 </body>
 </html>
