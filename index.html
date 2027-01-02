@@ -1699,6 +1699,22 @@ input::placeholder{color:#64748B !important;opacity:1}
 #ddKelasMenu small{font-size:13px;color:#4B5350}
 #ddKelasMenu button[aria-selected="true"]{background:rgba(35,78,75,.12);color:#234E4B;font-weight:600}
 </style>
+<style id="cari-di-beranda">
+#cariBeranda{display:flex;align-items:center;gap:12px;width:100%;height:44px;margin:12px 0 16px;padding:0 6px;border:0;border-radius:999px;background:#F3ECE9;color:#64748B;font-size:14px;text-align:left;box-shadow:inset 3px 3px 8px rgba(150,118,98,.23),inset -3px -3px 7px rgba(255,255,255,.9)}
+#cariBeranda .material-symbols-rounded{width:32px;height:32px;border-radius:50%;background:#d8d5d2;display:grid;place-items:center;color:#475569;font-size:17px}
+#cariKembali{border:0;background:transparent;display:grid;place-items:center;width:40px;height:40px;margin:-8px 0 -8px -8px;color:#234E4B}
+html body #nav-siswa:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz){display:none!important}
+/* Siswa (urutan ke-1) hilang: posisi indikator sesudah Beranda mundur satu */
+@media (max-width:1023px){
+html body #bottomNav .neu-nav-flat:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz){grid-template-columns:repeat(3,1fr)!important}
+html body.nav5 #bottomNav .neu-nav-flat:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz){grid-template-columns:repeat(4,1fr)!important}
+html body #bottomNav .nav-ind:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz){width:calc((100% - 10px)/3)!important;transform:translateX(calc(max(0, var(--nav-i,0) - 1) * 100%))!important}
+html body.nav5 #bottomNav .nav-ind:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz){width:calc((100% - 10px)/4)!important}
+}
+@media (min-width:1024px){
+html body #bottomNav .nav-ind:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz){transform:translateY(calc(max(0, var(--nav-i,0) - 1) * 58px))!important}
+}
+</style>
 </head>
 <body class="text-base">
   <script>
@@ -1816,7 +1832,11 @@ input::placeholder{color:#64748B !important;opacity:1}
 
   </div>
 
-  <div id="homeNormalContent">
+  <button type="button" id="cariBeranda" data-no-ripple onclick="bukaCariSiswa()">
+      <span class="material-symbols-rounded" aria-hidden="true">search</span>
+      <span>Cari siswa (Nama/NIK/NISN)</span>
+    </button>
+    <div id="homeNormalContent">
 
   <div style="position:relative;">
 
@@ -1962,8 +1982,8 @@ class="hidden premium-popup-overlay fixed inset-0 bg-black/40 backdrop-blur-sm f
 
     <div class="shrink-0 px-5">
       <h1 class="text-xl font-semibold text-gray-800 flex items-center gap-2 mb-4">
-        <span class="material-symbols-rounded text-[23px]">groups_2</span>
-        Data Siswa
+        <button type="button" id="cariKembali" data-no-ripple aria-label="Kembali ke Beranda" onclick="nav('home')"><span class="material-symbols-rounded text-[24px]">arrow_back</span></button>
+        Cari Siswa
       </h1>
 
       <div class="search-row" style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
@@ -4620,6 +4640,7 @@ function resetDropKelas(){
 }
 function toggleDropKelas(){
   const m = document.getElementById('ddKelasMenu');
+  document.getElementById('srch').blur();
   if(!m.hidden){ tutupDropKelas(); return; }
   const kelas = daftarRombel();
   if(!kelas.length){ showToast('Data siswa masih dimuat', 2000); return; }
@@ -9399,6 +9420,24 @@ const _navSebelumDrop = nav;
 nav = function(p){ if(p === 'siswa') sinkronDropKelas(); else tutupDropKelas(); _navSebelumDrop(p); };
 window.addEventListener('load', sinkronDropKelas);
 sinkronDropKelas();
+// ===== Cari siswa dari Beranda (tab Siswa disembunyikan) =====
+function bukaCariSiswa(){
+  document.getElementById('srch').value = '';
+  filterSiswa();
+  nav('siswa');
+  setTimeout(() => {
+    if(!document.getElementById('p-siswa').classList.contains('hidden')) document.getElementById('srch').focus();
+  }, 400);
+}
+// layar cari adalah bagian dari Beranda, jadi tombol Beranda tetap menyala
+const _aktifSebelumCari = updateNavAktif;
+updateNavAktif = function(p){
+  _aktifSebelumCari(p);
+  if(p === 'siswa'){
+    const b = document.getElementById('nav-home');
+    b.classList.add('nav-active'); b.classList.remove('nav-inactive');
+  }
+};
 </script>
 </body>
 </html>
