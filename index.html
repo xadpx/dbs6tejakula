@@ -1982,7 +1982,7 @@ class="hidden premium-popup-overlay fixed inset-0 bg-black/40 backdrop-blur-sm f
 
     <div class="shrink-0 px-5">
       <h1 class="text-xl font-semibold text-gray-800 flex items-center gap-2 mb-4">
-        <button type="button" id="cariKembali" data-no-ripple aria-label="Kembali ke Beranda" onclick="nav('home')"><span class="material-symbols-rounded text-[24px]">arrow_back</span></button>
+        <button type="button" id="cariKembali" data-no-ripple aria-label="Kembali ke Beranda" onclick="nav('home')"><span class="material-symbols-rounded text-[24px]">chevron_left</span></button>
         Cari Siswa
       </h1>
 
@@ -2584,7 +2584,7 @@ z-[9999]">
     function aksesDicabut(){
       if(_sudahCabut) return;
       _sudahCabut = true;
-      alert('Akun Anda tidak punya akses ke aplikasi ini (belum terdaftar atau akses sudah dicabut). Silakan hubungi admin sekolah jika ini keliru.');
+      tanyaPopup('Akses ditolak','Akun Anda tidak punya akses ke aplikasi ini (belum terdaftar atau akses sudah dicabut). Silakan hubungi admin sekolah jika ini keliru.','Mengerti',null,true);
       logoutGuru();
     }
     function tanganiErrorFirebase(err){
@@ -9398,7 +9398,7 @@ async function unduhSaya(jenis, b){
 function menuAnda(){
   const lama = document.getElementById('anMenu');
   if(lama){ lama.remove(); return; }
-  anEl().insertAdjacentHTML('beforeend', `<div class="an-menu" id="anMenu"><button onclick="this.parentNode.innerHTML='<p><b>Dashboard SD Negeri 6 Tejakula</b></p><p class=an-kecil>Data siswa, guru, dan tenaga kependidikan.</p>'">Tentang aplikasi</button><button style="color:#A32D24" onclick="if(confirm('Keluar dari aplikasi?')){document.getElementById('anMenu').remove();logoutGuru();sinkronAnda()}">Keluar</button></div>`);
+  anEl().insertAdjacentHTML('beforeend', `<div class="an-menu" id="anMenu"><button onclick="this.parentNode.innerHTML='<p><b>Dashboard SD Negeri 6 Tejakula</b></p><p class=an-kecil>Data siswa, guru, dan tenaga kependidikan.</p>'">Tentang aplikasi</button><button style="color:#A32D24" onclick="tanyaPopup('Keluar dari aplikasi?','Anda perlu login lagi untuk masuk.','Keluar',function(){var m=document.getElementById('anMenu');if(m)m.remove();logoutGuru();sinkronAnda()})">Keluar</button></div>`);
 }
 function renderKelasUnduh(kelas){
   document.getElementById('modalHeaderTitle').textContent = 'Unduh data ' + kelas;
@@ -9599,5 +9599,46 @@ html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz
 html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #andaView .an-tabs button{border-radius:0!important;background:transparent!important;box-shadow:none!important;border:0!important;border-bottom:2px solid transparent!important;color:#64748B!important}
 html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #andaView .an-tabs button.on{border-bottom-color:#0F172A!important;color:#0F172A!important}
 </style>
+<style id="gaya-popup">
+html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) .premium-popup-overlay,html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #ultahOverlay,html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #sheetAkunOverlay,html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #sheetSimpanFoto,html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #modal,html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #modalKategori,html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #rombelPopupOverlay,html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #dialogKita{backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important}
+html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #sheetAkun,html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #rombelPopupBox,html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #modalKategoriBox,html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #sheetSimpanFoto > div,html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #ultahCard,html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #notifDropdown,html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #detailDotsMenu,html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #anMenu,html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #ddKelasMenu{background:#fff!important;box-shadow:none!important;border:1px solid #EFEFEF!important;font-family:Helvetica,Arial,sans-serif!important}
+html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #rombelPopupBox,html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #modalKategoriBox,html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #ultahCard,html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #notifDropdown,html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #detailDotsMenu,html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #anMenu{border-radius:28px!important}
+html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #toast{background:#0F172A!important;border-radius:999px!important;box-shadow:none!important;z-index:10001!important}
+body:has(#toast.opacity-100)::after{content:"";position:fixed;inset:0;z-index:10000;pointer-events:none;backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important}
+.lapis-blur{position:fixed;inset:0;z-index:15;pointer-events:none;background:rgba(15,23,42,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#dialogKita{position:fixed;inset:0;z-index:10002;display:flex;align-items:center;justify-content:center;padding:36px;background:rgba(15,23,42,.25)}
+#dialogKita>div{width:100%;max-width:318px;background:#fff;color:#0F172A;border-radius:28px;padding:22px;text-align:center;font-family:Helvetica,Arial,sans-serif}
+#dialogKita button{flex:1;height:48px;border:0;border-radius:999px;background:#F1F5F9;color:#0F172A;font-weight:700}
+#dialogKita button.ya{background:#A32D24;color:#fff}
+@media (max-width:1023px){
+html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #modal{background:rgba(15,23,42,.25)!important}
+html body:not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz):not(#zz) #modal #modalBox{margin-top:56px!important;height:calc(100% - 56px)!important;min-height:0!important;max-height:calc(100% - 56px)!important;border-radius:28px 28px 0 0!important;background:#fff!important}
+}
+</style>
+<script id="popup-js">
+function tanyaPopup(judul,isi,ya,lanjut,satuTombol){
+  if(document.getElementById('dialogKita'))return;
+  var d=document.createElement('div');d.id='dialogKita';d.setAttribute('role','alertdialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',judul);
+  d.innerHTML='<div><h2 style="margin:0;font-size:18px;font-weight:700"></h2><p style="margin:8px 0 16px;font-size:14px;color:#64748B"></p><span style="display:flex;gap:10px"><button type="button" class="batal">Batal</button><button type="button" class="ya"></button></span></div>';
+  d.querySelector('h2').textContent=judul;d.querySelector('p').textContent=isi;
+  var b=d.querySelector('.batal'),y=d.querySelector('.ya');y.textContent=ya;
+  if(satuTombol)b.remove();else b.onclick=function(){d.remove()};
+  y.onclick=function(){d.remove();if(lanjut)lanjut()};
+  document.body.appendChild(d);y.focus();
+}
+// lapisan buram di belakang menu kecil
+(function(){
+  var ids=['notifDropdown','ddKelasMenu','detailDotsMenu','anMenu'];
+  function cek(){
+    ids.forEach(function(id){
+      var m=document.getElementById(id),l=document.querySelector('.lapis-blur[data-untuk="'+id+'"]');
+      var buka=!!m&&!m.hidden&&!m.classList.contains('hidden')&&m.getClientRects().length>0;
+      if(buka&&!l){l=document.createElement('div');l.className='lapis-blur';l.dataset.untuk=id;m.before(l)}
+      else if(!buka&&l)l.remove();
+    });
+  }
+  new MutationObserver(cek).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','style']});
+})();
+</script>
 </body>
 </html>
